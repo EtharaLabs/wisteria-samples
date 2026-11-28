@@ -2,13 +2,13 @@
 # check=error=true
 
 ARG PYTHON_BASE=python@sha256:17b9724493d916f56565c131f389faff2597f46dec6ce09516f95125bc9f519f
-ARG GO_VERSION=1.25.14
+ARG GO_VERSION=1.26.10
 
 # Prewarm and grading must use this same path: without -trimpath the go command keys build actions
 # by absolute source directory. grade.py refuses to grade on a mismatch.
 ARG GRADE_MODULE_DIR=/work/grade/module
-ARG GO_SHA256_AMD64=a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712
-ARG GO_SHA256_ARM64=9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee
+ARG GO_SHA256_AMD64=ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5
+ARG GO_SHA256_ARM64=3f4227ce7b206a513e794f1393adb473a07b46e94d18bd15d1c684bbb7319797
 
 # Stage 1: fetch the target platform's Go toolchain, one sha256 per architecture.
 FROM --platform=$BUILDPLATFORM python@sha256:17b9724493d916f56565c131f389faff2597f46dec6ce09516f95125bc9f519f AS fetch
