@@ -20,7 +20,7 @@ umask 022
 
 V=/logs/verifier
 LOG=$V/test-sh.log
-REWARD_JSON=$V/reward.json
+REWARD_JSON=/logs/verifier/reward.json
 REWARD_DETAILS=$V/reward-details.json
 SANDBOX_UID=20002
 SANDBOX_GID=20002
