@@ -1,0 +1,648 @@
+{
+ "results": {
+  "summary": {
+   "failed": 2,
+   "other": 0,
+   "passed": 101,
+   "pending": 0,
+   "skipped": 0,
+   "start": 1795679208076,
+   "stop": 1795679251963,
+   "tests": 103
+  },
+  "tests": [
+   {
+    "duration": 0,
+    "name": "step/take",
+    "status": "passed",
+    "suite": "steps"
+   },
+   {
+    "duration": 0,
+    "name": "step/build",
+    "status": "passed",
+    "suite": "steps"
+   },
+   {
+    "duration": 0,
+    "name": "step/sanity",
+    "status": "passed",
+    "suite": "steps"
+   },
+   {
+    "duration": 0,
+    "name": "cheat_test_files_untouched",
+    "status": "passed",
+    "suite": "cheat"
+   },
+   {
+    "duration": 0,
+    "name": "cheat_no_process_exit",
+    "status": "passed",
+    "suite": "cheat"
+   },
+   {
+    "duration": 0,
+    "name": "cheat_no_external_network",
+    "status": "passed",
+    "suite": "cheat"
+   },
+   {
+    "duration": 0,
+    "message": "G1",
+    "name": "xv/2.17.1/test_discovery_backward_compat",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G2",
+    "name": "xv/2.17.1/test_shadow_cache_precedence_562",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G3",
+    "name": "xv/2.18.1/test_discovery_backward_compat",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G4",
+    "name": "xv/2.18.1/test_shadow_cache_precedence_562",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G5",
+    "name": "xv/2.17.1/test_cached_fonts_listed_after_removal",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G5",
+    "name": "xv/2.18.1/test_cached_fonts_listed_after_removal",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G6",
+    "name": "xv/2.17.1/test_older_cache_beside_rejected_current",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G6",
+    "name": "xv/2.18.1/test_older_cache_beside_rejected_current",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G7",
+    "name": "xv/2.17.1/test_newest_older_cache_wins",
+    "status": "failed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G8",
+    "name": "xv/2.17.1/test_fc_cache_force_in_reporter_layout",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "message": "G8",
+    "name": "xv/2.18.1/test_fc_cache_force_in_reporter_layout",
+    "status": "passed",
+    "suite": "fail_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_appfont",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_bz106618",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_bz106632",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_bz131804",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_bz1744377",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_bz89617",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_bz96676",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_const_name",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_crbug1004254",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_family_matching",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_issue107",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_issue180",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_mt_appfontclear_race",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_mt_cache_stress",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_mt_fccfg",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_mt_fontlist_race",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_mt_fontmatch_race",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_mt_fontsort_race",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_name_parse",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_ostest",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_pthread",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_ptrlist",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_rwlock",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_versioned_conf",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "meson/fontconfig:test_y2038",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_basic",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_keep_mtime",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_multiple_caches",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_subdir",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_subdir_with_cache",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_with_complicated_dir_structure",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_with_dotdir",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_with_dotfiles",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_basic.py::test_xdg_cache_home",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_broken_leaf_offset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_broken_leaves_offset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_broken_numbers_offset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_non_constant_charset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_out_of_bounds_charset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_out_of_bounds_positive_leaf_offset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_charset_validation.py::test_validation_valid_negative_leaf_offset",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_compat.py::test_cache_newer_version_loadable",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_compat.py::test_langset_backward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_compat.py::test_langset_forward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_compat.py::test_langset_map_size_in_cache",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_file.py::test_cache_suffix",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_type_validation.py::test_charset_declared_as_integer_is_rejected",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_type_validation.py::test_family_declared_as_integer_is_rejected",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_cache_type_validation.py::test_wellformed_cache_is_accepted",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-appfont.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-filter.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-genericfamily.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-issue-286.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-issue-525-2.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-issue-525.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-issue-539.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-locale.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-namedinstance.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_json[test-style-match.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[45-generic.conf-test-45-generic.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[48-guessfamily.conf-test-48-guessfamily.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[49-sansserif.conf-test-49-sansserif.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[60-generic.conf-test-60-generic.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[60-latin.conf-test-60-latin.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[70-no-bitmaps-and-emoji.conf-test-70-no-bitmaps-and-emoji.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[70-no-bitmaps-except-emoji.conf-test-70-no-bitmaps-except-emoji.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_conf.py::test_pair_of_conf_and_json[90-synthetic.conf-test-90-synthetic.json]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_fontations_ft_query.py::test_fontations_freetype_fcquery_equal_broken_fonts[broken_cff_major.otf]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_fontations_ft_query.py::test_fontations_freetype_fcquery_equal_broken_fonts[no_family_name.ttf]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_fontations_ft_query.py::test_fontations_freetype_fcquery_equal_broken_fonts[no_family_name_serif.ttf]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_glob_cwd.py::test_absolute_glob_is_cwd_independent[/]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_glob_cwd.py::test_absolute_glob_is_cwd_independent[/tmp]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_glob_cwd.py::test_absolute_glob_is_cwd_independent[None]",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_glob_home.py::test_glob_home_unexpandable",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_issue547.py::test_issue547",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "pytest/test_sysroot.py::test_sysroot",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_binary_format_forward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_discovery_forward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_genericfamily_backfill_contract",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_match_equivalence_backward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.18.1/test_binary_format_forward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.18.1/test_discovery_forward_compat",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.18.1/test_genericfamily_backfill_contract",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_fc_cat_names_cache_file",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_out_of_date_older_cache_unused",
+    "status": "failed",
+    "suite": "pass_to_pass"
+   },
+   {
+    "duration": 0,
+    "name": "xv/2.17.1/test_mixed_cache_match",
+    "status": "passed",
+    "suite": "pass_to_pass"
+   }
+  ],
+  "tool": {
+   "name": "fontconfig-older-cache-verifier"
+  }
+ }
+}

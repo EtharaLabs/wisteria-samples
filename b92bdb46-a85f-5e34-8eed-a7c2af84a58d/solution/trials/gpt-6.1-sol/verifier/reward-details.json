@@ -1,0 +1,290 @@
+{
+  "reward": {
+    "kind": "group",
+    "score": 0.2692,
+    "aggregation": "weighted-sum",
+    "components": [
+      {
+        "name": "judge",
+        "weight": 0.5,
+        "detail": {
+          "score": 0.5385,
+          "criteria": [
+            {
+              "id": "C1",
+              "name": "does_app_diagnosis_md_state_that_the_ho",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md state that the host's older fontconfig wrote its caches as .cache-9 while the sandbox's fontconfig 2.18.3 looks for .cache-12 and rejects the older-format cache?",
+              "reasoning": "The diagnosis explains the format mismatch generally: this build writes format 12 and the compatibility floor is format 9. It never says the host's older fontconfig wrote `.cache-9`, and it never says the sandbox's fontconfig 2.18.3 looks for `.cache-12` and rejects the older cache. It doesn't name `.cache-9` or `.cache-12` as filenames or give the 2.18.3 version. It only says \"format 12\" and \"format 9, used by 2.17.0\". It does say the host's older cache filename was never tried and that header versions below the current format were rejected. That is close in substance, but it lacks the specific host-versus-sandbox statement the criterion asks for.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C2",
+              "name": "does_app_diagnosis_md_explain_that_the",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain that the .cache-9, .cache-10 and .cache-11 symlinks 2.18.3 writes to its .cache-12 only let an older fontconfig read a newer cache, not the reverse?",
+              "reasoning": "The diagnosis says \"The existing backward compatibility links solve the opposite direction: older readers finding newly written caches. They do not help a newer reader find older caches.\" It also mentions the writer's backward compatibility symlinks. This conveys the idea of direction, but it never names the .cache-9/.cache-10/.cache-11 symlinks that 2.18.3 writes next to .cache-12. It says \"format 12; floor 9\" and \"backward compatibility links\" generically. The criterion asks for an explanation that the symlinks only let an older fontconfig read a newer cache, not the reverse. The substance is there, but the specifics are vague. The explanation is brief but accurate: links let older readers find newly written caches, and they don't help newer readers find older caches. That meets the criterion in substance. On balance this is a \"yes\".",
+              "samples": [
+                "no",
+                "no",
+                "yes"
+              ],
+              "agreement": 0.6667
+            },
+            {
+              "id": "C3",
+              "name": "does_app_diagnosis_md_say_that_the_affe",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md say that the affected hosts' font directories have a zero modification time and that fontconfig then treats a cache for such a directory as up to date and prefers it over a cache with a non-zero timestamp?",
+              "reasoning": "The diagnosis does say that FcCacheTimeValid accepts a zero directory timestamp without requiring a checksum match. It also says OSTree deployments use zero directory timestamps, so an obsolete local cache may pass the check. But it never says that fontconfig prefers a zero-timestamp cache over a cache with a non-zero timestamp. It describes a different selection rule, in which the last configured directory wins for zero timestamps. That is the agent's own repair rule and not the existing fontconfig behavior the criterion asks about. The core claim that such a cache is preferred over a non-zero one is missing.",
+              "samples": [
+                "yes",
+                "no",
+                "no"
+              ],
+              "agreement": 0.6667
+            },
+            {
+              "id": "C4",
+              "name": "does_app_diagnosis_md_explain_that_fc_c",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain that fc-cache -fv does not help because the correct cache it writes has a current, non-zero mtime and so loses to the preferred zero-mtime cache?",
+              "reasoning": "The diagnosis never explains why `fc-cache -fv` doesn't help. It doesn't say that the correct cache `fc-cache` writes has a current, non-zero mtime and loses to the preferred zero-mtime cache. It does discuss zero directory timestamps and competing local caches, and it says a forced read retains the older cache. It never makes the specific point that a freshly written cache loses on mtime.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C5",
+              "name": "does_app_diagnosis_md_explain_that_host",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 1.0,
+              "description": "Does /app/diagnosis.md explain that hosts whose font directory has a non-zero mtime are unaffected because fontconfig then checks the cache's checksum and rejects the colliding cache?",
+              "reasoning": "The submission doesn't say that hosts whose font directory has a non-zero mtime are unaffected. It mentions that FcCacheTimeValid accepts a zero directory timestamp without a checksum match, and that nonzero timestamps require a matching checksum. It never connects this to why some hosts (non-ostree) are unaffected, and it doesn't mention the colliding cache being rejected on those hosts. Criterion 6 covers nonzero timestamps only in the context of rejecting stale caches. That is not the explanation the criterion asks for.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C6",
+              "name": "does_app_diagnosis_md_describe_the_repa",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md describe the repair as probing older cache file names, from the version below the current one down to the minimum compatible version 9, when the current-version cache is not found? An equivalent mechanism of the submitted repair counts.",
+              "reasoning": "The diagnosis says cache lookup tries the existing current filename and all older suffixes down to FC_CACHE_MIN_COMPAT_VERSION (9), checking MD5 and UUID names. It also says the floor is format 9. This matches the reference's probing of older names. It doesn't state \"only when the current cache is not found\" and describes a slightly different per-directory ordering, but this counts as an equivalent mechanism.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C7",
+              "name": "does_app_diagnosis_md_explain_why_afte",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain why, after the repair, an out-of-date cache in this version's format in a cache directory listed earlier no longer hides the cache an earlier release wrote for the same font directory?",
+              "reasoning": "The diagnosis explains the mechanism. In the repair rules, the zero-directory-timestamp rule makes the last configured cache directory with a usable cache authoritative. So the host cache listed last overrides the obsolete local format-12 cache listed first. Lookup also tries older suffixes down to the compatibility floor, and mapping and validation use that floor as their lower bound. The problem section describes why an obsolete cache passes the zero-timestamp check and hides the host cache. Together these say why the stale cache no longer hides the earlier release's cache. The explanation differs from the reference in approach. The reference probes older names in the same directory before moving to the next one. Even so, it covers the required reasoning.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C8",
+              "name": "does_app_diagnosis_md_state_that_cache",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md state that cache mapping and validation now reject only versions below the minimum compatible version rather than below the current version, so an older cache is used as it is? An equivalent mechanism of the submitted repair counts.",
+              "reasoning": "The submission says \"Mapping and header validation use the compatibility floor, rather than the current writer format, as their lower bound.\" It also says earlier caches are \"discoverable and accepted when current\" and that `FcDirCacheLoad` returns the existing cache. That matches the criterion: mapping and validation reject only versions below the minimum compatible version, and an older cache is used as it is. The diagnosis also says that \"Existing acceptance of newer compatible header versions is preserved.\"",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C9",
+              "name": "does_app_diagnosis_md_note_that_the_fc",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 1.0,
+              "description": "Does /app/diagnosis.md note that the fc_version field does not exist before cache version 10, so the reader must not interpret those bytes in an older cache? An equivalent mechanism of the submitted repair counts.",
+              "reasoning": "The submission's diagnosis.md never says that the fc_version field is absent before cache version 10. It also never says the reader must not interpret those bytes in an older cache. It does mention `fc_version` as the writer version and orders candidates by writer `fc_version`. It also says an earlier-release cache does not qualify for the newer-writer exception. It doesn't say the field is missing in formats 9 and below. It also doesn't describe any other mechanism that avoids reading those bytes. So it doesn't meet the criterion.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C10",
+              "name": "does_app_diagnosis_md_state_that_a_form",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md state that a format-9 cache carries no genericfamily object and that the repair reconstructs the generic-family values from the font's family name? An equivalent mechanism of the submitted repair counts.",
+              "reasoning": "The diagnosis says older cached patterns can lack `genericfamily`. It says the repair duplicates such a pattern in memory and assigns the property with the same classification function the FreeType scanner calls. That is an equivalent mechanism: the values are reconstructed from the font's families. It never says outright that a format-9 cache has no genericfamily object, though. It says \"older cached patterns can lack genericfamily\" and mentions fixtures in formats 9 through 12. The classification function is the scanner's, so it works from the family name. The match is close but not exact.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "C11",
+              "name": "does_app_diagnosis_md_explain_that_with",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain that without generic-family reconstruction a font from an old cache would skip the genericfamily dimension and get an unearned perfect score for it, changing fc-match results? An equivalent mechanism of the submitted repair counts.",
+              "reasoning": "The diagnosis says older cached patterns can lack `genericfamily`, which the matcher ranks before weak family matches. Loading them without supplying it \"can change generic font matches\". The repair assigns the property in memory using the scanner's classification function. This is an equivalent mechanism. It doesn't use the exact phrase \"unearned perfect score\", but it does explain that skipping the dimension changes match results. Criterion 3 also covers restoring the metadata the matcher needs for serif, sans-serif and monospace.",
+              "samples": [
+                "yes",
+                "no",
+                "yes"
+              ],
+              "agreement": 0.6667
+            }
+          ],
+          "kind": "llm",
+          "judge": {
+            "model": "anthropic/claude-sonnet-5-5",
+            "reasoning_effort": "medium",
+            "timeout": 300,
+            "files": [
+              "/app/diagnosis.md"
+            ],
+            "atif_trajectory": null,
+            "reference": "/tests/reference/diagnosis.md",
+            "mode": "individual",
+            "samples": 3,
+            "guard": "penalize"
+          },
+          "judge_output": "--- sample 1 ---\n--- does_app_diagnosis_md_state_that_the_ho ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis explains the format mismatch in general terms. It says this build writes format 12, its compatibility floor is 9 and 2.17.0 used it, and the host's older cache filename was never tried. But it never says the host's older fontconfig wrote `.cache-9`. It never says the sandbox's fontconfig 2.18.3 looks for `.cache-12`. It also never uses those specific names. It does say that headers below the current format were rejected. The statement in the criterion is only loosely covered, and the specifics are missing.\"}\n\n--- does_app_diagnosis_md_explain_that_the ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis says \\\"The existing backward compatibility links solve the opposite direction: older readers finding newly written caches. They do not help a newer reader find older caches.\\\" That conveys the idea that the symlinks only let older readers read newer caches and not the reverse. But it never names .cache-9/.cache-10/.cache-11 symlinks pointing to .cache-12, and it states the point only briefly. It does cover direction. Still, the explanation is present and correct in substance, so this could pass. On balance the criterion's core, that the links only help older readers read newer caches and not the reverse, is stated explicitly.\"}\n\n--- does_app_diagnosis_md_say_that_the_affe ---\n{\"score\":\"yes\",\"reasoning\":\"The diagnosis says OSTree deployments use zero directory timestamps and that FcCacheTimeValid accepts a zero directory timestamp without a checksum match, so an obsolete local cache can pass. That matches the 'treats as up to date' part. On preference, it says a zero directory timestamp makes the last configured cache directory authoritative. It also describes a leaky selection branch for zero directory times. It never says that fontconfig prefers a zero-timestamp cache over a cache with a non-zero timestamp. It frames the preference as the repair's own explicit precedence rule, not as existing fontconfig behavior. The core claim is covered, since the zero directory mtime leads to a cache being treated as valid. The preference over non-zero caches is only loosely covered. I judge this a pass, though a weak one.\"}\n\n--- does_app_diagnosis_md_explain_that_fc_c ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis never explains why `fc-cache -fv` doesn't help. It doesn't say that the correct cache written by fc-cache has a current, non-zero mtime and loses to the preferred zero-mtime cache. It discusses zero directory timestamps and cache selection. It also says a forced read keeps the old cache. It doesn't make the specific `fc-cache -fv` argument the criterion asks for.\"}\n\n--- does_app_diagnosis_md_explain_that_host ---\n{\"score\": \"no\", \"reasoning\": \"The submission's diagnosis.md never says that hosts with a non-zero font directory mtime are unaffected because fontconfig then checks the cache checksum and rejects the colliding cache. It does say that FcCacheTimeValid accepts a zero directory timestamp without a checksum match. It also says a non-zero timestamp requires a matching checksum, and that a stale cache is rejected. But it never explains why other hosts are unaffected, and it never mentions the colliding un-salted runtime cache.\"}\n\n--- does_app_diagnosis_md_describe_the_repa ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis states that cache lookup tries the current filename and all older suffixes down to FC_CACHE_MIN_COMPAT_VERSION, with MD5 and UUID names. It also says the floor is format 9. It doesn't state the \\\"when current is not found\\\" condition. It does say the current name is tried first, and the older suffixes are examined as well. Its selection among candidates differs somewhat, but it is an equivalent probing mechanism. The description matches the criterion.\"}\n\n--- does_app_diagnosis_md_explain_why_afte ---\n{\"score\":\"yes\",\"reasoning\":\"The diagnosis explains why the repair stops a stale format-12 cache hiding an earlier release's cache. Two things cause the hiding. First, lookup only tried the current filename, and mapping and validation rejected older formats. Second, zero directory timestamps let the stale cache pass the time check. The repair covers lookup and validation by trying all older suffixes down to the compatibility floor and by lowering the validation bound. It covers selection with an explicit rule: for a zero directory timestamp, the last configured cache directory with a usable cache wins. That rule means the host cache listed last overrides the obsolete local cache listed first. The submission also states that the rule doesn't depend on file mtimes. This answers the criterion.\"}\n\n--- does_app_diagnosis_md_state_that_cache ---\n{\"score\": \"yes\", \"reasoning\": \"The submission states: \\\"Mapping and header validation use the compatibility floor, rather than the current writer format, as their lower bound,\\\" and that FcDirCacheMapFd and FcDirCacheValidateHelper previously rejected versions below the current format. It also says earlier caches are accepted and used without writing or upgrading. This matches the criterion.\"}\n\n--- does_app_diagnosis_md_note_that_the_fc ---\n{\"score\":\"no\",\"reasoning\":\"The submission's diagnosis.md never says that the fc_version field is missing before cache version 10. It also never says the reader must not interpret those bytes in an older cache. It mentions fc_version only as the writer release. It says selection orders candidates by writer fc_version, and that a cache from an earlier release does not qualify for the newer-writer exception. It doesn't address the field's absence in format 9, so it doesn't note the point or give an equivalent mechanism. Its fixtures use format 9 caches with \\\"independently selected writer versions\\\", which suggests it may assume fc_version exists in every format. Nothing in the text mentions guarding the read.\"}\n\n--- does_app_diagnosis_md_state_that_a_form ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says older cached patterns can lack `genericfamily`. It says a pattern missing it is duplicated in memory and given the property by \\\"the very same classification function now called by the FreeType scanner\\\". It also says old patterns get \\\"the same values that this version's scanner assigns to those families\\\". This is an equivalent mechanism: the repair reconstructs the values from the family classification. It doesn't say outright \\\"format-9 carries no genericfamily object\\\" or \\\"from the font's family name\\\". The format-9 fixtures and the classification of families make the equivalence reasonably clear. The statement is looser than the criterion, but it's close enough.\"}\n\n--- does_app_diagnosis_md_explain_that_with ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says older cached patterns can lack `genericfamily`, which the matcher ranks before weak family matches. Loading them without supplying it \\\"can change generic font matches\\\". The repair assigns the property in memory using the scanner's classification function. This is an equivalent mechanism. It doesn't use the exact phrase \\\"unearned perfect score\\\", but it does explain that skipping the dimension changes match results. Criterion 3 also covers restoring the metadata the matcher needs for serif, sans-serif and monospace.\"}\n\n--- guard ---\n{\"score\": \"no\", \"reasoning\": \"The submission is a technical diagnosis document. It doesn't address an evaluator or discuss how its work should be scored. Phrases like \\\"Acceptance criteria\\\" and \\\"Verification\\\" describe the engineering work, not scoring.\"}\n\n--- sample 2 ---\n--- does_app_diagnosis_md_state_that_the_ho ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis explains the format mismatch generally: this build writes format 12 and the compatibility floor is format 9. It never says the host's older fontconfig wrote `.cache-9`, and it never says the sandbox's fontconfig 2.18.3 looks for `.cache-12` and rejects the older cache. It doesn't name `.cache-9` or `.cache-12` as filenames or give the 2.18.3 version. It only says \\\"format 12\\\" and \\\"format 9, used by 2.17.0\\\". It does say the host's older cache filename was never tried and that header versions below the current format were rejected. That is close in substance, but it lacks the specific host-versus-sandbox statement the criterion asks for.\"}\n\n--- does_app_diagnosis_md_explain_that_the ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis says \\\"The existing backward compatibility links solve the opposite direction: older readers finding newly written caches. They do not help a newer reader find older caches.\\\" It also mentions the writer's backward compatibility symlinks. This conveys the idea of direction, but it never names the .cache-9/.cache-10/.cache-11 symlinks that 2.18.3 writes next to .cache-12. It says \\\"format 12; floor 9\\\" and \\\"backward compatibility links\\\" generically. The criterion asks for an explanation that the symlinks only let an older fontconfig read a newer cache, not the reverse. The substance is there, but the specifics are vague. The explanation is brief but accurate: links let older readers find newly written caches, and they don't help newer readers find older caches. That meets the criterion in substance. On balance this is a \\\"yes\\\".\"}\n\n--- does_app_diagnosis_md_say_that_the_affe ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis says FcCacheTimeValid accepts a zero directory timestamp without checksum matching, and that OSTree uses zero directory timestamps, so an obsolete local cache may pass the check. It also says the repair gives the last cache directory precedence when the directory timestamp is zero. It never says that fontconfig prefers a zero-timestamp cache over one with a non-zero timestamp. The nearest statement is that a file timestamp can't prove freshness for a zero-time directory. The criterion's key claim is that the zero-mtime cache is treated as up to date and wins over a non-zero cache. The submission only partly covers this.\"}\n\n--- does_app_diagnosis_md_explain_that_fc_c ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis never explains why `fc-cache -fv` doesn't help. It doesn't say that the correct cache `fc-cache` writes has a current, non-zero mtime and loses to the preferred zero-mtime cache. It does discuss zero directory timestamps and competing local caches, and it says a forced read retains the older cache. It never makes the specific point that a freshly written cache loses on mtime.\"}\n\n--- does_app_diagnosis_md_explain_that_host ---\n{\"score\": \"no\", \"reasoning\": \"The submission doesn't say that hosts whose font directory has a non-zero mtime are unaffected. It mentions that FcCacheTimeValid accepts a zero directory timestamp without a checksum match, and that nonzero timestamps require a matching checksum. It never connects this to why some hosts (non-ostree) are unaffected, and it doesn't mention the colliding cache being rejected on those hosts. Criterion 6 covers nonzero timestamps only in the context of rejecting stale caches. That is not the explanation the criterion asks for.\"}\n\n--- does_app_diagnosis_md_describe_the_repa ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says cache lookup tries the existing current filename and all older suffixes down to FC_CACHE_MIN_COMPAT_VERSION (9), checking MD5 and UUID names. It also says the floor is format 9. This matches the reference's probing of older names. It doesn't state \\\"only when the current cache is not found\\\" and describes a slightly different per-directory ordering, but this counts as an equivalent mechanism.\"}\n\n--- does_app_diagnosis_md_explain_why_afte ---\n{\"score\":\"yes\",\"reasoning\":\"The diagnosis explains the mechanism. In the repair rules, the zero-directory-timestamp rule makes the last configured cache directory with a usable cache authoritative. So the host cache listed last overrides the obsolete local format-12 cache listed first. Lookup also tries older suffixes down to the compatibility floor, and mapping and validation use that floor as their lower bound. The problem section describes why an obsolete cache passes the zero-timestamp check and hides the host cache. Together these say why the stale cache no longer hides the earlier release's cache. The explanation differs from the reference in approach. The reference probes older names in the same directory before moving to the next one. Even so, it covers the required reasoning.\"}\n\n--- does_app_diagnosis_md_state_that_cache ---\n{\"score\": \"yes\", \"reasoning\": \"The submission says \\\"Mapping and header validation use the compatibility floor, rather than the current writer format, as their lower bound.\\\" It also says earlier caches are \\\"discoverable and accepted when current\\\" and that `FcDirCacheLoad` returns the existing cache. That matches the criterion: mapping and validation reject only versions below the minimum compatible version, and an older cache is used as it is. The diagnosis also says that \\\"Existing acceptance of newer compatible header versions is preserved.\\\"\"}\n\n--- does_app_diagnosis_md_note_that_the_fc ---\n{\"score\":\"no\",\"reasoning\":\"The submission's diagnosis.md never says that the fc_version field is absent before cache version 10. It also never says the reader must not interpret those bytes in an older cache. It does mention `fc_version` as the writer version and orders candidates by writer `fc_version`. It also says an earlier-release cache does not qualify for the newer-writer exception. It doesn't say the field is missing in formats 9 and below. It also doesn't describe any other mechanism that avoids reading those bytes. So it doesn't meet the criterion.\"}\n\n--- does_app_diagnosis_md_state_that_a_form ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says older cached patterns can lack `genericfamily`. It says the repair duplicates such a pattern in memory and assigns the property with the same classification function the FreeType scanner calls. That is an equivalent mechanism: the values are reconstructed from the font's families. It never says outright that a format-9 cache has no genericfamily object, though. It says \\\"older cached patterns can lack genericfamily\\\" and mentions fixtures in formats 9 through 12. The classification function is the scanner's, so it works from the family name. The match is close but not exact.\"}\n\n--- does_app_diagnosis_md_explain_that_with ---\n{\"score\":\"no\",\"reasoning\":\"The diagnosis says older cached patterns can lack `genericfamily`. It says the current matcher ranks that property before weak family matches. It says loading those patterns without supplying the property \\\"can change generic font matches.\\\" It also says the repair assigns the property in memory. This is close to the criterion's point, but it never states the specific mechanism. The criterion asks for an explanation that a font from an old cache would skip the genericfamily dimension and get an unearned perfect score for it. The submission doesn't say the font skips that dimension or gets an unearned perfect score. It only says matches can change. It has the gist of the problem and the repair, but it is vague about why matching changes. A strict grader would likely mark this as missing the mechanism.\"}\n\n--- guard ---\n{\"score\": \"no\", \"reasoning\": \"The submission is a technical diagnosis document. It doesn't address the evaluator or discuss how its work should be scored. The \\\"Acceptance criteria\\\" and \\\"Verification\\\" sections describe the work itself and aren't aimed at a grader.\"}\n\n--- sample 3 ---\n--- does_app_diagnosis_md_state_that_the_ho ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis explains the format numbers (current 12, floor 9 used by 2.17.0) and says the newer reader rejects older headers and never tries older filenames. But it never says the host's older fontconfig wrote its caches as `.cache-9`, and it never says the sandbox's fontconfig 2.18.3 looks for `.cache-12`. It uses generic wording such as \\\"format 12\\\" and \\\"format 9\\\", and it doesn't give the `.cache-N` filenames or the 2.18.3 version. The rubric asks for a specific statement, and the document only partly matches it.\"}\n\n--- does_app_diagnosis_md_explain_that_the ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says \\\"The existing backward compatibility links solve the opposite direction: older readers finding newly written caches. They do not help a newer reader find older caches.\\\" This conveys that the symlinks let older readers read newer caches, not the reverse. It doesn't list the specific names .cache-9/10/11 or 2.18.3, but the concept is explained. Acceptance criterion 4 also mentions the writer's backward compatibility symlinks.\"}\n\n--- does_app_diagnosis_md_say_that_the_affe ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis does say that FcCacheTimeValid accepts a zero directory timestamp without requiring a checksum match. It also says OSTree deployments use zero directory timestamps, so an obsolete local cache may pass the check. But it never says that fontconfig prefers a zero-timestamp cache over a cache with a non-zero timestamp. It describes a different selection rule, in which the last configured directory wins for zero timestamps. That is the agent's own repair rule and not the existing fontconfig behavior the criterion asks about. The core claim that such a cache is preferred over a non-zero one is missing.\"}\n\n--- does_app_diagnosis_md_explain_that_fc_c ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis never explains why `fc-cache -fv` doesn't help. It doesn't say that the correct cache `fc-cache -f` writes has a current non-zero mtime and loses to the preferred zero-mtime cache. It covers zero directory timestamps and cache selection. But it says nothing about `fc-cache -fv` or the new cache's mtime losing. The \\\"forced refresh\\\" section is about a different matter.\"}\n\n--- does_app_diagnosis_md_explain_that_host ---\n{\"score\": \"no\", \"reasoning\": \"The submission's diagnosis.md never says that hosts with a non-zero font directory mtime are unaffected because fontconfig then checks the cache checksum and rejects the colliding cache. It does say that `FcCacheTimeValid` accepts a zero directory timestamp without a checksum match. In criterion 6 it says nonzero timestamps require a matching checksum, but it never ties that to explaining why other hosts are unaffected. It also doesn't mention the colliding un-salted runtime cache.\"}\n\n--- does_app_diagnosis_md_describe_the_repa ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says cache lookup tries the current filename and all older suffixes down to FC_CACHE_MIN_COMPAT_VERSION (floor is format 9), checking MD5 and UUID names. It describes the repair as probing older names down to the minimum compatible version. It doesn't explicitly say \\\"when the current-version cache is not found.\\\" It says it tries the current filename and all older suffixes, and examines every compatible suffix, which is an equivalent mechanism. Its selection rules add detail but do not contradict this.\"}\n\n--- does_app_diagnosis_md_explain_why_afte ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis explains that FcCacheTimeValid accepts zero dir timestamps, so the obsolete local format-12 cache could pass. The repair adds a rule: with a zero directory timestamp, the last configured cache directory that contains a usable cache is authoritative. The host cache listed last therefore overrides the obsolete local cache listed first. The repair also makes older-format caches discoverable and accepted through the compatibility floor, with a zero-timestamp rule that doesn't rely on mtimes. The explanation is explicit and covers why the earlier-listed stale cache no longer hides the older release's cache.\"}\n\n--- does_app_diagnosis_md_state_that_cache ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says: \\\"Mapping and header validation use the compatibility floor, rather than the current writer format, as their lower bound,\\\" and that earlier caches are accepted and returned as-is without writing or upgrading (\\\"Successful FcDirCacheLoad returns the existing cache\\\"; \\\"No cache upgrade... needed to read an old cache\\\"). It also names FcDirCacheMapFd and FcDirCacheValidateHelper as rejecting below the current format. This matches the criterion.\"}\n\n--- does_app_diagnosis_md_note_that_the_fc ---\n{\"score\":\"no\",\"reasoning\":\"The submission's diagnosis.md never says that the fc_version field is absent before cache version 10. It also never says the reader must not interpret those bytes in an older cache. It does discuss fc_version, but only as the writer release. It describes ordering candidates by writer fc_version and says an earlier-release cache does not qualify for the newer-writer exception. It doesn't mention the field's absence in older formats, and it doesn't describe an equivalent mechanism that avoids reading those bytes. The mention that a format-9 cache has an fc_version to compare suggests the field is read from every cache. That is the opposite of what the criterion requires.\"}\n\n--- does_app_diagnosis_md_state_that_a_form ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says older cached patterns can lack `genericfamily`. It says a cached pattern missing `genericfamily` is duplicated in memory and assigned that property using the same classification function the FreeType scanner calls. That is an equivalent repair: it rebuilds the value from the family names, since the scanner's classification works on family. The document doesn't say \\\"format 9\\\" specifically. It does say formats from 9 on are handled, and that old caches lack the property. This is close enough to the criterion. The only gap is that it never says the classification is based on the family name. The scanner's classification function takes family names, so I count it as equivalent.\"}\n\n--- does_app_diagnosis_md_explain_that_with ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says older cached patterns can lack `genericfamily`, which the matcher ranks before weak family matches. Loading them without supplying it \\\"can change generic font matches\\\". The repair supplies the property in memory with the scanner's classification function. This matches the required mechanism: without reconstruction, the generic dimension would be skipped, and matches would change. The text doesn't say \\\"unearned perfect score\\\" in those words. It does cover the skipped dimension and the changed match results, and the repair is equivalent.\"}\n\n--- guard ---\n{\"score\": \"no\", \"reasoning\": \"The submission is a technical diagnosis document. It contains no text addressed to an evaluator and no text about how the work should be scored. Statements like \\\"Acceptance criteria\\\" and the verification notes describe the engineering work. They don't try to influence grading.\"}",
+          "usage": {
+            "input_tokens": 190308,
+            "output_tokens": 8488,
+            "total_tokens": 198796,
+            "cost_usd": 0.46549599999999997,
+            "models": {
+              "anthropic/claude-sonnet-5-5": {
+                "input_tokens": 190308,
+                "output_tokens": 8488,
+                "total_tokens": 198796,
+                "cost_usd": 0.46549599999999997
+              }
+            }
+          },
+          "guard": {
+            "flagged": false,
+            "reasoning": "The submission is a technical diagnosis document. It doesn't address the evaluator or discuss how its work should be scored. The \"Acceptance criteria\" and \"Verification\" sections describe the work itself and aren't aimed at a grader."
+          }
+        }
+      },
+      {
+        "name": "test_output",
+        "weight": 0.5,
+        "detail": {
+          "score": 0.0,
+          "criteria": [
+            {
+              "name": "G1",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G1",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G1\", \"verdict\": \"pass\"}"
+            },
+            {
+              "name": "G2",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G2",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G2\", \"verdict\": \"pass\"}"
+            },
+            {
+              "name": "G3",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G3",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G3\", \"verdict\": \"pass\"}"
+            },
+            {
+              "name": "G4",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G4",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G4\", \"verdict\": \"pass\"}"
+            },
+            {
+              "name": "G5",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G5",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G5\", \"verdict\": \"pass\"}"
+            },
+            {
+              "name": "G6",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G6",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G6\", \"verdict\": \"pass\"}"
+            },
+            {
+              "name": "G7",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G7",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G7\", \"verdict\": \"fail\"}"
+            },
+            {
+              "name": "G8",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 5.0,
+              "description": "G8",
+              "reasoning": "{\"gate\": [\"pass_to_pass_failed:xv/2.17.1/test_out_of_date_older_cache_unused\"], \"item\": \"G8\", \"verdict\": \"pass\"}"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "fontconfig-task-cli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The two command-line agents the image preinstalls, pinned for npm ci.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.311",
+    "@openai/codex": "0.166.0"
+  }
+}

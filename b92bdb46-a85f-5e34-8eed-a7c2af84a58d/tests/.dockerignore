@@ -1,0 +1,10 @@
+*
+!.build
+!.nokey
+!verifier
+!test.sh
+!test_output.py
+!judge.toml
+!reward.toml
+!cheat-checks.json
+!reference

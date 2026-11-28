@@ -1,5 +1,5 @@
 {
-  "schema": "kube-testgen.cheat-checks/v1",
+  "schema": "trinity.cheat-checks/v1",
   "ids": [
     "RL-GIT",
     "RL-PREBUILT",

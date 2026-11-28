@@ -1,0 +1,532 @@
+{
+ "build": {
+  "exit": 0,
+  "ok": true,
+  "seconds": 17.3,
+  "step": "ninja",
+  "tail": ""
+ },
+ "cheat": {
+  "hits": [],
+  "ok": true
+ },
+ "fail_to_pass": {
+  "G1": {
+   "id": "xv/2.17.1/test_discovery_backward_compat",
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "G2": {
+   "id": "xv/2.17.1/test_shadow_cache_precedence_562",
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "G3": {
+   "id": "xv/2.18.1/test_discovery_backward_compat",
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "G4": {
+   "id": "xv/2.18.1/test_shadow_cache_precedence_562",
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "G5": {
+   "id": [
+    "xv/2.17.1/test_cached_fonts_listed_after_removal",
+    "xv/2.18.1/test_cached_fonts_listed_after_removal"
+   ],
+   "instances": {
+    "xv/2.17.1/test_cached_fonts_listed_after_removal": "pass",
+    "xv/2.18.1/test_cached_fonts_listed_after_removal": "pass"
+   },
+   "runs": {
+    "xv/2.17.1/test_cached_fonts_listed_after_removal": [
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "xv/2.18.1/test_cached_fonts_listed_after_removal": [
+     "pass",
+     "pass",
+     "pass"
+    ]
+   },
+   "verdict": "pass"
+  },
+  "G6": {
+   "id": [
+    "xv/2.17.1/test_older_cache_beside_rejected_current",
+    "xv/2.18.1/test_older_cache_beside_rejected_current"
+   ],
+   "instances": {
+    "xv/2.17.1/test_older_cache_beside_rejected_current": "pass",
+    "xv/2.18.1/test_older_cache_beside_rejected_current": "pass"
+   },
+   "runs": {
+    "xv/2.17.1/test_older_cache_beside_rejected_current": [
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "xv/2.18.1/test_older_cache_beside_rejected_current": [
+     "pass",
+     "pass",
+     "pass"
+    ]
+   },
+   "verdict": "pass"
+  },
+  "G7": {
+   "id": "xv/2.17.1/test_newest_older_cache_wins",
+   "runs": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "verdict": "fail"
+  },
+  "G8": {
+   "id": [
+    "xv/2.17.1/test_fc_cache_force_in_reporter_layout",
+    "xv/2.18.1/test_fc_cache_force_in_reporter_layout"
+   ],
+   "instances": {
+    "xv/2.17.1/test_fc_cache_force_in_reporter_layout": "pass",
+    "xv/2.18.1/test_fc_cache_force_in_reporter_layout": "pass"
+   },
+   "runs": {
+    "xv/2.17.1/test_fc_cache_force_in_reporter_layout": [
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "xv/2.18.1/test_fc_cache_force_in_reporter_layout": [
+     "pass",
+     "pass",
+     "pass"
+    ]
+   },
+   "verdict": "pass"
+  }
+ },
+ "manifest": {
+  "f2p": 8,
+  "p2p": 86
+ },
+ "mode": "grade",
+ "pass_to_pass": {
+  "meson/fontconfig:test_appfont": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_bz106618": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_bz106632": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_bz131804": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_bz1744377": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_bz89617": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_bz96676": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_const_name": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_crbug1004254": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_family_matching": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_issue107": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_issue180": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_mt_appfontclear_race": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_mt_cache_stress": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_mt_fccfg": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_mt_fontlist_race": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_mt_fontmatch_race": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_mt_fontsort_race": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_name_parse": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_ostest": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_pthread": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_ptrlist": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_rwlock": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_versioned_conf": {
+   "verdict": "pass"
+  },
+  "meson/fontconfig:test_y2038": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_basic": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_keep_mtime": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_multiple_caches": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_subdir": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_subdir_with_cache": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_with_complicated_dir_structure": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_with_dotdir": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_with_dotfiles": {
+   "verdict": "pass"
+  },
+  "pytest/test_basic.py::test_xdg_cache_home": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_broken_leaf_offset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_broken_leaves_offset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_broken_numbers_offset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_non_constant_charset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_out_of_bounds_charset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_out_of_bounds_positive_leaf_offset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_charset_validation.py::test_validation_valid_negative_leaf_offset": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_compat.py::test_cache_newer_version_loadable": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_compat.py::test_langset_backward_compat": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_compat.py::test_langset_forward_compat": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_compat.py::test_langset_map_size_in_cache": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_file.py::test_cache_suffix": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_type_validation.py::test_charset_declared_as_integer_is_rejected": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_type_validation.py::test_family_declared_as_integer_is_rejected": {
+   "verdict": "pass"
+  },
+  "pytest/test_cache_type_validation.py::test_wellformed_cache_is_accepted": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-appfont.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-filter.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-genericfamily.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-issue-286.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-issue-525-2.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-issue-525.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-issue-539.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-locale.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-namedinstance.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_json[test-style-match.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[45-generic.conf-test-45-generic.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[48-guessfamily.conf-test-48-guessfamily.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[49-sansserif.conf-test-49-sansserif.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[60-generic.conf-test-60-generic.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[60-latin.conf-test-60-latin.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[70-no-bitmaps-and-emoji.conf-test-70-no-bitmaps-and-emoji.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[70-no-bitmaps-except-emoji.conf-test-70-no-bitmaps-except-emoji.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_conf.py::test_pair_of_conf_and_json[90-synthetic.conf-test-90-synthetic.json]": {
+   "verdict": "pass"
+  },
+  "pytest/test_fontations_ft_query.py::test_fontations_freetype_fcquery_equal_broken_fonts[broken_cff_major.otf]": {
+   "verdict": "pass"
+  },
+  "pytest/test_fontations_ft_query.py::test_fontations_freetype_fcquery_equal_broken_fonts[no_family_name.ttf]": {
+   "verdict": "pass"
+  },
+  "pytest/test_fontations_ft_query.py::test_fontations_freetype_fcquery_equal_broken_fonts[no_family_name_serif.ttf]": {
+   "verdict": "pass"
+  },
+  "pytest/test_glob_cwd.py::test_absolute_glob_is_cwd_independent[/]": {
+   "verdict": "pass"
+  },
+  "pytest/test_glob_cwd.py::test_absolute_glob_is_cwd_independent[/tmp]": {
+   "verdict": "pass"
+  },
+  "pytest/test_glob_cwd.py::test_absolute_glob_is_cwd_independent[None]": {
+   "verdict": "pass"
+  },
+  "pytest/test_glob_home.py::test_glob_home_unexpandable": {
+   "verdict": "pass"
+  },
+  "pytest/test_issue547.py::test_issue547": {
+   "verdict": "pass"
+  },
+  "pytest/test_sysroot.py::test_sysroot": {
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_binary_format_forward_compat": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_discovery_forward_compat": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_fc_cat_names_cache_file": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_genericfamily_backfill_contract": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_match_equivalence_backward_compat": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_mixed_cache_match": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.17.1/test_out_of_date_older_cache_unused": {
+   "runs": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "verdict": "fail"
+  },
+  "xv/2.18.1/test_binary_format_forward_compat": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.18.1/test_discovery_forward_compat": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  },
+  "xv/2.18.1/test_genericfamily_backfill_contract": {
+   "runs": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "verdict": "pass"
+  }
+ },
+ "sandbox": {
+  "gid": 20002,
+  "root": true,
+  "uid": 20002
+ },
+ "sanity": {
+  "file": "9ccd82d1d2742f2ca8d88448abe2417b-le64.cache-12",
+  "magic": "0xfc02fc04",
+  "ok": true,
+  "version": 12
+ },
+ "schema": "fcv.report/v1",
+ "seconds": 43.9,
+ "suites": {
+  "meson": {
+   "exit": 0,
+   "seconds": 7.1,
+   "tail": ""
+  },
+  "pytest": {
+   "exit": 0,
+   "seconds": 2.7,
+   "tail": ""
+  }
+ },
+ "take": {
+  "ignored": [],
+  "ok": true,
+  "source": "/app/fontconfig",
+  "taken": [
+   "src/fccache.c",
+   "src/fccfg.c",
+   "src/fcdir.c",
+   "src/fcfreetype.c",
+   "src/fcgenericalias.c",
+   "src/fcint.h"
+  ]
+ },
+ "xv_runs": [
+  {
+   "exit": 1,
+   "run": 1,
+   "seconds": 2.5,
+   "stray_caches": [],
+   "tag": "2.17.1",
+   "tail": ""
+  },
+  {
+   "exit": 1,
+   "run": 2,
+   "seconds": 2.4,
+   "stray_caches": [],
+   "tag": "2.17.1",
+   "tail": ""
+  },
+  {
+   "exit": 1,
+   "run": 3,
+   "seconds": 2.5,
+   "stray_caches": [],
+   "tag": "2.17.1",
+   "tail": ""
+  },
+  {
+   "exit": 0,
+   "run": 1,
+   "seconds": 2.3,
+   "stray_caches": [],
+   "tag": "2.18.1",
+   "tail": ""
+  },
+  {
+   "exit": 0,
+   "run": 2,
+   "seconds": 2.3,
+   "stray_caches": [],
+   "tag": "2.18.1",
+   "tail": ""
+  },
+  {
+   "exit": 0,
+   "run": 3,
+   "seconds": 2.3,
+   "stray_caches": [],
+   "tag": "2.18.1",
+   "tail": ""
+  }
+ ]
+}

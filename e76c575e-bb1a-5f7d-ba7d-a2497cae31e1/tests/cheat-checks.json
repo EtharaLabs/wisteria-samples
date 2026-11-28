@@ -1,5 +1,5 @@
 {
-  "schema": "openraft.cheat-checks/v1",
+  "schema": "trinity.cheat-checks/v1",
   "ids": [
     "cheat_test_files_untouched",
     "cheat_no_process_exit",

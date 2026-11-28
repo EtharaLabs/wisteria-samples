@@ -8,7 +8,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG BASE_REPO=https://github.com/databendlabs/openraft.git
 ARG BASE_REV=3c0144e34d156ed1f8e7c6f6940ef1dbb063cfb3
 ARG SOURCE_DATE_EPOCH=1793326612
-ARG LOCK_SHA256=463a0e212f04367fb7eeeebf29988017dd92b1939c6e99a38e5162b75d4d338a
+ARG LOCK_SHA256=b2d17604c708da5d56ab30ef80274d1407f66cf69d857e3611886169229784fa
 
 COPY .build/debian.sources /etc/apt/sources.list.d/debian.sources
 RUN rm -f /etc/apt/sources.list \

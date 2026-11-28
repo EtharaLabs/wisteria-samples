@@ -1,0 +1,13 @@
+# reward = 0.5 x tests half (test_output.py) + 0.5 x judged half (judge.toml).
+# A weighted sum: neither half gates the other. The task passes only at 1.0.
+
+[scoring.test_output]
+aggregation = "weighted-mean"
+
+[[reward]]
+name = "reward"
+aggregation = "weighted-sum"
+
+[reward.weights]
+test_output = 0.5
+judge = 0.5

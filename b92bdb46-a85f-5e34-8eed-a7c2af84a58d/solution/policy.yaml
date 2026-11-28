@@ -1,0 +1,11 @@
+schema: trinity.capability-policy/v1
+channels:
+  read: restricted
+  write: restricted
+  execute: allowed
+  network: restricted
+  environment: restricted
+  timing: restricted
+  ipc: restricted
+  resource: restricted
+  context: restricted

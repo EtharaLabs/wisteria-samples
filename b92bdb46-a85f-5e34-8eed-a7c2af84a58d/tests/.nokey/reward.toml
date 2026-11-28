@@ -1,0 +1,15 @@
+# Scoring for a run that reaches no judge, used only when the runner sets neither
+# ANTHROPIC_API_KEY nor OPENAI_API_KEY. tests/test.sh then stages this file beside a copy of
+# tests/test_output.py and runs Reward Kit over that directory, so the reward is the tests half
+# at full scale and Reward Kit is still the one writer of the reward. The file sits in a
+# dot-directory, which Reward Kit never reads as a dimension of /tests.
+
+[scoring.test_output]
+aggregation = "weighted-mean"
+
+[[reward]]
+name = "reward"
+aggregation = "weighted-sum"
+
+[reward.weights]
+test_output = 1.0
