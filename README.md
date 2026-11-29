@@ -31,7 +31,7 @@ Each bundle is one Harbor task in a directory named by its content-derived uuid5
 | Bundles | 4 of 5 |
 | Sealed | 4 of 4 |
 | Registrations | sample (4) |
-| Audit verdicts | none (4) |
+| Audit verdicts | none (3), retained (1) |
 | Harbor schema | 1.4 (4) |
 
 Pass rates are measured by the trials recorded in each bundle, not by a signed pilot, and no tier is claimed.
@@ -42,8 +42,8 @@ A model marked unattested counts trials the bundle held when it was sealed, and 
 | --- | --- | --- | --- | --- | --- |
 | dba14210-8a3b-5c67-8beb-c715e9c75627 | not yet measured | - | - | - | - |
 | b92bdb46-a85f-5e34-8eed-a7c2af84a58d | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
-| b4321f39-1196-5335-9087-ad4c9a0fba23 | not yet measured | - | - | - | - |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | not yet measured | - | - | - | - |
+| b4321f39-1196-5335-9087-ad4c9a0fba23 | not yet measured | - | - | - | - |
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
@@ -65,10 +65,10 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| dba14210-8a3b-5c67-8beb-c715e9c75627 | none | `5cc9cd4a0f993bcdf8dd37b4ae919d222b5faecb52a9a6e1ac2dc319fd0be175` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
+| dba14210-8a3b-5c67-8beb-c715e9c75627 | retained | `5cc9cd4a0f993bcdf8dd37b4ae919d222b5faecb52a9a6e1ac2dc319fd0be175` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | b92bdb46-a85f-5e34-8eed-a7c2af84a58d | none | `2fbab894d23f55b40207b7a25dcf2d7cf15fbc6df0c809f7a7dedcc9b4d24729` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
-| b4321f39-1196-5335-9087-ad4c9a0fba23 | none | `21aabcc6f167476d7eb30eec1cb99fdf2008d0f73371a783ba6f78165925e77c` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | none | `f286e173490ed9e529565087f00f166f401a6aef80770d1e0dfb448a739b64c1` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
+| b4321f39-1196-5335-9087-ad4c9a0fba23 | none | `d68e8efeb04f1df86c0ac50a6717216b6998828b2fc5ad2632919d15bb9409e6` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 
 | Keyword | Bundles |
 | --- | --- |
@@ -99,8 +99,8 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | --- | --- | --- | --- | --- |
 | [`dba14210-8a3b-5c67-8beb-c715e9c75627`](dba14210-8a3b-5c67-8beb-c715e9c75627/) | `ethara/dba14210-8a3b-5c67-8beb-c715e9c75627` | go, kubernetes, memory-leak, opentelemetry-collector, rewardkit, test-generation | sample | 2026-11-28T15:24:38Z |
 | [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | `wisteria/fontconfig-older-cache-562` | backward-compatibility, c, flatpak, font-cache, fontconfig, root-cause | sample | 2026-11-28T22:29:09Z |
-| [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | `ethara/b4321f39-1196-5335-9087-ad4c9a0fba23` | go, nats-server, race-detector, radix-tree, test-generation | sample | 2026-11-29T05:54:48Z |
 | [`e76c575e-bb1a-5f7d-ba7d-a2497cae31e1`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/) | `ethara/e76c575e-bb1a-5f7d-ba7d-a2497cae31e1` | bug-fix, consensus, crash-recovery, leader-election, openraft, raft, rust | sample | 2026-11-29T05:55:20Z |
+| [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | `ethara/b4321f39-1196-5335-9087-ad4c9a0fba23` | go, nats-server, race-detector, radix-tree, test-generation | sample | 2026-11-29T21:40:53Z |
 
 ## Harbor format walkthrough
 
