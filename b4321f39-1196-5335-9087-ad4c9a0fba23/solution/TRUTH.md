@@ -1,4 +1,4 @@
-# Ground truth: ethara/b4321f39-1196-5335-9087-ad4c9a0fba23, version 2.1.2
+# Ground truth: ethara/b4321f39-1196-5335-9087-ad4c9a0fba23, version 2.1.3
 
 Test generation on nats-server `server/stree`: wildcard characters inside a token.
 
@@ -30,7 +30,8 @@ from the instruction: with `KV.a`, `KV.apple`, `KV.avocado`, `KV.banana` stored,
 nothing.
 
 This is a test-generation task: the agent writes `_test.go` files, which are graded against a
-hidden pool of implementations, not against the upstream tests (`instruction.md`).
+hidden pool of implementations, not against the upstream tests (`instruction.md`: they must pass
+on a correct fix, fail on any change that breaks a rule and give the same result on every run).
 
 ## Code states (the pool)
 
@@ -76,7 +77,9 @@ failing.
   cpus = 2`), a run over 60 s (timeout), a result that depends on the seed or GOMAXPROCS (the
   three runs disagree).
 - A member counts as rejected only if all three runs fail and as accepted only if all three pass;
-  a mixed result earns nothing (`instruction.md`). A test binary that does not compile counts as
+  a mixed result earns nothing (`instruction.md`: the tests must pass on a correct fix, fail on any
+  change that breaks a rule and give the same result on every run). A test binary that does not
+  compile counts as
   failing every run (`build_failed`).
 - Order: `c01_upstream` first, then the other correct members, then the incorrect ones, each group
   shuffled per grading. When a correct member is not accepted, grading stops and the rest are
@@ -124,7 +127,9 @@ failing.
 ## Grading
 
 - reward = compiled (`tests/reward.toml`: `reward` weights test_output 1.0, judge 0.0). This is
-  the rule `instruction.md` states, and it holds whether the judge runs, fails or is not called.
+  the score for what `instruction.md` asks of the tests (they must pass on a correct fix, fail on
+  any change that breaks a rule and give the same result on every run), and it holds whether the
+  judge runs, fails or is not called.
 - compiled = incorrect members rejected / 60, and 0 unless every correct member is accepted
   (`tests/grader/main.go` `grade`; restated over the matrix in `tests/test_output.py`
   `pool_reward`).
@@ -244,7 +249,14 @@ failing.
 
 ## Versions
 
-- 2.1.2 (this bundle): `instruction.md` line 27 states the run requirements as requirements on the
+- 2.1.3 (this bundle): `instruction.md` no longer describes how the submitted suite is evaluated.
+  After CRUCIBLE's statement-privacy review fired `STMT_GRADING_DISCLOSED`, the three sentences of
+  line 9 on correct and incorrect fixes and on when the suite accepts or rejects a fix became one
+  obligation on the tests alone: they must pass on a correct fix, fail on any change that breaks a
+  rule and give the same result on every run. This file's three citations of that text changed to
+  match, and `task.toml` `version` became 2.1.3. No graded byte and no image byte changed, so both
+  images keep the `org.opencontainers.image.version` label 2.1.2.
+- 2.1.2: `instruction.md` line 27 states the run requirements as requirements on the
   tests (they must not read the package's non-test source files, must not write into the package
   directory, must not need more than 2 CPUs or any privilege), and line 24 names
   `/app/server/stree/testdata/` and `/app/server/stree` by absolute path; the agent image's user is
