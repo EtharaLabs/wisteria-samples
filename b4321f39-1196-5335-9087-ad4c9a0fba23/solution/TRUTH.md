@@ -193,7 +193,7 @@ failing.
   build-time warm-up. No file capabilities are set. The grader's code also handles a non-root start
   (by capabilities, or unisolated with `runner_isolated: false`); with the verifier running as root
   neither path is taken.
-- Both images end on `USER root`, as the task runtime starts images that way.
+- Both images end on a non-root `USER`: uid 1000 (dev) in the agent image and uid 10001 in the verifier image. task.toml runs the agent as uid 1000 and the verifier as root.
 - Network: the verifier may reach the judge's host only (`api.anthropic.com`, `[verifier]` and
   `[verifier.environment]`), so submitted test code, which runs in the verifier as uid 10002, can
   too. It runs with a fixed environment holding no credential, and uid 10002 cannot read the

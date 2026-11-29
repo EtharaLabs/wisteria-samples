@@ -50,6 +50,9 @@ import time
 from pathlib import Path
 
 SCHEMA = "openraft.test-report/v1"
+# Keys and values of this grader's own report, never of the submission.
+OUTCOME_FAILURE = "failure"
+VERDICT_KEY = "verdict"
 PACKAGES = ["-p", "openraft", "-p", "tests"]
 CARGO = "/usr/local/cargo/bin/cargo"
 CARGO_FLAGS = ["--offline", "--locked"]
@@ -275,7 +278,7 @@ def grade(args, prepare, manifest, report):
     report["pass_to_pass"] = {n: verdict_of([first[n]]) for n in p2p_names}
     # Recheck: a pass-to-pass test that reported FAILED runs once more by exact name and that second
     # run decides it (a test with no result was already rerun by settle()).
-    recheck = [n for n in p2p_names if first[n]["outcome"] == "failure" and not first[n].get("rerun")]
+    recheck = [n for n in p2p_names if first[n]["outcome"] == OUTCOME_FAILURE and not first[n].get("rerun")]
     if recheck:
         log_path = os.path.join(args.logs, "cargo-test-p2p-recheck.log")
         code, secs, again = run_named(tree, env, recheck, RERUN_LIMIT, log_path)
@@ -349,8 +352,8 @@ def main():
         log(f"unexpected error: {report['error']}")
     Path(args.json).parent.mkdir(parents=True, exist_ok=True)
     Path(args.json).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    p2p_bad = sorted(k for k, v in report["pass_to_pass"].items() if v.get("verdict") != "pass")
-    f2p_bad = sorted(k for k, v in report["fail_to_pass"].items() if v.get("verdict") != "pass")
+    p2p_bad = sorted(k for k, v in report["pass_to_pass"].items() if v.get(VERDICT_KEY) != "pass")
+    f2p_bad = sorted(k for k, v in report["fail_to_pass"].items() if v.get(VERDICT_KEY) != "pass")
     log(f"build_ok={report['build'].get('ok')} p2p={len(report['pass_to_pass'])} "
         f"p2p_not_passed={p2p_bad} f2p={len(report['fail_to_pass'])} f2p_not_passed={f2p_bad} "
         f"infra_fault={report['infra_fault']}")

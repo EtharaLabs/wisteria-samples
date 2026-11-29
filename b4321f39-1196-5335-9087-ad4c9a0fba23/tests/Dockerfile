@@ -174,5 +174,5 @@ RUN set -eu; \
     chmod 0750 /tests/test.sh /opt/grader/bin/grader
 
 WORKDIR /app
-USER root
+USER 10001:10001
 CMD ["bash"]

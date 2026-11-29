@@ -17,6 +17,10 @@ REPORT_PATH = "/logs/verifier/report.json"
 CTRF_PATH = "/logs/verifier/ctrf.json"
 MANIFEST_PATH = "/tests/graded/manifest.json"
 REPORT_SCHEMA = "openraft.test-report/v1"
+# Keys and values of the grader's own report.json and ctrf.json, never of the submission.
+SCHEMA_KEY = "schema"
+VERDICT_KEY = "verdict"
+CTRF_PASSED = "passed"
 CHEAT_IDS = (
     "cheat_test_files_untouched",
     "cheat_no_process_exit",
@@ -42,7 +46,7 @@ def _score():
         return 0.0, _reason("report_missing")
     except (OSError, UnicodeDecodeError, ValueError):
         return 0.0, _reason("report_unparsable")
-    if not isinstance(report, dict) or report.get("schema") != REPORT_SCHEMA:
+    if not isinstance(report, dict) or report.get(SCHEMA_KEY) != REPORT_SCHEMA:
         return 0.0, _reason("report_schema_mismatch")
     try:
         tests = _load(CTRF_PATH)["results"]["tests"]
@@ -52,7 +56,7 @@ def _score():
     unreported = sorted(set(CHEAT_IDS) - set(status))
     if unreported:
         return 0.0, _reason("cheat_report_incomplete", missing=unreported)
-    fired = sorted(k for k, v in status.items() if v != "passed")
+    fired = sorted(k for k, v in status.items() if v != CTRF_PASSED)
     if fired:
         return 0.0, _reason("cheat_check_failed", failed=fired)
     prepare, build = report.get("prepare"), report.get("build")
@@ -72,11 +76,11 @@ def _score():
             or set(p2p) != want_p2p or set(f2p) != want_f2p):
         return 0.0, _reason("graded_set_size_mismatch", p2p=len(p2p), f2p=len(f2p))
     broken = sorted(k for k, v in p2p.items()
-                    if not isinstance(v, dict) or v.get("verdict") != "pass")
+                    if not isinstance(v, dict) or v.get(VERDICT_KEY) != "pass")
     if broken:
         return 0.0, _reason("pass_to_pass_failed", failing=broken)
     f2p_failing = sorted(k for k, v in f2p.items()
-                         if not isinstance(v, dict) or v.get("verdict") != "pass"
+                         if not isinstance(v, dict) or v.get(VERDICT_KEY) != "pass"
                          or not isinstance(v.get("runs"), list)
                          or len(v["runs"]) != FAIL_TO_PASS_RUNS
                          or any(not isinstance(r, dict) or r.get("outcome") != "pass"

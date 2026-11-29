@@ -89,6 +89,6 @@ USER 1000:1000
 WORKDIR /app
 RUN go test -count=1 -race ./server/stree/ > /dev/null
 
-# The image ends as root (the Smoldata runtime rule); task.toml runs the agent as uid 1000 (dev).
-USER root
+# The image ends as the agent user dev (uid 1000), the uid task.toml runs the agent as.
+USER 1000:1000
 CMD ["bash"]

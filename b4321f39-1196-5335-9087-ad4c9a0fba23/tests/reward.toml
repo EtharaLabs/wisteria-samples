@@ -8,7 +8,7 @@
 #   weight 0 in the reward.
 #
 # The named scores:
-#   reward    test_output alone (judge weight 0): the graded outcome.
+#   reward    test_output alone, with the judge left out: the graded outcome.
 #   compiled  test_output alone: the same number, the judge-free score.
 #   judged    judge alone, for information.
 #   blended   0.85 test_output + 0.15 judge, for information; nothing reads it as the reward.

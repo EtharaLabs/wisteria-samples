@@ -1,5 +1,5 @@
 # tests/reward.toml without the judge dimension: the compiled dimension alone. The reward is the
-# same number with or without the judge (tests/reward.toml gives the judge weight 0). This is the
+# same number with or without the judge (the reward table of tests/reward.toml leaves the judge out). This is the
 # rule tests/test.sh scores when the judge cannot be used (no judge key, judge input not staged,
 # Reward Kit failed, or an incomplete or inconsistent judge result): reward = compiled =
 # tests/test_output.py's score, recomputed exactly from grading.json, with

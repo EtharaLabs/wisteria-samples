@@ -1,3 +1,4 @@
+<!-- The judge's reference copy of the root-cause note. -->
 # Root cause: a restored leader reuses a log id it lost in a crash
 
 ## What goes wrong across the restart

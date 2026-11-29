@@ -33,6 +33,7 @@ GRADING_PATH: Final = str(LOGS / "grading.json")
 CTRF_PATH: Final = LOGS / "ctrf.json"
 REWARD_TXT: Final = LOGS / "reward.txt"
 GATE_MEMBER: Final = "c01_upstream"
+ACCEPTED_VERDICT: Final = "accepted"
 REJECTED_VERDICTS: Final = frozenset({"rejected", "build_failed"})
 RUNNER_UID: Final = 10002  # tests/grader/main.go -uid default
 # The grader's state directory: its harvested copy of the submission lives in <state>/submission.
@@ -93,7 +94,7 @@ def pool_reward(path: str = GRADING_PATH) -> Score:
     }
     correct = [v for k, v in verdicts.values() if k == "correct"]
     incorrect = [v for k, v in verdicts.values() if k == "incorrect"]
-    accepted = sum(v == "accepted" for v in correct)
+    accepted = sum(v == ACCEPTED_VERDICT for v in correct)
     rejected = sum(v in REJECTED_VERDICTS for v in incorrect)
     counts = {
         "correct": len(correct),
@@ -101,7 +102,7 @@ def pool_reward(path: str = GRADING_PATH) -> Score:
         "incorrect": len(incorrect),
         "incorrect_rejected": rejected,
     }
-    if verdicts.get(GATE_MEMBER) != ("correct", "accepted"):
+    if verdicts.get(GATE_MEMBER) != ("correct", ACCEPTED_VERDICT):
         score = 0.0
         reason = "gate_member_not_accepted"
     elif accepted != len(correct):
@@ -203,9 +204,10 @@ def write_ctrf(score: Score) -> None:
         {"name": name, "status": status, "duration": 0, "message": message}
         for name, (status, message) in outcomes.items()
     ]
+    statuses = [t["status"] for t in tests]
     summary = {
         "tests": len(tests),
-        **{s: sum(t["status"] == s for t in tests) for s in ("passed", "failed", "skipped")},
+        **{s: sum(x == s for x in statuses) for s in ("passed", "failed", "skipped")},
         "pending": 0,
         "other": 0,
         "start": 0,

@@ -53,7 +53,7 @@ RUN rm -f /etc/apt/sources.list \
 
 # Reward Kit's installer and the hash-locked manifest it installs from. The installer is checked
 # against its digest by sha256sum below (Kaniko ignores ADD --checksum).
-ADD https://bootstrap.pypa.io/pip/zipapp/pip-26.3.pyz /opt/pip/pip.pyz
+ADD --checksum=sha256:be510f6d23d345eeabdd3eec2599a3ca2df3cbc98c4afbe2631561ca12e744d7 https://bootstrap.pypa.io/pip/zipapp/pip-26.3.pyz /opt/pip/pip.pyz
 COPY .build/rewardkit.lock /opt/pip/rewardkit.lock
 
 ARG TARGETARCH
@@ -183,3 +183,6 @@ RUN chmod 0700 /tests/reference \
  && chmod 0600 /tests/reference/diagnosis.md /tests/judge.toml
 
 WORKDIR /tests
+# The verifier runs as root through task.toml [verifier].user. The image ends on nobody (65534), never on
+# the sandbox uid 20002, whose kill -1 in tests/test.sh would otherwise reach the container's main process.
+USER 65534:65534

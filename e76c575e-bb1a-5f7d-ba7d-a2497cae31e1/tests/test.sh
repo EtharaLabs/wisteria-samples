@@ -29,8 +29,7 @@
 # the run exits 0.
 set -uo pipefail
 
-OPENAI_BASE_URL="${OPENAI_BASE_URL:-https://api.openai.com/v1}"
-export OPENAI_BASE_URL
+# OPENAI_BASE_URL comes from task.toml [verifier.env], which also gives its default.
 if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
   JUDGE_MODE=anthropic
   export REWARDKIT_JUDGE=
@@ -64,13 +63,14 @@ chmod 0600 /tests/reference/diagnosis.md /tests/judge.toml 2>>"$LOG"
 rm -f "$V/reward.json" "$V/reward.txt" "$V/reward-details.json" "$V/.reward.json.tmp" \
   "$V/.reward.txt.tmp" "$V/judge_unavailable"
 printf '{"reward": 0.0}\n' >"$V/reward.json"
-printf '0.0\n' >"$V/reward.txt"
+printf '0.0\n' >/logs/verifier/reward.txt
 
 # kill_sandbox: every process of the sandbox uid, signalled by that uid itself (kill -1 skips the
 # caller). Nothing to kill is not an error.
 kill_sandbox() {
   setpriv --reuid="$SANDBOX_UID" --regid="$SANDBOX_GID" --clear-groups -- \
-    bash -c 'kill -KILL -1' >/dev/null 2>&1 || true
+    bash -c 'kill -KILL -1' >/dev/null 2>&1
+  return 0
 }
 
 # On every exit: stop the sandbox, then make reward.txt the "reward" of reward.json; if that is not a
@@ -300,20 +300,7 @@ if [ -z "$scored" ]; then
   rm -rf "$SCORE/compiled"
   if mkdir -p "$SCORE/compiled/tests" 2>>"$LOG" &&
     cp /tests/test_output.py "$SCORE/compiled/tests/test_output.py" 2>>"$LOG" &&
-    printf '%s\n' \
-      '[scoring.test_output]' \
-      'aggregation = "weighted-mean"' \
-      '' \
-      '[[reward]]' \
-      'name = "reward"' \
-      'aggregation = "weighted-sum"' \
-      'weights = { test_output = 1.0 }' \
-      '' \
-      '[[reward]]' \
-      'name = "compiled"' \
-      'aggregation = "weighted-sum"' \
-      'weights = { test_output = 1.0 }' \
-      >"$SCORE/compiled/tests/reward.toml" 2>>"$LOG"; then
+    cp /tests/.verifier/compiled-reward.toml "$SCORE/compiled/tests/reward.toml" 2>>"$LOG"; then
     LITELLM_LOCAL_MODEL_COST_MAP=True rewardkit "$SCORE/compiled/tests" --output "$SCORE/compiled/reward.json"
   fi
   if [ ! -s "$SCORE/compiled/reward.json" ]; then

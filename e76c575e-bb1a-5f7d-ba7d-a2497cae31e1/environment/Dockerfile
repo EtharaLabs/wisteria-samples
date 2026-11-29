@@ -120,8 +120,8 @@ RUN env -C /app/openraft PWD=/app/openraft OLDPWD=/ \
 ENTRYPOINT []
 CMD ["bash"]
 WORKDIR /app/openraft
-# Work in the container runs as the task's [agent].user (10001:10001, user dev); the image itself
-# ends as root.
+# Work in the container runs as the task's [agent].user (10001:10001, user dev). The steps below
+# install the CLIs as root, and the image ends as user dev.
 USER root
 
 # The CLIs on the default PATH, where `command -v codex` / `command -v claude` find them for user
@@ -153,3 +153,5 @@ RUN mkdir -p /etc/codex /etc/claude-code \
  && grep -qx 'web_search = "disabled"' /etc/codex/managed_config.toml \
  && grep -qxF '{"permissions": {"deny": ["WebSearch", "WebFetch"]}}' /etc/claude-code/managed-settings.json \
  && echo "cli: managed configs in place"
+
+USER 10001:10001
