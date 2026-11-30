@@ -2,9 +2,9 @@
 
 # wisteria: samples
 
-<p align="center"><b>The wisteria samples lane: 4 of 5 Harbor task bundles.</b></p>
+<p align="center"><b>The wisteria samples lane: 3 of 5 Harbor task bundles.</b></p>
 
-<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-4_of_5-845EF7" alt="bundles: 4 of 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-4-845EF7" alt="sealed: 4"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-1_of_4%2C_1_unattested-845EF7" alt="measured: 1 of 4, 1 unattested"></a></p>
+<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-3_of_5-845EF7" alt="bundles: 3 of 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-3-845EF7" alt="sealed: 3"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-1_of_3%2C_1_unattested-845EF7" alt="measured: 1 of 3, 1 unattested"></a></p>
 
 <p align="center"><sub><a href="#research-paper">Research paper</a> | <a href="#research-problem-statement">Research problem statement</a> | <a href="#research-experimentation-design">Research experimentation design</a> | <a href="#task-overview">Task overview</a> | <a href="#harbor-format-walkthrough">Harbor format walkthrough</a> | <a href="#contact">Contact</a></sub></p>
 
@@ -28,11 +28,11 @@ Each bundle is one Harbor task in a directory named by its content-derived uuid5
 
 | Property | Value |
 | --- | --- |
-| Bundles | 4 of 5 |
-| Sealed | 4 of 4 |
-| Registrations | sample (4) |
-| Audit verdicts | none (3), retained (1) |
-| Harbor schema | 1.4 (4) |
+| Bundles | 3 of 5 |
+| Sealed | 3 of 3 |
+| Registrations | sample (3) |
+| Audit verdicts | none (3) |
+| Harbor schema | 1.4 (3) |
 
 Pass rates are measured by the trials recorded in each bundle, not by a signed pilot, and no tier is claimed.
 
@@ -40,7 +40,6 @@ A model marked unattested counts trials the bundle held when it was sealed, and 
 
 | Bundle | Model | Trials | Successes | pass@1 | pass@5 |
 | --- | --- | --- | --- | --- | --- |
-| dba14210-8a3b-5c67-8beb-c715e9c75627 | not yet measured | - | - | - | - |
 | b92bdb46-a85f-5e34-8eed-a7c2af84a58d | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | not yet measured | - | - | - | - |
 | b4321f39-1196-5335-9087-ad4c9a0fba23 | not yet measured | - | - | - | - |
@@ -56,24 +55,21 @@ xychart-beta
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
 xychart-beta
-    x-axis ["go", "test-generation", "backward-compatibility", "bug-fix", "c", "consensus", "crash-recovery", "flatpak", "font-cache", "fontconfig"]
-    y-axis 0 --> 2
-    bar [2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+    x-axis ["backward-compatibility", "bug-fix", "c", "consensus", "crash-recovery", "flatpak", "font-cache", "fontconfig", "go", "leader-election"]
+    y-axis 0 --> 1
+    bar [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 ```
 
 The verdict is the audit outcome recorded at the sealed digest, and `none` means no verdict has landed for that digest yet. Only an authoring run removes a bundle from this lane, so removal waits for the next one.
 
 | uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| dba14210-8a3b-5c67-8beb-c715e9c75627 | retained | `5cc9cd4a0f993bcdf8dd37b4ae919d222b5faecb52a9a6e1ac2dc319fd0be175` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | b92bdb46-a85f-5e34-8eed-a7c2af84a58d | none | `2fbab894d23f55b40207b7a25dcf2d7cf15fbc6df0c809f7a7dedcc9b4d24729` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | none | `f286e173490ed9e529565087f00f166f401a6aef80770d1e0dfb448a739b64c1` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | b4321f39-1196-5335-9087-ad4c9a0fba23 | none | `d68e8efeb04f1df86c0ac50a6717216b6998828b2fc5ad2632919d15bb9409e6` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 
 | Keyword | Bundles |
 | --- | --- |
-| go | 2 |
-| test-generation | 2 |
 | backward-compatibility | 1 |
 | bug-fix | 1 |
 | c | 1 |
@@ -82,22 +78,19 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | flatpak | 1 |
 | font-cache | 1 |
 | fontconfig | 1 |
-| kubernetes | 1 |
+| go | 1 |
 | leader-election | 1 |
-| memory-leak | 1 |
 | nats-server | 1 |
 | openraft | 1 |
-| opentelemetry-collector | 1 |
 | race-detector | 1 |
 | radix-tree | 1 |
 | raft | 1 |
-| rewardkit | 1 |
 | root-cause | 1 |
 | rust | 1 |
+| test-generation | 1 |
 
 | Bundle | Task | Keywords | Registration | Sealed at |
 | --- | --- | --- | --- | --- |
-| [`dba14210-8a3b-5c67-8beb-c715e9c75627`](dba14210-8a3b-5c67-8beb-c715e9c75627/) | `ethara/dba14210-8a3b-5c67-8beb-c715e9c75627` | go, kubernetes, memory-leak, opentelemetry-collector, rewardkit, test-generation | sample | 2026-11-28T15:24:38Z |
 | [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | `wisteria/fontconfig-older-cache-562` | backward-compatibility, c, flatpak, font-cache, fontconfig, root-cause | sample | 2026-11-28T22:29:09Z |
 | [`e76c575e-bb1a-5f7d-ba7d-a2497cae31e1`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/) | `ethara/e76c575e-bb1a-5f7d-ba7d-a2497cae31e1` | bug-fix, consensus, crash-recovery, leader-election, openraft, raft, rust | sample | 2026-11-29T05:55:20Z |
 | [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | `ethara/b4321f39-1196-5335-9087-ad4c9a0fba23` | go, nats-server, race-detector, radix-tree, test-generation | sample | 2026-11-29T21:40:53Z |
