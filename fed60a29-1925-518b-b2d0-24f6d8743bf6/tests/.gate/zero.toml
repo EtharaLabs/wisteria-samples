@@ -1,0 +1,26 @@
+# GENERATED SECTION. DO NOT HAND-EDIT. Source: solution/grounding.yaml via solution/recompute.py.
+#
+# The gate's ZERO route (build item 10f).  This file is the root
+# tests/reward.toml with `reward` set to plain all-pass and no weights, and
+# with the `compiled` table giving the generated gate criterion
+# weight 0.
+#
+# tests/test.sh copies /tests into a scratch directory, puts this file there as
+# reward.toml and writes a gate criterion that scores 0 and names every
+# failed gate.  Under all-pass that zero is enough to score the run 0, which is
+# what a failed gate must do; weight 0 could not remove it from an all-pass
+# table.  `compiled` keeps the root table's weights and gives the gate criterion
+# weight 0, so a failed gate never moves the gate-free score the audit
+# ladder reads.
+
+[[reward]]
+name = "reward"
+aggregation = "all-pass"
+
+[[reward]]
+name = "compiled"
+aggregation = "weighted-mean"
+weights = { test_output = 1.0, judge = 1.0, trinity_gate = 0.0 }
+
+[scoring.test_output]
+aggregation = "weighted-mean"

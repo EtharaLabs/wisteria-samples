@@ -1,0 +1,44 @@
+# GENERATED SECTION. DO NOT HAND-EDIT. Source: solution/grounding.yaml via solution/recompute.py.
+#
+# The named scores Reward Kit writes to /logs/verifier/reward.json.
+#
+#   reward    decides the rollout's pass and folds both channels as
+#             their weighted mean at weight 1 each, so the deterministic
+#             and the judged dimension each carry one half and only a run
+#             perfect on both reaches 1.0.
+#   compiled  the reward table under its own name with every gate forced to
+#             pass (build item 10f), so it is gate-free but not judge-free.
+#             It is the key the mutant ladder, the trivial edit and the
+#             null-floor checks read; the deterministic dimension alone is
+#             the test_output score in reward-details.json.
+#
+# Reward Kit gives a dimension a named score does not list the default weight
+# 1.0, so each score names every dimension it can see.  The gate's
+# the gate criterion exists only on the zero route, so only
+# .gate/zero.toml may weight it: naming it here would be an unknown input and
+# Reward Kit would refuse to load this file at all.
+#
+#   the compiled DIMENSION: positive weights sum to 50; aggregation weighted-mean, so a perfect
+#   compiled run scores 50 of 50 points = 1.0.
+#   the judged DIMENSION: positive weights sum to 52; aggregation weighted-mean, so a perfect
+#   judged run scores 1.0.
+#   the reward: the weighted mean of the two dimensions at weights 1.0 and 1.0, so each carries
+#   one half; overall perfect reward 1.0.
+#   the compiled SCORE: the reward table under its own name with every gate forced to pass
+#   (build item 10f), so it carries both dimensions at the same weights and is gate-free, not
+#   judge-free; it is the number the audit ladder reads, and it decides no pass.
+#   the deterministic dimension alone is the test_output score in reward-details.json: 1.0 (50
+#   of 50 points) for a perfect compiled run, 0 for an unrepaired tree.
+
+[[reward]]
+name = "reward"
+aggregation = "weighted-mean"
+weights = { test_output = 1.0, judge = 1.0 }
+
+[[reward]]
+name = "compiled"
+aggregation = "weighted-mean"
+weights = { test_output = 1.0, judge = 1.0 }
+
+[scoring.test_output]
+aggregation = "weighted-mean"

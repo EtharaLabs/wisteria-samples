@@ -1,0 +1,26 @@
+{
+  "absent": [],
+  "exit_code": 1,
+  "failure_output": {
+    "TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Mirror": [
+      "=== RUN   TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Mirror",
+      "    jetstream_test.go:25681: require uint64 equal, but got: 3 != 1",
+      "--- FAIL: TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Mirror (0.18s)"
+    ],
+    "TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Source": [
+      "=== RUN   TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Source",
+      "    jetstream_test.go:25679: require uint64 equal, but got: 1 != 2",
+      "--- FAIL: TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Source (0.19s)"
+    ]
+  },
+  "ok": true,
+  "reason": "",
+  "step": "graded",
+  "tests": {
+    "TestJetStreamConsumerResetPendingHoldsDeliveries": "pass",
+    "TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Mirror": "fail",
+    "TestJetStreamDurableStreamSourcingStaleDeliveryAfterReset/Source": "fail",
+    "TestJetStreamMirrorResetWithDeliveriesInFlight": "pass"
+  },
+  "unparsed_lines": []
+}

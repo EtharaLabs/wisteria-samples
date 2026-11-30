@@ -1,0 +1,21 @@
+# Ignore everything, then re-admit exactly what the Dockerfile's COPY lines name.
+*
+**/.*
+!workbench-go/
+!pristine/
+!requirements.txt
+!test.sh
+!test_output.py
+!report.py
+!reward.toml
+!judge.toml
+!cheat-checks.json
+!judge/
+!reference/
+# `**/.*` above would drop .gate/; re-admit it explicitly (the last matching pattern decides).
+!.gate/
+!.gate/**
+**/__pycache__
+**/*.pyc
+workbench-go/**/.git
+workbench-go/**/.git/**

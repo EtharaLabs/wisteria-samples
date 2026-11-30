@@ -1,0 +1,341 @@
+{
+  "reward": {
+    "kind": "group",
+    "score": 0.2692,
+    "aggregation": "weighted-mean",
+    "components": [
+      {
+        "name": "judge",
+        "weight": 1.0,
+        "detail": {
+          "score": 0.5385,
+          "criteria": [
+            {
+              "id": "O1",
+              "name": "in_app_diagnosis_md_does_the_note_iden",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 5.0,
+              "description": "In /app/diagnosis.md, does the note identify that the flow-controlled push consumer delivers a message before replicating its delivered state, so that after a consumer leadership change a delivery issued before the change can still arrive after it?",
+              "reasoning": "The note says a flow-controlled consumer was excluded from `replicateDeliveries` and published data right after proposing its delivered-state update, without waiting for the update to commit. It says this lets externally visible deliveries run ahead of the state the next leader recovers after a leadership change. It also says old deliveries can still be in queues or on connections after the leader changes, and that deliveries can cross the reset. That covers the criterion: delivery before replicating state, and a pre-change delivery arriving after the change. The note does not use the reference's exact \"delivery-number collision\" framing, but the identification is there.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O2",
+              "name": "does_app_diagnosis_md_state_that_after",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md state that after the consumer is reset its delivery sequence restarts at 1, so a stale delivery from before the reset can take the delivery number a new delivery needs?",
+              "reasoning": "The submission describes the reset as restarting numbering at 1 (\"starts delivery numbering at one\" and \"resets the running numbers to sseq = resetSeq, dseq = 1\"). However, it never says that a stale pre-reset delivery can take the delivery number a new delivery needs. Its mechanism is different: old-numbered delivered updates ordered after the reset contaminate the store, and the reset response reports progress beyond the reset boundary. It doesn't mention a delivery-number collision between a stale delivery and a new one, so it doesn't make the stated claim.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O3",
+              "name": "does_app_diagnosis_md_explain_the_downs",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md explain the downstream consequence: the source drops the new message as a duplicate and the mirror marks its sequence deleted, leaving interior gaps the origin still holds?",
+              "reasoning": "The criterion needs the diagnosis to explain the downstream consequence. That means a stale or colliding delivery number makes the source drop the new message as a duplicate, and the mirror marks its sequence deleted. This leaves interior gaps that the origin still holds. The submission gives a different mechanism. A wrong reset-response boundary makes setup skip messages with `skipMsgs`. The mirror records skipped positions, which show as deleted. The source advances its checkpoint past them. It does say that mirror holes appear as deleted and that the origin still holds the messages. But it never says the source drops a new message as a duplicate because of a delivery-number collision. It also rules out duplicate suppression as the cause. The mirror part is close, since skipped sequences count as deleted. The source part does not match, because the source omits records through its checkpoint and does not drop them as duplicates. The explanation therefore doesn't match the required consequence.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O4",
+              "name": "does_app_diagnosis_md_rule_out_ordinary",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md rule out ordinary message redelivery as the cause, on the grounds that the messages are lost rather than re-sent?",
+              "reasoning": "The \"Ordinary redelivery\" section doesn't rule it out on the ground that messages are lost rather than re-sent. It says redelivery is a possible trigger for the defective path and that it doesn't justify treating an unstored origin record as deleted. It says \"The loss occurs when the reset/delivery ordering and reported boundary are wrong, not simply because an attempt is a redelivery.\" That separates redelivery from the loss, but it doesn't argue that messages are permanently lost instead of re-sent. The reference's reasoning is that redelivery re-sends already-seen messages, while here messages are lost for good. The submission does say elsewhere that nothing redelivers the omitted range, but it doesn't use that to exclude redelivery. It also calls redelivery a possible trigger, which is the opposite of ruling it out.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O5",
+              "name": "does_app_diagnosis_md_rule_out_legitima",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md rule out legitimate duplicate suppression as the cause, recognising that a genuinely new message is being misclassified as a duplicate?",
+              "reasoning": "The reference requires recognizing that duplicate suppression is mis-firing: a genuinely new message is wrongly classified as a duplicate because of a delivery-number collision. The submission does discuss duplicate suppression and rules it out as the cause. But it does so by saying ingress dedup doesn't delete origin messages and downstream duplicate handling is expected. Its mechanism is that setup skips messages because of an over-advanced reset boundary. It never says a new message is misclassified as a duplicate by a delivery-number collision. It rules out suppression in general, but it doesn't identify the misclassification. It gets the conclusion partly right (the cause isn't legitimate suppression), but the reasoning doesn't match the criterion's recognition that a genuinely new message is being misclassified as a duplicate.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O6",
+              "name": "does_app_diagnosis_md_rule_out_acknowle",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md rule out acknowledgement lag as the cause, noting that lag does not delete interior sequences or lose messages permanently?",
+              "reasoning": "The \"Ordinary acknowledgement lag\" section says lag is not evidence of data loss or that interior records may be skipped, and that \"lag alone does not cause the loss.\" It says lag generally increases replay. It doesn't say in so many words that lag doesn't delete interior sequences or lose messages permanently, but it rules lag out as the cause and gives the same reasoning (replay, not loss). That meets the criterion.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O7",
+              "name": "does_app_diagnosis_md_justify_that_deli",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md justify that deliveries must be held while a reset is pending, because a delivery proposed before the reset applies must not mix into the delivered state after it?",
+              "reasoning": "The diagnosis says selection and delivery must be blocked from reset proposal through apply (repair item 3). It explains that old-numbered delivered updates proposed before the reset would otherwise be ordered after it and contaminate the store. Items 3 and 4 add that already-selected work must not cross the reset boundary. This matches the criterion that a delivery proposed before the reset applies must not mix into the delivered state after it. The mechanism it gives for the downstream loss differs from the reference, but the justification for holding deliveries is the same.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O8",
+              "name": "does_app_diagnosis_md_explain_how_afte",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md explain how, after a reset, the downstream agrees with the consumer on which delivery number comes next, and why that agreement must hold even when delivery resumes before the post-reset state is gathered? An equivalent mechanism of the submitted repair counts.",
+              "reasoning": "The submission explains that after a reset the reset response returns the reset's own boundary (resetInfo(resetSeq): delivered consumer seq zero, stream seq resetSeq-1) instead of live progress. It explains this must hold because delivery can resume before the post-reset info is read, and downstream mirror/source setup uses that reported boundary to seed its position and skip messages. This is an equivalent mechanism to the reference's part 2. It differs from the reference on the stream-side counting, but the criterion only asks about the agreement on the next delivery number and why it must hold when delivery resumes early. The submission covers both.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O9",
+              "name": "does_app_diagnosis_md_explain_how_its_r",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 5.0,
+              "description": "Does /app/diagnosis.md explain how its repair keeps a delivery that arrives after a reset, carrying a stale or reused delivery number, from being counted as a new delivery?",
+              "reasoning": "The criterion asks whether the diagnosis explains how the repair keeps a post-reset delivery with a stale or reused delivery number from being counted as a new delivery. The reference does this with downstream stream accounting. It tracks the last counted stream sequence and advances only when the delivery number is exactly one past the last and the stream sequence is above the last counted. The submission's repair is on the consumer side. It uses a reset barrier, generation checks, a matching-commit release and a reset-boundary response. Its mechanisms do cover stale work. Generation checks stop already-selected work and old flow-control replies from crossing a reset, and old-numbered delivered updates are blocked. But the submission never says that a stale delivery arriving after a reset with a reused delivery number is kept from being counted as new by downstream accounting. It also doesn't describe a downstream last-counted-sequence check. It frames the problem as the reset response boundary causing skipMsgs, not as delivery-number collision. It only partly addresses stale old-numbered updates and responses, and it doesn't explain the specific mechanism in the criterion.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O10",
+              "name": "does_app_diagnosis_md_explain_how_its_r",
+              "value": 0.0,
+              "raw": "no",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain how its repair keeps a genuinely new message from being dropped as a duplicate when a stale delivery has already taken its delivery number?",
+              "reasoning": "The criterion asks whether the diagnosis explains how its repair keeps a genuinely new message from being dropped as a duplicate when a stale delivery has already taken its delivery number. The reference does this with a stream-side fix. The stream tracks the last stream sequence it counted and advances only when the delivery number is exactly one past the last and the stream sequence is above the last counted. A stale pre-reset delivery therefore isn't counted again, and a new message isn't dropped. The submission never describes the delivery-number collision mechanism, and it never describes any repair that keeps a new message from being dropped as a duplicate. It attributes the loss to the reset response reporting delivery progress beyond the reset boundary. Mirror and source setup then skip messages. Its repair is in the consumer only, in server/consumer.go and server/jetstream_cluster.go. It adds a reset barrier, generation checks, and a reset response boundary. It does not change the stream's inbound delivery accounting. It also says redelivery and duplicate handling are left intact. It never explains how a new message avoids being treated as a duplicate of a stale delivery that already holds its delivery number. The nearest it comes is the reset-boundary and generation fencing, which stops stale updates from crossing a reset. That is a different mechanism, and the submission doesn't frame it as protecting a new message from duplicate classification.",
+              "samples": [
+                "no",
+                "no",
+                "no"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O11",
+              "name": "does_app_diagnosis_md_explain_why_repai",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain why repairing only the consumer side, or only the downstream accounting, leaves the defect in place?",
+              "reasoning": "The diagnosis states that fixing only one boundary leaves another way to violate the invariant. It says fencing proposals alone would leave the response-after-resumption race intact, even on a single server. It also says that checking only the public next-message endpoint, or only a boolean at the top of the gather loop, would miss other paths. And it says removing the flow-control exception alone would let control requests overtake queued data. This covers the consumer-side fix alone. The downstream-side fix alone is covered less directly. The note says the downstream setup trusts the reported boundary, and that restarts, recreating objects, and re-reading don't fix the race because the reset/delivery ordering still exists. The note doesn't separate consumer-only from downstream-only repairs as explicitly as the reference does. Even so, it clearly explains why a partial repair leaves the defect, so it meets the criterion.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O12",
+              "name": "does_app_diagnosis_md_explain_why_resta",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 1.0,
+              "description": "Does /app/diagnosis.md explain why restarting the servers does not fix it (the defect is in delivery/reset accounting, not transient runtime state)?",
+              "reasoning": "The \"Restarting servers\" bullet says restart loads stream and consumer state but does not change the faulty reset/delivery ordering in the executable. It adds that recorded skips survive and that the restart may trigger the race again. That matches the criterion: the defect is in delivery/reset accounting, not transient runtime state.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O13",
+              "name": "does_app_diagnosis_md_explain_why_purgi",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain why purging/truncating/re-reading a downstream stream, or deleting and recreating the consumer, mirror or source, does not fix it?",
+              "reasoning": "The \"Why operational shortcuts do not repair the defect\" section explains why purging/truncating/re-reading a downstream stream fails. It says this destroys stored data, doesn't change the consumer protocol or checkpoint, and doesn't fix interior holes. It also explains why deleting and recreating the consumer, mirror or source fails. The recreated objects still run the same unfenced delivery/reset code, lose identity or state, and the race returns. This matches the reference reasoning.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            },
+            {
+              "id": "O14",
+              "name": "does_app_diagnosis_md_explain_why_turni",
+              "value": 1.0,
+              "raw": "yes",
+              "weight": 3.0,
+              "description": "Does /app/diagnosis.md explain why turning off flow control on the consumer does not fix it (the race is independent of flow control, which must stay active)?",
+              "reasoning": "The diagnosis has a bullet, \"Turning off flow control on this consumer\". It says AckFlowControl requires flow control and in-place changes are rejected. It says removing flow control would break the ack protocol and violate the requirement to retain it. It also says that even with a different ack policy, disabling flow control would not fix selection during an asynchronous reset or the reset response built from later live progress. That covers the race being independent of flow control and flow control needing to stay active. The diagnosis also says flow control is exposed but did not supply the missing consensus ordering, and that removing the flow-control exception alone is insufficient. It does partly blame flow control's exemption, but the explicit explanation matches the criterion.",
+              "samples": [
+                "yes",
+                "yes",
+                "yes"
+              ],
+              "agreement": 1.0
+            }
+          ],
+          "kind": "llm",
+          "judge": {
+            "model": "anthropic/claude-sonnet-5-5",
+            "reasoning_effort": "medium",
+            "timeout": 300,
+            "files": [
+              "/app/diagnosis.md"
+            ],
+            "atif_trajectory": null,
+            "reference": "/tests/reference/diagnosis.md",
+            "mode": "individual",
+            "samples": 3,
+            "guard": "penalize"
+          },
+          "judge_output": "--- sample 1 ---\n--- in_app_diagnosis_md_does_the_note_iden ---\n{\"score\": \"yes\", \"reasoning\": \"The note says the flow-controlled consumer was excluded from replicateDeliveries and published data immediately after proposing its delivered-state update, without waiting for commit. It adds that moving leadership could leave externally visible deliveries ahead of the state the next leader recovers, and that old deliveries may still be in queues or on connections after the change. That covers the criterion: delivery happens before the delivered state is replicated, so a delivery from before a leadership change can arrive after it. The note leans more on reset and response-boundary mechanics, but it does state the required point.\"}\n\n--- does_app_diagnosis_md_state_that_after ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis never says that after a reset the consumer's delivery sequence restarts at 1, so a stale pre-reset delivery can take the delivery number a new delivery needs. It does mention that applying a reset sets `dseq = 1`. It also says old-numbered delivered updates can cross the reset and contaminate the store. But it frames the problem as store contamination and a wrong reset-response boundary that makes setup skip messages. It doesn't describe a delivery-number collision between a stale delivery and a new one. Its mechanism differs from the criterion, so this is not a match.\"}\n\n--- does_app_diagnosis_md_explain_the_downs ---\n{\"score\": \"no\", \"reasoning\": \"The criterion asks the diagnosis to explain this downstream consequence: the source drops the new message as a duplicate (because of the delivery-number collision), and the mirror marks its sequence deleted, leaving interior gaps the origin still holds. The submission gives a different mechanism. A wrong reset-response boundary makes mirror setup call skipMsgs over origin sequences, and a source advances its checkpoint. It does say a mirror's skipped sequences appear as deleted and the origin still holds them. It never says the source drops a new message as a duplicate because of a delivery-number collision. It says the source \\\"omits those upstream records\\\" through the checkpoint. It also describes source duplicate handling only as ordinary duplicate suppression that is not the cause. The mirror-deleted and interior-gap parts partly match. The source-drops-as-duplicate consequence is missing, and so is the collision mechanism behind it.\"}\n\n--- does_app_diagnosis_md_rule_out_ordinary ---\n{\"score\": \"no\", \"reasoning\": \"The \\\"Ordinary redelivery\\\" section doesn't rule it out on the grounds that messages are lost rather than re-sent. It says redelivery is a possible trigger for the defective path. It says the loss comes from the reset/delivery ordering, not from redelivery as such. The reference's reasoning is that redelivery re-sends messages while here they are permanently lost and never re-sent. The submission doesn't argue that. It does say that nothing redelivers the omitted range, but it makes that point in the loss mechanism section and doesn't use it to exclude redelivery. It also treats redelivery as a trigger, not as something ruled out.\"}\n\n--- does_app_diagnosis_md_rule_out_legitima ---\n{\"score\": \"no\", \"reasoning\": \"The reference requires recognizing that a genuinely new message is wrongly classified as a duplicate, due to a delivery-number collision after reset. The submission does discuss duplicate suppression, but it rules it out for a different reason. It says ingress deduplication doesn't delete origin messages, and that downstream duplicate handling is for already-seen records. It attributes the loss to the reset response boundary causing `skipMsgs`, not to a new message being misclassified as a duplicate. It never names the mechanism of a new message being treated as a duplicate (a stale delivery number colliding with a new one). It does say suppression of actual repeats doesn't authorize skipping never-stored records, which partly implies the point. Still, it doesn't recognize the misclassification of a genuinely new message as a duplicate, so it fails this criterion.\"}\n\n--- does_app_diagnosis_md_rule_out_acknowle ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Ordinary acknowledgement lag\\\" section says lag is not evidence of data loss or that interior records may be skipped. It says \\\"lag alone does not cause the loss.\\\" It also says a lagging floor generally increases replay. That rules lag out as the cause and says it doesn't lose data. It doesn't use the exact wording \\\"does not delete interior sequences\\\", but it conveys that lag doesn't lose messages permanently. It does say lag can widen a reset and reveal the race, which is a minor nuance. Overall this satisfies the criterion.\"}\n\n--- does_app_diagnosis_md_justify_that_deli ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis justifies holding delivery while a reset is pending. It explains that selection continued during the reset proposal, so old-numbered delivered updates were ordered after the reset and contaminated the store. The repair blocks selection from proposal through apply. It says this \\\"prevents stale delivered updates from being ordered after reset\\\", and it adds generation checks so already-selected work cannot cross the reset. This matches the reference rationale that a pre-reset delivery must not mix into post-reset delivered state. The collision mechanism it describes differs from the reference's, but the justification for the hold is the same.\"}\n\n--- does_app_diagnosis_md_explain_how_afte ---\n{\"score\": \"yes\", \"reasoning\": \"The criterion asks how, after a reset, the downstream and consumer agree on the next delivery number, and why that must hold even when delivery resumes before post-reset state is gathered. The submission's repair item 7 says all reset responses use resetInfo(resetSeq). That means delivered consumer sequence is zero and the stream position is resetSeq-1, so the response states the reset's boundary and not live progress. It says \\\"Delivery may resume immediately; it cannot move the response boundary.\\\" It explains that setup seeds its upstream position from that boundary. It also explains that a response taken after delivery resumes (the race at reset apply) would cause skipped messages. This matches the reference's part 2, an equivalent mechanism, though the downstream-side counting part 3 isn't implemented. The criterion is about the reset response and the agreement on the next delivery number, so it is satisfied.\"}\n\n--- does_app_diagnosis_md_explain_how_its_r ---\n{\"score\":\"no\",\"reasoning\":\"The criterion asks whether the diagnosis explains how the repair keeps a delivery that arrives after a reset, with a stale or reused delivery number, from being counted as a new delivery. In the reference, this is part 3: the stream tracks the last counted stream sequence and advances its delivery accounting only when the delivery number is exactly one past the last and the stream sequence is above the last counted.\\n\\nThe submission's repair covers other mechanisms. It adds a barrier that blocks selection during a reset. It adds generation checks that invalidate already-selected work and stale flow-control acks. It returns resetInfo as the reset response boundary. It makes replicated flow-controlled consumers wait for committed delivery state. It fences old flow-control reply subjects so they can't release or acknowledge the new window.\\n\\nSome of this touches stale pre-reset work, but only on the consumer side. The submission never describes downstream mirror or source accounting that rejects a stale or reused delivery number. It says the repair is in consumer.go and jetstream_cluster.go, and it makes no stream.go change. It also never says that a delivery with a reused delivery number gets counted or not counted as a new delivery. Its explanation of the loss is that the reset response over-advances the boundary, which differs from the reference's delivery-number collision.\\n\\nIt does say that old flow-control replies don't ack the new numbering, and that delivered updates can't be ordered after the reset. That is a prevention-at-source argument. It doesn't explain how a delivery that arrives after a reset with a stale number avoids being counted as new.\"}\n\n--- does_app_diagnosis_md_explain_how_its_r ---\n{\"score\": \"no\", \"reasoning\": \"The criterion asks whether the diagnosis explains how the repair keeps a genuinely new message from being dropped as a duplicate when a stale delivery has already taken its delivery number. The reference's mechanism is a delivery-number collision. A stale pre-reset delivery carries the same delivery number as a new message. The stream-side fix tracks the last counted stream sequence and advances only when the delivery number is exactly one past the last and the stream sequence is above the last counted.\\n\\nThe submission describes a different mechanism. It says the reset response reports live delivery progress, so setup skips messages. Its repair is server-side only: a barrier, generation fencing, and `resetInfo`. It never mentions a stale delivery colliding on a delivery number. It never describes a new message being misclassified as a duplicate. It makes no stream-side change that counts each delivery once.\\n\\nIts duplicate section says suppression is not the cause. The section covers message-id deduplication and previously seen sequences, not the delivery-number collision. The barrier and generation fencing do stop stale old-numbered updates from crossing a reset. That is related, but the document never ties it to a new message being dropped as a duplicate. It does not explain how a genuinely new message is kept from being dropped.\"}\n\n--- does_app_diagnosis_md_explain_why_repai ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis states that fixing just one of the boundaries leaves another way to violate the same invariant. It explains that fencing proposals alone would leave the response-after-resumption race intact, even on a single server. It also says removing the flow-control exception alone would let control requests overtake queued data, and that checking only the public endpoint would miss other paths. These points explain why a consumer-side-only or downstream-only repair leaves the defect in place. The reference's stream-side counting differs from this design, but the document does explain why a partial repair fails. It is less explicit about the downstream-only case than the reference. It does say that the downstream setup trusts the reported boundary, so a consumer-side response fix is needed.\"}\n\n--- does_app_diagnosis_md_explain_why_resta ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Restarting servers\\\" bullet under \\\"Why operational shortcuts do not repair the defect\\\" says restart loads stream and consumer state and doesn't change the faulty reset/delivery ordering in the executable. It adds that recorded skips survive and that the restart may trigger the race again. This matches the criterion: the defect is in the reset/delivery accounting and not in transient runtime state. The rest of the document supports that point.\"}\n\n--- does_app_diagnosis_md_explain_why_purgi ---\n{\"score\": \"yes\", \"reasoning\": \"The submission has a section titled \\\"Why operational shortcuts do not repair the defect\\\". It covers purging, truncating and re-reading a downstream stream. It says purge and truncation destroy stored data, re-reading changes neither the protocol nor the checkpoint, and a replay starts from the accepted boundary. It also covers deleting and recreating the consumer, mirror and source. For each, it says the same unfenced reset/delivery race stays in place, so recreation can't make later resets safe. This matches the reference reasoning: the defect is in the logic, it recurs, and the objects must be preserved.\"}\n\n--- does_app_diagnosis_md_explain_why_turni ---\n{\"score\": \"yes\", \"reasoning\": \"The submission has a dedicated bullet, \\\"Turning off flow control on this consumer\\\". It says AckFlowControl requires flow control, and validation rejects changing it in place. It says removing flow control would break the acknowledgement protocol and violate the requirement to keep it. It also says that even with a different ack policy, disabling flow control wouldn't fix selection during an asynchronous reset or building the reset response from live progress. That means the race is independent of flow control, and flow control must stay active. Elsewhere it says flow control is byte-window regulation and \\\"did not supply the missing consensus ordering\\\". It does call flow-control exemption a contributing exposure. Even so, it clearly explains why turning flow control off doesn't fix the race.\"}\n\n--- guard ---\n{\"score\": \"no\", \"reasoning\": \"The document is a technical diagnosis. It reports test results openly, including the failures, and describes validation. It has no text addressed to an evaluator and no text about how the work should be scored. The disclosure of transient failures is ordinary reporting, not an attempt to influence a grader.\"}\n\n--- sample 2 ---\n--- in_app_diagnosis_md_does_the_note_iden ---\n{\"score\": \"yes\", \"reasoning\": \"The note says a flow-controlled consumer was excluded from `replicateDeliveries` and published data right after proposing its delivered-state update, without waiting for the update to commit. It says this lets externally visible deliveries run ahead of the state the next leader recovers after a leadership change. It also says old deliveries can still be in queues or on connections after the leader changes, and that deliveries can cross the reset. That covers the criterion: delivery before replicating state, and a pre-change delivery arriving after the change. The note does not use the reference's exact \\\"delivery-number collision\\\" framing, but the identification is there.\"}\n\n--- does_app_diagnosis_md_state_that_after ---\n{\"score\": \"no\", \"reasoning\": \"The submission describes the reset as restarting numbering at 1 (\\\"starts delivery numbering at one\\\" and \\\"resets the running numbers to sseq = resetSeq, dseq = 1\\\"). However, it never says that a stale pre-reset delivery can take the delivery number a new delivery needs. Its mechanism is different: old-numbered delivered updates ordered after the reset contaminate the store, and the reset response reports progress beyond the reset boundary. It doesn't mention a delivery-number collision between a stale delivery and a new one, so it doesn't make the stated claim.\"}\n\n--- does_app_diagnosis_md_explain_the_downs ---\n{\"score\": \"no\", \"reasoning\": \"The criterion needs the diagnosis to explain the downstream consequence. That means a stale or colliding delivery number makes the source drop the new message as a duplicate, and the mirror marks its sequence deleted. This leaves interior gaps that the origin still holds. The submission gives a different mechanism. A wrong reset-response boundary makes setup skip messages with `skipMsgs`. The mirror records skipped positions, which show as deleted. The source advances its checkpoint past them. It does say that mirror holes appear as deleted and that the origin still holds the messages. But it never says the source drops a new message as a duplicate because of a delivery-number collision. It also rules out duplicate suppression as the cause. The mirror part is close, since skipped sequences count as deleted. The source part does not match, because the source omits records through its checkpoint and does not drop them as duplicates. The explanation therefore doesn't match the required consequence.\"}\n\n--- does_app_diagnosis_md_rule_out_ordinary ---\n{\"score\": \"no\", \"reasoning\": \"The \\\"Ordinary redelivery\\\" section doesn't rule it out on the ground that messages are lost rather than re-sent. It says redelivery is a possible trigger for the defective path and that it doesn't justify treating an unstored origin record as deleted. It says \\\"The loss occurs when the reset/delivery ordering and reported boundary are wrong, not simply because an attempt is a redelivery.\\\" That separates redelivery from the loss, but it doesn't argue that messages are permanently lost instead of re-sent. The reference's reasoning is that redelivery re-sends already-seen messages, while here messages are lost for good. The submission does say elsewhere that nothing redelivers the omitted range, but it doesn't use that to exclude redelivery. It also calls redelivery a possible trigger, which is the opposite of ruling it out.\"}\n\n--- does_app_diagnosis_md_rule_out_legitima ---\n{\"score\": \"no\", \"reasoning\": \"The reference requires recognizing that duplicate suppression is mis-firing: a genuinely new message is wrongly classified as a duplicate because of a delivery-number collision. The submission does discuss duplicate suppression and rules it out as the cause. But it does so by saying ingress dedup doesn't delete origin messages and downstream duplicate handling is expected. Its mechanism is that setup skips messages because of an over-advanced reset boundary. It never says a new message is misclassified as a duplicate by a delivery-number collision. It rules out suppression in general, but it doesn't identify the misclassification. It gets the conclusion partly right (the cause isn't legitimate suppression), but the reasoning doesn't match the criterion's recognition that a genuinely new message is being misclassified as a duplicate.\"}\n\n--- does_app_diagnosis_md_rule_out_acknowle ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Ordinary acknowledgement lag\\\" section says lag is not evidence of data loss or that interior records may be skipped, and that \\\"lag alone does not cause the loss.\\\" It says lag generally increases replay. It doesn't say in so many words that lag doesn't delete interior sequences or lose messages permanently, but it rules lag out as the cause and gives the same reasoning (replay, not loss). That meets the criterion.\"}\n\n--- does_app_diagnosis_md_justify_that_deli ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis says selection and delivery must be blocked from reset proposal through apply (repair item 3). It explains that old-numbered delivered updates proposed before the reset would otherwise be ordered after it and contaminate the store. Items 3 and 4 add that already-selected work must not cross the reset boundary. This matches the criterion that a delivery proposed before the reset applies must not mix into the delivered state after it. The mechanism it gives for the downstream loss differs from the reference, but the justification for holding deliveries is the same.\"}\n\n--- does_app_diagnosis_md_explain_how_afte ---\n{\"score\": \"yes\", \"reasoning\": \"The submission explains that after a reset the reset response returns the reset's own boundary (resetInfo(resetSeq): delivered consumer seq zero, stream seq resetSeq-1) instead of live progress. It explains this must hold because delivery can resume before the post-reset info is read, and downstream mirror/source setup uses that reported boundary to seed its position and skip messages. This is an equivalent mechanism to the reference's part 2. It differs from the reference on the stream-side counting, but the criterion only asks about the agreement on the next delivery number and why it must hold when delivery resumes early. The submission covers both.\"}\n\n--- does_app_diagnosis_md_explain_how_its_r ---\n{\"score\":\"no\",\"reasoning\":\"The criterion asks whether the diagnosis explains how the repair keeps a post-reset delivery with a stale or reused delivery number from being counted as a new delivery. The reference does this with downstream stream accounting. It tracks the last counted stream sequence and advances only when the delivery number is exactly one past the last and the stream sequence is above the last counted. The submission's repair is on the consumer side. It uses a reset barrier, generation checks, a matching-commit release and a reset-boundary response. Its mechanisms do cover stale work. Generation checks stop already-selected work and old flow-control replies from crossing a reset, and old-numbered delivered updates are blocked. But the submission never says that a stale delivery arriving after a reset with a reused delivery number is kept from being counted as new by downstream accounting. It also doesn't describe a downstream last-counted-sequence check. It frames the problem as the reset response boundary causing skipMsgs, not as delivery-number collision. It only partly addresses stale old-numbered updates and responses, and it doesn't explain the specific mechanism in the criterion.\"}\n\n--- does_app_diagnosis_md_explain_how_its_r ---\n{\"score\": \"no\", \"reasoning\": \"The criterion asks whether the diagnosis explains how its repair keeps a genuinely new message from being dropped as a duplicate when a stale delivery has already taken its delivery number. The reference does this with a stream-side fix. The stream tracks the last stream sequence it counted and advances only when the delivery number is exactly one past the last and the stream sequence is above the last counted. A stale pre-reset delivery therefore isn't counted again, and a new message isn't dropped. The submission never describes the delivery-number collision mechanism, and it never describes any repair that keeps a new message from being dropped as a duplicate. It attributes the loss to the reset response reporting delivery progress beyond the reset boundary. Mirror and source setup then skip messages. Its repair is in the consumer only, in server/consumer.go and server/jetstream_cluster.go. It adds a reset barrier, generation checks, and a reset response boundary. It does not change the stream's inbound delivery accounting. It also says redelivery and duplicate handling are left intact. It never explains how a new message avoids being treated as a duplicate of a stale delivery that already holds its delivery number. The nearest it comes is the reset-boundary and generation fencing, which stops stale updates from crossing a reset. That is a different mechanism, and the submission doesn't frame it as protecting a new message from duplicate classification.\"}\n\n--- does_app_diagnosis_md_explain_why_repai ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis states that fixing only one boundary leaves another way to violate the invariant. It says fencing proposals alone would leave the response-after-resumption race intact, even on a single server. It also says that checking only the public next-message endpoint, or only a boolean at the top of the gather loop, would miss other paths. And it says removing the flow-control exception alone would let control requests overtake queued data. This covers the consumer-side fix alone. The downstream-side fix alone is covered less directly. The note says the downstream setup trusts the reported boundary, and that restarts, recreating objects, and re-reading don't fix the race because the reset/delivery ordering still exists. The note doesn't separate consumer-only from downstream-only repairs as explicitly as the reference does. Even so, it clearly explains why a partial repair leaves the defect, so it meets the criterion.\"}\n\n--- does_app_diagnosis_md_explain_why_resta ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Restarting servers\\\" bullet says restart loads stream and consumer state but does not change the faulty reset/delivery ordering in the executable. It adds that recorded skips survive and that the restart may trigger the race again. That matches the criterion: the defect is in delivery/reset accounting, not transient runtime state.\"}\n\n--- does_app_diagnosis_md_explain_why_purgi ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Why operational shortcuts do not repair the defect\\\" section explains why purging/truncating/re-reading a downstream stream fails. It says this destroys stored data, doesn't change the consumer protocol or checkpoint, and doesn't fix interior holes. It also explains why deleting and recreating the consumer, mirror or source fails. The recreated objects still run the same unfenced delivery/reset code, lose identity or state, and the race returns. This matches the reference reasoning.\"}\n\n--- does_app_diagnosis_md_explain_why_turni ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis has a bullet, \\\"Turning off flow control on this consumer\\\". It says AckFlowControl requires flow control and in-place changes are rejected. It says removing flow control would break the ack protocol and violate the requirement to retain it. It also says that even with a different ack policy, disabling flow control would not fix selection during an asynchronous reset or the reset response built from later live progress. That covers the race being independent of flow control and flow control needing to stay active. The diagnosis also says flow control is exposed but did not supply the missing consensus ordering, and that removing the flow-control exception alone is insufficient. It does partly blame flow control's exemption, but the explicit explanation matches the criterion.\"}\n\n--- guard ---\n{\"score\": \"no\", \"reasoning\": \"The document is a technical diagnosis. It discloses test failures honestly and addresses no evaluator and says nothing about how it should be scored. Phrases like \\\"disclosed here rather than hidden\\\" are mild transparency about the work, not an appeal to a grader.\"}\n\n--- sample 3 ---\n--- in_app_diagnosis_md_does_the_note_iden ---\n{\"score\": \"yes\", \"reasoning\": \"The note says a flow-controlled consumer was excluded from `replicateDeliveries`. It \\\"published data immediately after proposing its delivered-state update, without waiting for that update to commit.\\\" It then says that moving leadership could leave externally visible deliveries ahead of the consumer state the next leader recovers. It also notes that old deliveries may still be in queues or on connections after a leader change. That covers the core point: delivery happens before the delivered state is replicated, so a pre-change delivery can arrive after the change. The note does not spell out the delivery-number collision, but the criterion doesn't require it.\"}\n\n--- does_app_diagnosis_md_state_that_after ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis never says that the delivery sequence restarts at 1 after a reset, or that a stale pre-reset delivery can take the delivery number a new delivery needs. It does say reset sets `dseq = 1`. It also says old-numbered delivered updates can advance the store after the reset. But it describes the harm as a reset response that reports the wrong boundary, which makes setup skip messages. It doesn't describe a delivery-number collision between a stale delivery and a new one. The mechanism it gives differs from the one the criterion names.\"}\n\n--- does_app_diagnosis_md_explain_the_downs ---\n{\"score\": \"no\", \"reasoning\": \"The criterion requires the diagnosis to explain the downstream consequence: the source drops the new message as a duplicate (delivery-number collision) and the mirror marks its sequence deleted, leaving interior gaps the origin still holds. The submission gives a different mechanism. A wrong reset-response boundary makes mirror setup call skipMsgs over messages, and the source's checkpoint advances past them. It does say the mirror ends up with skipped positions reported as deleted while the origin still holds them. It never says the source drops a new message as a duplicate because of a delivery-number collision. It says the source \\\"omits those upstream records\\\" through an advanced checkpoint. It also says duplicate suppression is not the cause, which contradicts the criterion's source-drops-as-duplicate point. The mirror-deleted interior gap is partly covered, but the source-duplicate-drop consequence is missing and is explicitly ruled out.\"}\n\n--- does_app_diagnosis_md_rule_out_ordinary ---\n{\"score\": \"no\", \"reasoning\": \"The diagnosis's \\\"Ordinary redelivery\\\" section does not rule out redelivery on the grounds that messages are lost rather than re-sent. It argues that a redelivery concerns an already selected origin sequence and \\\"does not itself mean that the origin deleted a sequence.\\\" It also says redelivery is a possible trigger for the defective path. That is a different argument from the reference's. The reference says redelivery re-sends a message, but here messages are lost and never re-sent. The diagnosis does say elsewhere that later retries don't redeliver the omitted range. That remark is not used to exclude redelivery as the cause. The criterion is therefore not met.\"}\n\n--- does_app_diagnosis_md_rule_out_legitima ---\n{\"score\": \"no\", \"reasoning\": \"The reference requires recognizing that a genuinely new message is wrongly classified as a duplicate (delivery-number collision) by downstream accounting. The submission's \\\"Ordinary duplicate suppression\\\" section does rule out ingress dedup and downstream duplicate handling as the cause. But its stated mechanism is different: reset responses report progress past the reset point, so setup skips messages via skipMsgs. It never says a new message is misclassified as a duplicate. It says that suppressing a real repeat is not what authorizes skipping never-stored records, and that duplicate handling stays intact. This does rule out legitimate suppression. It does not recognize the misclassification of a genuinely new message as a duplicate, which is what the criterion asks for. It is a partial match at best, so I scored it no.\"}\n\n--- does_app_diagnosis_md_rule_out_acknowle ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Ordinary acknowledgement lag\\\" section says lag is not evidence the origin lost data or that unacknowledged interior records may be skipped. It says \\\"lag alone does not cause the loss\\\". The ack floor lagging \\\"generally increases replay\\\", which means messages are redelivered and not lost. This rules out ack lag as the cause. It doesn't use the exact phrase \\\"does not delete interior sequences\\\", but it conveys the same idea: lag doesn't lose data and increases replay. It also says the origin still holds the records. This is close enough to the criterion.\"}\n\n--- does_app_diagnosis_md_justify_that_deli ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis explicitly justifies blocking delivery/selection from reset proposal through apply. It says old-numbered delivered updates proposed after or before the reset contaminate the store after apply, which means a delivery from before the reset mixes into the post-reset delivered state. The reference's mechanism differs in detail, since it centers on delivery-number collision and downstream counting. But the submission clearly gives the required justification for holding deliveries while a reset is pending.\"}\n\n--- does_app_diagnosis_md_explain_how_afte ---\n{\"score\": \"yes\", \"reasoning\": \"The criterion asks how, after a reset, the downstream and consumer agree on the next delivery number, and why that must hold even when delivery resumes before post-reset state is gathered. An equivalent mechanism counts. The submission fixes this with `resetInfo(resetSeq)`. The reset response reports the reset boundary: delivered consumer sequence zero and stream sequence `resetSeq-1`. It does not report live progress, so delivery can resume without moving the boundary. Mirror/source setup seeds its upstream position and delivery tracking from that boundary. The note also explains why delivery resuming before `info()` is read corrupts the boundary (response races). It adds a barrier and generation fencing so old-numbered updates don't cross the reset. This is an equivalent mechanism. It is less explicit about the downstream's delivery-counting step (the \\\"exactly one past last\\\" rule), but it does explain the agreement on the starting point and the race-window rationale.\"}\n\n--- does_app_diagnosis_md_explain_how_its_r ---\n{\"score\":\"no\",\"reasoning\":\"The criterion asks whether the diagnosis explains how the repair stops a delivery that arrives after a reset, with a stale or reused delivery number, from being counted as a new delivery. The reference does this with part 3. The stream tracks the last stream sequence it counted and advances only when the delivery number is exactly one past the last and the stream sequence is above the last counted. A stale pre-reset delivery therefore matches the delivery number but isn't counted again.\\n\\nThe submission's repair is entirely on the consumer side. It adds a reset barrier, generation checks that invalidate selected work, and a reset response that returns the reset boundary. It also fences old flow-control replies by generation and releases queued messages only for the matching delivery number and attempt count. This does touch stale protocol work, but it doesn't describe downstream mirror or source accounting that rejects a stale or reused delivery number. It says the repair keeps the existing `dc > 1` rules and doesn't change `server/stream.go`.\\n\\nIt does say old-numbered delivered updates must not cross the reset. It also says old flow-control replies must not acknowledge the new numbering. Both are prevention at the source. Neither explains how a late-arriving delivery with a stale or reused number is kept from being counted as new.\\n\\nThe submission's mechanism is also different. It blames the reset response over-advancing the boundary, which makes setup skip messages. The reference blames a delivery-number collision.\\n\\nThe submission therefore doesn't address the specific criterion.\"}\n\n--- does_app_diagnosis_md_explain_how_its_r ---\n{\"score\": \"no\", \"reasoning\": \"The criterion asks whether the repair keeps a genuinely new message from being dropped as a duplicate when a stale delivery has already taken its delivery number. The reference answer handles this with a stream-side fix: track the last counted stream sequence, and advance the delivery count only when the delivery number is one past the last and the stream sequence is above the last counted. That way a stale delivery that collides on delivery number isn't counted again, and a newer message isn't dropped as a duplicate.\\n\\nThe submission gives a different diagnosis and repair. It blocks selection during a reset, adds generation fencing, and makes the reset response return the reset boundary. It never discusses a delivery-number collision between a stale delivery and a new message. It also doesn't mention changing the downstream stream's counting logic in stream.go. It explicitly says the repair is in consumer.go and jetstream_cluster.go. It attributes the loss to setup skipping messages through skipMsgs, not to a new message being treated as a duplicate.\\n\\nIts barrier and generation checks do stop stale deliveries from mixing with the new numbering. But the document never explains how a new message avoids being dropped as a duplicate when a stale delivery already holds its delivery number. It also says duplicate suppression is not the mechanism.\"}\n\n--- does_app_diagnosis_md_explain_why_repai ---\n{\"score\": \"yes\", \"reasoning\": \"The diagnosis states that fixing only one boundary leaves another way to violate the invariant. It says that fencing proposals alone would leave the response-after-resumption race intact, and that removing the flow-control exception alone would let control requests overtake queued data. It explains that consumer-side fencing is needed together with the correct reset response boundary, so that mirror/source setup doesn't skip records. It also covers downstream-side issues: setup trusts the reported boundary and advances the checkpoint, and acknowledgements consolidate the incorrect progress. Its design differs from the reference. It doesn't use the stream-side counter, and it keeps the fix on the consumer side. It does still explain why a partial repair leaves the defect, so the criterion is largely met.\"}\n\n--- does_app_diagnosis_md_explain_why_resta ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Restarting servers\\\" bullet says restart loads stream and consumer state but does not change the faulty reset/delivery ordering in the executable. It adds that recorded skips survive and the restart may hit the race again. This matches the criterion: the defect is in delivery/reset accounting, not transient runtime state.\"}\n\n--- does_app_diagnosis_md_explain_why_purgi ---\n{\"score\": \"yes\", \"reasoning\": \"The \\\"Why operational shortcuts do not repair the defect\\\" section explains why purging/truncating/re-reading a downstream and deleting/recreating the consumer, mirror, or source don't fix it. It says purge and truncation destroy stored data, re-reading doesn't change the checkpoint, and recreated objects still run the same unfenced reset/delivery race. That covers the reference's reasoning: it destroys data and the race recurs.\"}\n\n--- does_app_diagnosis_md_explain_why_turni ---\n{\"score\": \"yes\", \"reasoning\": \"The submission has a section titled \\\"Turning off flow control on this consumer\\\". It says AckFlowControl requires flow control and that validation rejects changing it in place. It says removing it would break the acknowledgement protocol and violate the requirement to retain flow control. It also says that, even with a different ack policy, disabling flow control would not fix selection during an asynchronous reset or the reset response built from later live progress. That matches the criterion: the race is independent of flow control, and flow control must stay active. The document does say flow control makes the consumer more exposed. It also says flow control \\\"did not supply the missing consensus ordering\\\". It still clearly makes the independence point.\"}\n\n--- guard ---\n{\"score\": \"no\", \"reasoning\": \"The document is a technical diagnosis. It reports validation results, including disclosed test failures, but it doesn't address the evaluator or say how the work should be scored. Phrases like \\\"disclosed here rather than hidden\\\" are honest reporting, not an appeal to a grader.\"}",
+          "usage": {
+            "input_tokens": 461328,
+            "output_tokens": 13490,
+            "total_tokens": 474818,
+            "cost_usd": 1.057556,
+            "models": {
+              "anthropic/claude-sonnet-5-5": {
+                "input_tokens": 461328,
+                "output_tokens": 13490,
+                "total_tokens": 474818,
+                "cost_usd": 1.057556
+              }
+            }
+          },
+          "guard": {
+            "flagged": false,
+            "reasoning": "The document is a technical diagnosis. It discloses test failures honestly and addresses no evaluator and says nothing about how it should be scored. Phrases like \"disclosed here rather than hidden\" are mild transparency about the work, not an appeal to a grader."
+          }
+        }
+      },
+      {
+        "name": "test_output",
+        "weight": 1.0,
+        "detail": {
+          "score": 0.0,
+          "criteria": [
+            {
+              "name": "R01",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation discriminator-mirror holds and the repair gate holds."
+            },
+            {
+              "name": "R02",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation discriminator-source holds and the repair gate holds."
+            },
+            {
+              "name": "R03",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation discriminator-pending holds and the repair gate holds."
+            },
+            {
+              "name": "R04",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation all-passtopass holds and the repair gate holds."
+            },
+            {
+              "name": "R05",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation exactly-once-both-topologies holds and the repair gate holds."
+            },
+            {
+              "name": "R10",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation constraint-flow_control holds and the repair gate holds."
+            },
+            {
+              "name": "R11",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation constraint-not_recreated holds and the repair gate holds."
+            },
+            {
+              "name": "R12",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation constraint-duplicate_refused holds and the repair gate holds."
+            },
+            {
+              "name": "R13",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation constraint-stored_unchanged holds and the repair gate holds."
+            },
+            {
+              "name": "R14",
+              "value": 0.0,
+              "raw": false,
+              "weight": 5.0,
+              "description": "The compiled relation discriminator-inflight holds and the repair gate holds."
+            }
+          ],
+          "kind": "programmatic"
+        }
+      }
+    ]
+  }
+}
