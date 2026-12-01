@@ -1,0 +1,204 @@
+--- a/internal/kube/client.go
++++ b/internal/kube/client.go
+@@ -662,7 +662,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handlePodUpdate(_, newPod any) {
++func (c *WatchClient) handlePodUpdate(oldPod, newPod any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sPodUpdated.Add(context.Background(), 1)
+ 	}
+@@ -672,6 +672,10 @@
+ 	if pod, ok := newPod.(*api_v1.Pod); ok {
+ 		// TODO: update or remove based on whether container is ready/unready?.
+ 		c.addOrUpdatePod(pod)
++		if old, isPod := oldPod.(*api_v1.Pod); isPod && old.UID != "" && old.UID != pod.UID {
++			c.zzfixCancelReclaimed(old, pod)
++			c.forgetPod(old)
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type api_v1.Pod", zap.Any("received", newPod))
+ 	}
+@@ -816,7 +820,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDeploymentUpdate(_, newDeployment any) {
++func (c *WatchClient) handleDeploymentUpdate(oldDeployment, newDeployment any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDeploymentUpdated.Add(context.Background(), 1)
+ 	}
+@@ -825,6 +829,11 @@
+ 	}
+ 	if deployment, ok := newDeployment.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDeployment(deployment)
++		if staleUID, stale := zzfixStaleUID(oldDeployment, string(deployment.UID)); stale {
++			c.m.Lock()
++			delete(c.Deployments, staleUID)
++			c.m.Unlock()
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type PartialObjectMetadata for Deployment", zap.Any("received", newDeployment))
+ 	}
+@@ -862,7 +871,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleStatefulSetUpdate(_, newStatefulSet any) {
++func (c *WatchClient) handleStatefulSetUpdate(oldStatefulSet, newStatefulSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sStatefulsetUpdated.Add(context.Background(), 1)
+ 	}
+@@ -871,6 +880,11 @@
+ 	}
+ 	if statefulset, ok := newStatefulSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateStatefulSet(statefulset)
++		if staleUID, stale := zzfixStaleUID(oldStatefulSet, string(statefulset.UID)); stale {
++			c.m.Lock()
++			delete(c.StatefulSets, staleUID)
++			c.m.Unlock()
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type PartialObjectMetadata for StatefulSet", zap.Any("received", newStatefulSet))
+ 	}
+@@ -908,7 +922,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDaemonSetUpdate(_, newDaemonSet any) {
++func (c *WatchClient) handleDaemonSetUpdate(oldDaemonSet, newDaemonSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDaemonsetUpdated.Add(context.Background(), 1)
+ 	}
+@@ -917,6 +931,11 @@
+ 	}
+ 	if daemonset, ok := newDaemonSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDaemonSet(daemonset)
++		if staleUID, stale := zzfixStaleUID(oldDaemonSet, string(daemonset.UID)); stale {
++			c.m.Lock()
++			delete(c.DaemonSets, staleUID)
++			c.m.Unlock()
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type PartialObjectMetadata for DaemonSet", zap.Any("received", newDaemonSet))
+ 	}
+@@ -954,7 +973,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleJobUpdate(_, newJob any) {
++func (c *WatchClient) handleJobUpdate(oldJob, newJob any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sJobUpdated.Add(context.Background(), 1)
+ 	}
+@@ -963,6 +982,11 @@
+ 	}
+ 	if job, ok := newJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateJob(job)
++		if staleUID, stale := zzfixStaleUID(oldJob, string(job.UID)); stale {
++			c.m.Lock()
++			delete(c.Jobs, staleUID)
++			c.m.Unlock()
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type PartialObjectMetadata for Job", zap.Any("received", newJob))
+ 	}
+@@ -995,10 +1019,15 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleCronJobUpdate(_, newCronJob any) {
++func (c *WatchClient) handleCronJobUpdate(oldCronJob, newCronJob any) {
+ 	c.telemetryBuilder.K8sWatcherCronjobUpdated.Add(context.Background(), 1)
+ 	if cronJob, ok := newCronJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateCronJob(cronJob)
++		if staleUID, stale := zzfixStaleUID(oldCronJob, string(cronJob.UID)); stale {
++			c.m.Lock()
++			delete(c.CronJobs, staleUID)
++			c.m.Unlock()
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type PartialObjectMetadata for CronJob", zap.Any("received", newCronJob))
+ 	}
+@@ -1026,10 +1055,15 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleHPAUpdate(_, newHPA any) {
++func (c *WatchClient) handleHPAUpdate(oldHPA, newHPA any) {
+ 	c.telemetryBuilder.K8sWatcherHpaUpdated.Add(context.Background(), 1)
+ 	if hpa, ok := newHPA.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateHPA(hpa)
++		if staleUID, stale := zzfixStaleUID(oldHPA, string(hpa.UID)); stale {
++			c.m.Lock()
++			delete(c.HPAs, staleUID)
++			c.m.Unlock()
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type PartialObjectMetadata for HorizontalPodAutoscaler", zap.Any("received", newHPA))
+ 	}
+@@ -2456,7 +2490,7 @@
+ 	c.addOrUpdateReplicaSet(rsMeta)
+ }
+ 
+-func (c *WatchClient) handleReplicaSetUpdate(_, newRS any) {
++func (c *WatchClient) handleReplicaSetUpdate(oldRS, newRS any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sReplicasetUpdated.Add(context.Background(), 1)
+ 	}
+@@ -2469,6 +2503,11 @@
+ 		return
+ 	}
+ 	c.addOrUpdateReplicaSet(rsMeta)
++	if staleUID, stale := zzfixStaleUID(oldRS, string(rsMeta.UID)); stale {
++		c.m.Lock()
++		delete(c.ReplicaSets, staleUID)
++		c.m.Unlock()
++	}
+ }
+ 
+ func (c *WatchClient) handleReplicaSetDelete(obj any) {
+@@ -2541,6 +2580,42 @@
+ 	informer.Run(c.stopCh)
+ }
+ 
++// zzfixStaleUID returns the UID the old object carried when an update
++// replaced it with an object whose UID differs from newUID.
++func zzfixStaleUID(oldObj any, newUID string) (string, bool) {
++	prior, ok := oldObj.(*meta_v1.PartialObjectMetadata)
++	if !ok || prior.UID == "" || string(prior.UID) == newUID {
++		return "", false
++	}
++	return string(prior.UID), true
++}
++
++// zzfixCancelReclaimed cancels the pending retirement of an earlier pod of the
++// same name once the replacement takes back one of its identifiers: that pod's
++// identity came back with the replacement.
++func (c *WatchClient) zzfixCancelReclaimed(old, next *api_v1.Pod) {
++	nextIDs := map[PodIdentifier]bool{}
++	for _, id := range c.getIdentifiersFromAssoc(c.podFromAPI(next)) {
++		nextIDs[id] = true
++	}
++	c.deleteMut.Lock()
++	defer c.deleteMut.Unlock()
++	reclaimed := map[*Pod]bool{}
++	for _, d := range c.deleteQueue {
++		if d.pod.Namespace == next.Namespace && d.pod.Name == next.Name &&
++			d.pod.PodUID != string(old.UID) && d.pod.PodUID != string(next.UID) && nextIDs[d.id] {
++			reclaimed[d.pod] = true
++		}
++	}
++	kept := c.deleteQueue[:0]
++	for _, d := range c.deleteQueue {
++		if !reclaimed[d.pod] {
++			kept = append(kept, d)
++		}
++	}
++	c.deleteQueue = kept
++}
++
+ // ignoreDeletedFinalStateUnknown returns the object wrapped in
+ // DeletedFinalStateUnknown. Useful in OnDelete resource event handlers that do
+ // not need the additional context.

@@ -1,0 +1,18 @@
+[
+  {
+    "source": "/logs/artifacts",
+    "destination": "artifacts/logs/artifacts",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/app/opentelemetry-collector-contrib/processor/k8sattributesprocessor/internal/kube",
+    "destination": "artifacts/app/opentelemetry-collector-contrib/processor/k8sattributesprocessor/internal/kube",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  }
+]

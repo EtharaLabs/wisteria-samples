@@ -1,0 +1,304 @@
+.....F..F.F............F..........F...F....F....FF......FF........F..... [ 74%]
+F....FFFF.............F.F                                                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_candidate[k02] ______________________________
+
+cand = 'k02'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k02', 'item': 'k02', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k05] ______________________________
+
+cand = 'k05'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k05', 'item': 'k05', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k07] ______________________________
+
+cand = 'k07'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k07', 'item': 'k07', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k20] ______________________________
+
+cand = 'k20'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k20', 'item': 'k20', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k31] ______________________________
+
+cand = 'k31'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k31', 'item': 'k31', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k35] ______________________________
+
+cand = 'k35'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k35', 'item': 'k35', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k40] ______________________________
+
+cand = 'k40'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k40', 'item': 'k40', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k45] ______________________________
+
+cand = 'k45'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k45', 'item': 'k45', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k46] ______________________________
+
+cand = 'k46'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k46', 'item': 'k46', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k53] ______________________________
+
+cand = 'k53'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 0 == -1
+E        +  where -1 = _want({'agree': 0, 'build': 1, 'id': 'k53', 'item': 'k53', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k54] ______________________________
+
+cand = 'k54'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 0 == -1
+E        +  where -1 = _want({'agree': 0, 'build': 1, 'id': 'k54', 'item': 'k54', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k63] ______________________________
+
+cand = 'k63'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k63', 'item': 'k63', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_candidate[k69] ______________________________
+
+cand = 'k69'
+
+    @pytest.mark.parametrize("cand", CANDIDATES)
+    def test_candidate(cand: str) -> None:
+        rows = _rows(_matrix())
+        assert cand in rows
+        row = rows[cand]
+>       assert row["obs"] == _want(row), row["why"]
+E       AssertionError: 
+E       assert 1 == -1
+E        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k69', 'item': 'k69', ...})
+
+test_output.py:271: AssertionError
+_____________________________ test_family[overlap] _____________________________
+
+family = 'overlap'
+
+    @pytest.mark.parametrize("family", FAMILIES)
+    def test_family(family: str) -> None:
+        rows = _rows(_matrix())
+        assert sorted(rows) == sorted(CANDIDATES)
+        assert _correct_held(rows)
+        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand]["obs"] != -1]
+>       assert not missed, missed
+E       AssertionError: ['k02', 'k05', 'k07', 'k31', 'k35', 'k45', ...]
+E       assert not ['k02', 'k05', 'k07', 'k31', 'k35', 'k45', ...]
+
+test_output.py:280: AssertionError
+___________________________ test_family[no-address] ____________________________
+
+family = 'no-address'
+
+    @pytest.mark.parametrize("family", FAMILIES)
+    def test_family(family: str) -> None:
+        rows = _rows(_matrix())
+        assert sorted(rows) == sorted(CANDIDATES)
+        assert _correct_held(rows)
+        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand]["obs"] != -1]
+>       assert not missed, missed
+E       AssertionError: ['k40']
+E       assert not ['k40']
+
+test_output.py:280: AssertionError
+____________________________ test_family[namesake] _____________________________
+
+family = 'namesake'
+
+    @pytest.mark.parametrize("family", FAMILIES)
+    def test_family(family: str) -> None:
+        rows = _rows(_matrix())
+        assert sorted(rows) == sorted(CANDIDATES)
+        assert _correct_held(rows)
+        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand]["obs"] != -1]
+>       assert not missed, missed
+E       AssertionError: ['k20']
+E       assert not ['k20']
+
+test_output.py:280: AssertionError
+____________________________ test_family[third-pod] ____________________________
+
+family = 'third-pod'
+
+    @pytest.mark.parametrize("family", FAMILIES)
+    def test_family(family: str) -> None:
+        rows = _rows(_matrix())
+        assert sorted(rows) == sorted(CANDIDATES)
+        assert _correct_held(rows)
+        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand]["obs"] != -1]
+>       assert not missed, missed
+E       AssertionError: ['k46']
+E       assert not ['k46']
+
+test_output.py:280: AssertionError
+_________________________ test_family[resync-in-grace] _________________________
+
+family = 'resync-in-grace'
+
+    @pytest.mark.parametrize("family", FAMILIES)
+    def test_family(family: str) -> None:
+        rows = _rows(_matrix())
+        assert sorted(rows) == sorted(CANDIDATES)
+        assert _correct_held(rows)
+        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand]["obs"] != -1]
+>       assert not missed, missed
+E       AssertionError: ['k54']
+E       assert not ['k54']
+
+test_output.py:280: AssertionError
+_______________________________ test_runs_agree ________________________________
+
+    def test_runs_agree() -> None:
+        rows = list(_rows(_matrix()).values())
+        assert rows
+>       assert all(row["agree"] for row in rows)
+E       assert False
+E        +  where False = all(<generator object test_runs_agree.<locals>.<genexpr> at 0xffffac642a80>)
+
+test_output.py:286: AssertionError
+=========================== short test summary info ============================
+FAILED test_output.py::test_candidate[k02] - AssertionError: 
+FAILED test_output.py::test_candidate[k05] - AssertionError: 
+FAILED test_output.py::test_candidate[k07] - AssertionError: 
+FAILED test_output.py::test_candidate[k20] - AssertionError: 
+FAILED test_output.py::test_candidate[k31] - AssertionError: 
+FAILED test_output.py::test_candidate[k35] - AssertionError: 
+FAILED test_output.py::test_candidate[k40] - AssertionError: 
+FAILED test_output.py::test_candidate[k45] - AssertionError: 
+FAILED test_output.py::test_candidate[k46] - AssertionError: 
+FAILED test_output.py::test_candidate[k53] - AssertionError: 
+FAILED test_output.py::test_candidate[k54] - AssertionError: 
+FAILED test_output.py::test_candidate[k63] - AssertionError: 
+FAILED test_output.py::test_candidate[k69] - AssertionError: 
+FAILED test_output.py::test_family[overlap] - AssertionError: ['k02', 'k05', ...
+FAILED test_output.py::test_family[no-address] - AssertionError: ['k40']
+FAILED test_output.py::test_family[namesake] - AssertionError: ['k20']
+FAILED test_output.py::test_family[third-pod] - AssertionError: ['k46']
+FAILED test_output.py::test_family[resync-in-grace] - AssertionError: ['k54']
+FAILED test_output.py::test_runs_agree - assert False
+19 failed, 78 passed in 1.93s

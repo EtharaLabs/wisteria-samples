@@ -1,0 +1,235 @@
+--- a/internal/kube/client.go
++++ b/internal/kube/client.go
+@@ -662,7 +662,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handlePodUpdate(_, newPod any) {
++func (c *WatchClient) handlePodUpdate(oldPod, newPod any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sPodUpdated.Add(context.Background(), 1)
+ 	}
+@@ -670,8 +670,23 @@
+ 		c.telemetryBuilder.K8sWatcherPodUpdated.Add(context.Background(), 1)
+ 	}
+ 	if pod, ok := newPod.(*api_v1.Pod); ok {
++		var gone string
++		var priorIDs []PodIdentifier
++		if old, isPod := oldPod.(*api_v1.Pod); isPod && old.UID != "" && old.UID != pod.UID {
++			gone = string(old.UID)
++			c.m.RLock()
++			prior, cached := c.Pods[podUIDIdentifier(gone)]
++			c.m.RUnlock()
++			if !cached {
++				prior = c.podFromAPI(old)
++			}
++			priorIDs = c.getIdentifiersFromAssoc(prior)
++		}
+ 		// TODO: update or remove based on whether container is ready/unready?.
+ 		c.addOrUpdatePod(pod)
++		if gone != "" {
++			c.zzfixQueueOwnedBy(gone, priorIDs)
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type api_v1.Pod", zap.Any("received", newPod))
+ 	}
+@@ -816,12 +831,26 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDeploymentUpdate(_, newDeployment any) {
++func (c *WatchClient) handleDeploymentUpdate(oldDeployment, newDeployment any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDeploymentUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDeploymentUpdated.Add(context.Background(), 1)
++	}
++	if priorMeta, isMeta := oldDeployment.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		if _, cached := c.Deployments[string(priorMeta.UID)]; cached {
++			delete(c.Deployments, string(priorMeta.UID))
++		} else if nextMeta, isNext := newDeployment.(*meta_v1.PartialObjectMetadata); isNext && priorMeta.UID != nextMeta.UID {
++			// The replaced object was never cached; drop leftovers under its name.
++			for uid, entry := range c.Deployments {
++				if uid != string(nextMeta.UID) && entry.Name == priorMeta.Name {
++					delete(c.Deployments, uid)
++				}
++			}
++		}
++		c.m.Unlock()
+ 	}
+ 	if deployment, ok := newDeployment.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDeployment(deployment)
+@@ -862,12 +891,26 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleStatefulSetUpdate(_, newStatefulSet any) {
++func (c *WatchClient) handleStatefulSetUpdate(oldStatefulSet, newStatefulSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sStatefulsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherStatefulsetUpdated.Add(context.Background(), 1)
++	}
++	if priorMeta, isMeta := oldStatefulSet.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		if _, cached := c.StatefulSets[string(priorMeta.UID)]; cached {
++			delete(c.StatefulSets, string(priorMeta.UID))
++		} else if nextMeta, isNext := newStatefulSet.(*meta_v1.PartialObjectMetadata); isNext && priorMeta.UID != nextMeta.UID {
++			// The replaced object was never cached; drop leftovers under its name.
++			for uid, entry := range c.StatefulSets {
++				if uid != string(nextMeta.UID) && entry.Name == priorMeta.Name {
++					delete(c.StatefulSets, uid)
++				}
++			}
++		}
++		c.m.Unlock()
+ 	}
+ 	if statefulset, ok := newStatefulSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateStatefulSet(statefulset)
+@@ -908,12 +951,26 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDaemonSetUpdate(_, newDaemonSet any) {
++func (c *WatchClient) handleDaemonSetUpdate(oldDaemonSet, newDaemonSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDaemonsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDaemonsetUpdated.Add(context.Background(), 1)
++	}
++	if priorMeta, isMeta := oldDaemonSet.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		if _, cached := c.DaemonSets[string(priorMeta.UID)]; cached {
++			delete(c.DaemonSets, string(priorMeta.UID))
++		} else if nextMeta, isNext := newDaemonSet.(*meta_v1.PartialObjectMetadata); isNext && priorMeta.UID != nextMeta.UID {
++			// The replaced object was never cached; drop leftovers under its name.
++			for uid, entry := range c.DaemonSets {
++				if uid != string(nextMeta.UID) && entry.Name == priorMeta.Name {
++					delete(c.DaemonSets, uid)
++				}
++			}
++		}
++		c.m.Unlock()
+ 	}
+ 	if daemonset, ok := newDaemonSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDaemonSet(daemonset)
+@@ -954,12 +1011,26 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleJobUpdate(_, newJob any) {
++func (c *WatchClient) handleJobUpdate(oldJob, newJob any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sJobUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherJobUpdated.Add(context.Background(), 1)
++	}
++	if priorMeta, isMeta := oldJob.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		if _, cached := c.Jobs[string(priorMeta.UID)]; cached {
++			delete(c.Jobs, string(priorMeta.UID))
++		} else if nextMeta, isNext := newJob.(*meta_v1.PartialObjectMetadata); isNext && priorMeta.UID != nextMeta.UID {
++			// The replaced object was never cached; drop leftovers under its name.
++			for uid, entry := range c.Jobs {
++				if uid != string(nextMeta.UID) && entry.Name == priorMeta.Name {
++					delete(c.Jobs, uid)
++				}
++			}
++		}
++		c.m.Unlock()
+ 	}
+ 	if job, ok := newJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateJob(job)
+@@ -995,8 +1066,22 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleCronJobUpdate(_, newCronJob any) {
++func (c *WatchClient) handleCronJobUpdate(oldCronJob, newCronJob any) {
+ 	c.telemetryBuilder.K8sWatcherCronjobUpdated.Add(context.Background(), 1)
++	if priorMeta, isMeta := oldCronJob.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		if _, cached := c.CronJobs[string(priorMeta.UID)]; cached {
++			delete(c.CronJobs, string(priorMeta.UID))
++		} else if nextMeta, isNext := newCronJob.(*meta_v1.PartialObjectMetadata); isNext && priorMeta.UID != nextMeta.UID {
++			// The replaced object was never cached; drop leftovers under its name.
++			for uid, entry := range c.CronJobs {
++				if uid != string(nextMeta.UID) && entry.Name == priorMeta.Name {
++					delete(c.CronJobs, uid)
++				}
++			}
++		}
++		c.m.Unlock()
++	}
+ 	if cronJob, ok := newCronJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateCronJob(cronJob)
+ 	} else {
+@@ -1026,8 +1111,22 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleHPAUpdate(_, newHPA any) {
++func (c *WatchClient) handleHPAUpdate(oldHPA, newHPA any) {
+ 	c.telemetryBuilder.K8sWatcherHpaUpdated.Add(context.Background(), 1)
++	if priorMeta, isMeta := oldHPA.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		if _, cached := c.HPAs[string(priorMeta.UID)]; cached {
++			delete(c.HPAs, string(priorMeta.UID))
++		} else if nextMeta, isNext := newHPA.(*meta_v1.PartialObjectMetadata); isNext && priorMeta.UID != nextMeta.UID {
++			// The replaced object was never cached; drop leftovers under its name.
++			for uid, entry := range c.HPAs {
++				if uid != string(nextMeta.UID) && entry.Name == priorMeta.Name {
++					delete(c.HPAs, uid)
++				}
++			}
++		}
++		c.m.Unlock()
++	}
+ 	if hpa, ok := newHPA.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateHPA(hpa)
+ 	} else {
+@@ -2456,12 +2555,17 @@
+ 	c.addOrUpdateReplicaSet(rsMeta)
+ }
+ 
+-func (c *WatchClient) handleReplicaSetUpdate(_, newRS any) {
++func (c *WatchClient) handleReplicaSetUpdate(oldRS, newRS any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sReplicasetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherReplicasetUpdated.Add(context.Background(), 1)
++	}
++	if priorMeta, isMeta := oldRS.(*meta_v1.PartialObjectMetadata); isMeta && priorMeta.UID != "" {
++		c.m.Lock()
++		delete(c.ReplicaSets, string(priorMeta.UID))
++		c.m.Unlock()
+ 	}
+ 	rsMeta, ok := newRS.(*meta_v1.PartialObjectMetadata)
+ 	if !ok {
+@@ -2541,6 +2645,20 @@
+ 	informer.Run(c.stopCh)
+ }
+ 
++// zzfixQueueOwnedBy queues every listed identifier that a pod with the given
++// UID still holds, so the delete loop retires it after the grace period.
++func (c *WatchClient) zzfixQueueOwnedBy(uid string, ids []PodIdentifier) {
++	var requests []deleteRequest
++	c.m.RLock()
++	for _, id := range ids {
++		if holder, ok := c.Pods[id]; ok && holder.PodUID == uid {
++			requests = append(requests, deleteRequest{id: id, pod: holder})
++		}
++	}
++	c.m.RUnlock()
++	c.appendDeleteRequests(requests)
++}
++
+ // ignoreDeletedFinalStateUnknown returns the object wrapped in
+ // DeletedFinalStateUnknown. Useful in OnDelete resource event handlers that do
+ // not need the additional context.

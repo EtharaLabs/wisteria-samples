@@ -1,0 +1,161 @@
+--- a/internal/kube/client.go
++++ b/internal/kube/client.go
+@@ -662,12 +662,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handlePodUpdate(_, newPod any) {
++func (c *WatchClient) handlePodUpdate(oldPod, newPod any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sPodUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherPodUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldPod, newPod) {
++		c.handlePodDelete(oldPod)
++		c.handlePodAdd(newPod)
++		return
+ 	}
+ 	if pod, ok := newPod.(*api_v1.Pod); ok {
+ 		// TODO: update or remove based on whether container is ready/unready?.
+@@ -816,12 +821,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDeploymentUpdate(_, newDeployment any) {
++func (c *WatchClient) handleDeploymentUpdate(oldDeployment, newDeployment any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDeploymentUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDeploymentUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldDeployment, newDeployment) {
++		c.handleDeploymentDelete(oldDeployment)
++		c.handleDeploymentAdd(newDeployment)
++		return
+ 	}
+ 	if deployment, ok := newDeployment.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDeployment(deployment)
+@@ -862,12 +872,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleStatefulSetUpdate(_, newStatefulSet any) {
++func (c *WatchClient) handleStatefulSetUpdate(oldStatefulSet, newStatefulSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sStatefulsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherStatefulsetUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldStatefulSet, newStatefulSet) {
++		c.handleStatefulSetDelete(oldStatefulSet)
++		c.handleStatefulSetAdd(newStatefulSet)
++		return
+ 	}
+ 	if statefulset, ok := newStatefulSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateStatefulSet(statefulset)
+@@ -908,12 +923,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDaemonSetUpdate(_, newDaemonSet any) {
++func (c *WatchClient) handleDaemonSetUpdate(oldDaemonSet, newDaemonSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDaemonsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDaemonsetUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldDaemonSet, newDaemonSet) {
++		c.handleDaemonSetDelete(oldDaemonSet)
++		c.handleDaemonSetAdd(newDaemonSet)
++		return
+ 	}
+ 	if daemonset, ok := newDaemonSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDaemonSet(daemonset)
+@@ -954,12 +974,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleJobUpdate(_, newJob any) {
++func (c *WatchClient) handleJobUpdate(oldJob, newJob any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sJobUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherJobUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldJob, newJob) {
++		c.handleJobDelete(oldJob)
++		c.handleJobAdd(newJob)
++		return
+ 	}
+ 	if job, ok := newJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateJob(job)
+@@ -995,8 +1020,13 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleCronJobUpdate(_, newCronJob any) {
++func (c *WatchClient) handleCronJobUpdate(oldCronJob, newCronJob any) {
+ 	c.telemetryBuilder.K8sWatcherCronjobUpdated.Add(context.Background(), 1)
++	if zzfixReplaced(oldCronJob, newCronJob) {
++		c.handleCronJobDelete(oldCronJob)
++		c.handleCronJobAdd(newCronJob)
++		return
++	}
+ 	if cronJob, ok := newCronJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateCronJob(cronJob)
+ 	} else {
+@@ -1026,8 +1056,13 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleHPAUpdate(_, newHPA any) {
++func (c *WatchClient) handleHPAUpdate(oldHPA, newHPA any) {
+ 	c.telemetryBuilder.K8sWatcherHpaUpdated.Add(context.Background(), 1)
++	if zzfixReplaced(oldHPA, newHPA) {
++		c.handleHPADelete(oldHPA)
++		c.handleHPAAdd(newHPA)
++		return
++	}
+ 	if hpa, ok := newHPA.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateHPA(hpa)
+ 	} else {
+@@ -2456,12 +2491,17 @@
+ 	c.addOrUpdateReplicaSet(rsMeta)
+ }
+ 
+-func (c *WatchClient) handleReplicaSetUpdate(_, newRS any) {
++func (c *WatchClient) handleReplicaSetUpdate(oldRS, newRS any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sReplicasetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherReplicasetUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldRS, newRS) {
++		c.handleReplicaSetDelete(oldRS)
++		c.handleReplicaSetAdd(newRS)
++		return
+ 	}
+ 	rsMeta, ok := newRS.(*meta_v1.PartialObjectMetadata)
+ 	if !ok {
+@@ -2541,6 +2581,14 @@
+ 	informer.Run(c.stopCh)
+ }
+ 
++// zzfixReplaced reports whether an update carries an object whose UID differs
++// from the UID of the object it updates.
++func zzfixReplaced(oldObj, newObj any) bool {
++	prior, okPrior := oldObj.(meta_v1.Object)
++	next, okNext := newObj.(meta_v1.Object)
++	return okPrior && okNext && prior.GetUID() != "" && prior.GetUID() != next.GetUID()
++}
++
+ // ignoreDeletedFinalStateUnknown returns the object wrapped in
+ // DeletedFinalStateUnknown. Useful in OnDelete resource event handlers that do
+ // not need the additional context.

@@ -1,0 +1,8 @@
+{
+  "judged": null,
+  "reason": "the runner supplied no review key",
+  "reward": 0.6181,
+  "schema": "k8sattributes-testgen-review/v1",
+  "state": "skipped",
+  "weight_in_reward": 0.0
+}

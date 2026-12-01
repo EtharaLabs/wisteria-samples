@@ -1,0 +1,74 @@
+# GENERATED SECTION. DO NOT HAND-EDIT. The recompute script derives this file from the grounding record.
+# The advisory review of the submitted tests. It reads the copy of the submitted test files
+# the grade stages under the verifier work directory, scores craft only, and never moves the
+# reward, because the shipped reward table gives the judge weight 0.0.
+[judge]
+judge = "anthropic/claude-sonnet-5-5"
+mode = "batched"
+timeout = 300
+samples = 1
+files = ["/work/judge/submission"]
+weight = 0.0
+
+[scoring]
+aggregation = "weighted-mean"
+
+[[criterion]]
+id = "J1"
+name = "every_identity_keyed_kind"
+description = "The suite exercises every workload kind the client keys by identity, rather than one kind standing in for the rest."
+type = "binary"
+weight = 1
+
+[criterion.annotations]
+mode = "judged"
+type = "positive"
+obligation = "O5"
+dimension = "craft"
+evaluation_target = "judge_view"
+importance = "advisory"
+
+[[criterion]]
+id = "J2"
+name = "lookups_only"
+description = "The suite observes the client only through its lookups and exported cache fields, never through the delete queue, telemetry, or log output; driving handlers and delete loop runs is part of a scenario, not an observation."
+type = "binary"
+weight = 1
+
+[criterion.annotations]
+mode = "judged"
+type = "positive"
+obligation = "O5"
+dimension = "craft"
+evaluation_target = "judge_view"
+importance = "advisory"
+
+[[criterion]]
+id = "J3"
+name = "source_cases_named"
+description = "The suite reaches the cases the client source makes distinct, such as the start instant order, an identifier another pod holds, a cached pod that differs from the event, calls inside the grace window, and an overlapping delete loop run, each in a test whose name or comment names the case."
+type = "binary"
+weight = 1
+
+[criterion.annotations]
+mode = "judged"
+type = "positive"
+obligation = "O5"
+dimension = "craft"
+evaluation_target = "judge_view"
+importance = "advisory"
+
+[[criterion]]
+id = "J4"
+name = "deterministic"
+description = "The suite is deterministic, with no sleep, no timer, no goroutine left running when a test returns, and no map iteration whose order matters."
+type = "binary"
+weight = 1
+
+[criterion.annotations]
+mode = "judged"
+type = "positive"
+obligation = "O5"
+dimension = "craft"
+evaluation_target = "judge_view"
+importance = "advisory"

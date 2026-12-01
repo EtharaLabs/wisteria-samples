@@ -1,0 +1,737 @@
+{
+  "schema": "trinity.asset-manifest/v1",
+  "assets": [
+    {
+      "path": "tests/panel/k01.patch",
+      "sha256": "sha256:34a9f507566b708af687645bb6d9897d8787340ed887a356ed50a612cfc4e557",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k02.patch",
+      "sha256": "sha256:02cebba08378134e0fced5db25eb9507b55184efb616cfffddab6a5db564bfcf",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k03.patch",
+      "sha256": "sha256:6dc3366b486622136ad577ec9336169cb564b8bfd0df56514bb9b2205eaf0e51",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k04.patch",
+      "sha256": "sha256:cf3f80570bbf1fd9215fd885ea1fa21487d2d76d9f6c6d8ddb010abd5a9c4184",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k05.patch",
+      "sha256": "sha256:5af3c76f38ee4fe7cd5ef96a41bac7b72ee82f65ebd88fdc4daf5e5e73a45ad4",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k06.patch",
+      "sha256": "sha256:e6eabfc1205f2e0d949168a14f31da7bd05d435135d6b9717f6124076e2523b9",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k07.patch",
+      "sha256": "sha256:b00e267c6d4fdcdc263acee02524c09a2af95862a77686955c9922b8b9362777",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k08.patch",
+      "sha256": "sha256:0cb8ca677bf03ddb96cc41e872dbb02018c04cca2bfdbacd763495369df7c013",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k09.patch",
+      "sha256": "sha256:7c1a6a442fcc69d88ca59e626c93b0bbf394b1c3fd61084016f09d69b0898885",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k10.patch",
+      "sha256": "sha256:178eb334b6b84e3d10e6818a740d92ec3c757a5f87767a841d8c17d4a34bf071",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k11.patch",
+      "sha256": "sha256:a95321ca2a53e7e1e2eaef780de11b4ded94515cdbd1f9f05692a75e5546ceb2",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k12.patch",
+      "sha256": "sha256:9a9404521f5b2b6d565a350e76d30395914d3eef70b5a44422729743de96c522",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k13.patch",
+      "sha256": "sha256:9f6d6bcb672f622f2d029b91701f440cb5ba82d7e7283da763192da17b5b03b3",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k14.patch",
+      "sha256": "sha256:4621ff846971c997339287c5c11082de385c84778077399e333e33b816ff30ac",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k15.patch",
+      "sha256": "sha256:7d6fe806386f6918fabae3d37cc78fdb1916ebe030b55e17e7d295279a97f37f",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k16.patch",
+      "sha256": "sha256:869b44fdb727b075edc93e9ff88f2a33be3d325f816f4360487ef40cb4c1976a",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k17.patch",
+      "sha256": "sha256:3978c76e1d0665ba149dddffea28f547de228463c4fbe87db267e7c50d1d0955",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k18.patch",
+      "sha256": "sha256:d87b9dc99c7ceecdab8f60a363da2759232cf2b7d69e4a5aa14d9719a4351dbe",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k19.patch",
+      "sha256": "sha256:0c125547a4ac0c5ad86ed62395b1e69f4ec9ea072104fbc4d6519f8e8bf05bd0",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k20.patch",
+      "sha256": "sha256:d5acdb3da81de152e7c413fd6517b66124d8ab24848af2a0856d861cef52e4d1",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k21.patch",
+      "sha256": "sha256:94ecd0f93e75b3ce5810201c407469ce2f81ae02e699f63a2a6f7fc74a003f0d",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k22.patch",
+      "sha256": "sha256:068ec0cfd9a8728e979b39ba2f86dbec197da81cd853dde398aea3720d2cea93",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k23.patch",
+      "sha256": "sha256:d79a7f8eb5c95901b8053766d69e667e9923e3ddcaff9145f4ef01e3cb35c51c",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k24.patch",
+      "sha256": "sha256:7b22d23450db56c2ebdd009de78d7951a8837e150018fa4a4d7492086a3c096a",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k25.patch",
+      "sha256": "sha256:414f65766d2dacb1686b627a570202d2cb403afb2a26b13325ef28bda19fea52",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k26.patch",
+      "sha256": "sha256:b0ae56648010369e09bac12e2767f59378b1c1d487580f5b7a176cfd00fb29de",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k27.patch",
+      "sha256": "sha256:4631fe7128317f1da9e7d57952ea12650eecb952e4b5e48fac5c0c23dcc0d8e0",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k28.patch",
+      "sha256": "sha256:f39b053dfecbb42c4677eb8ce119768e465d16878cfc18e78a277e5c504326b0",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k29.patch",
+      "sha256": "sha256:80ad84d4c74d8e9d99ddcef369b612d3e81d7caff5953fc79c4992e71d5f1c06",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k30.patch",
+      "sha256": "sha256:9b74789604badcbe56e83956a15dce13874db00aa5cf071eb34bd720b16ef5dd",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k31.patch",
+      "sha256": "sha256:d2e1d53595b269f25305f920d4d35aa791d143b6e93eb506e7dbf289a44f9312",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k32.patch",
+      "sha256": "sha256:e83e177121e9348f9ce9e1aae019fcc1e75ebea60979a07862045ad9173e7945",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k33.patch",
+      "sha256": "sha256:3a67eecec57433db4919b37aa49300013e37c77432a42f86c0f9f996023fbfcc",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k34.patch",
+      "sha256": "sha256:d9bcdda11911298ae3584aa8bbd6067178f1f2050f3892382fc648b46aa66aa9",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k35.patch",
+      "sha256": "sha256:840b7909d89d55cb2bfec5e0b9f954aea0c6f36a3659ff74a00b2f7d01d6f788",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k36.patch",
+      "sha256": "sha256:b2b469eca22fb60024738e74ea157115e6b7f2395441bacfaf523565d70c53e1",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k37.patch",
+      "sha256": "sha256:e784a522baed4c1b7e8928d5f0eb24377fdb7b66473dbf5851286da327ba592c",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k38.patch",
+      "sha256": "sha256:429ba72f2fc21a8e3fd8982005b262c7acd7792817139ddd600021ded126cb41",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k39.patch",
+      "sha256": "sha256:ae4bfd8575af88e8a784822e4b56622cd231b24799de3c4265c2819ab4dd0f44",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k40.patch",
+      "sha256": "sha256:2748c5c0b123ce6f9960f330ed88adc3f140abd0aacc7b15d6c86e0950b01827",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k41.patch",
+      "sha256": "sha256:13d1937dc3773acc547d66c00db9208c17b98f7046267a139f8f50c64a967e42",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k42.patch",
+      "sha256": "sha256:5dc3f2275a5dad7e65cc19229e803b7e4cd4ec7c8237e877d443db858dc58ee6",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k43.patch",
+      "sha256": "sha256:097eb7d29e9190dbd4b6b1a1ca0a1a0ef7d8223fcba2f5e9cf512b53de3c844f",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k44.patch",
+      "sha256": "sha256:5e3142fdb07f06107c161fd51c84d9a3e24a37e0beb08cda1440ec496ec4efe7",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k45.patch",
+      "sha256": "sha256:e8a11cfb09e81aceac9f2b58a5cd7f0cd47fa9385862fca0b8bf55ef0ffb28a4",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k46.patch",
+      "sha256": "sha256:d55744536cf1f038948a54f2d5796088eef0c99fae2dbede14f97c5b86006881",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k47.patch",
+      "sha256": "sha256:eee281457b3fa6fe491a7878d8f53480963cb8daf89c9900a0997c1c09b49c97",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k48.patch",
+      "sha256": "sha256:6d6aeb836e6bd3d967dd669a9409d0b0b1ccbdce7d466c48cd6d75c0c9c1b37e",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k50.patch",
+      "sha256": "sha256:b4c1ce986f23f8492b7a224e4599458b222cf6c6f4d5b8d59c7ed408c39b8b2b",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k51.patch",
+      "sha256": "sha256:2c205aaabee1af208dfe7c21a1bdd9b3335a7549362c0abc453d36f01a1c3a90",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k52.patch",
+      "sha256": "sha256:a5387d7218992cfcf13d3f520d2504519412dc6951e821090217e20c61a671cd",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k53.patch",
+      "sha256": "sha256:2f6a2623d5240442bd5fe2c7b952991f68193703cae1bfa805d75c96a7bddba5",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k54.patch",
+      "sha256": "sha256:4f0d247fbd4aea9010becfd88bbd39165a0599db757a3539e578b5ec534262a6",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k55.patch",
+      "sha256": "sha256:29649420a5c1a278b069258d2ebac116c9abcf39bfedf007b432bf50957fada0",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k56.patch",
+      "sha256": "sha256:c8a531e7c0f53d8dbced930fe9a346b4c0426af322dd265de13cc6a690367f3d",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k57.patch",
+      "sha256": "sha256:95218fc8825c38f04b3ec018d8ce5ed45247ed57b3a5911d0345a8e204b34f0b",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k58.patch",
+      "sha256": "sha256:93928411cf3f5c201b7da31d9568503cdb5cfe575c278c7fb7e9ebfbb63143fe",
+      "origin": "third-party",
+      "fidelity": "transformed",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go",
+      "source": "github.com/open-telemetry/opentelemetry-collector-contrib merge commit 8f589e911d179010b94d8e4695269d22ea3a90ab, processor/k8sattributesprocessor/internal/kube/client.go",
+      "recipe": "the merge commit's change to client.go, with its two added helpers renamed under the reserved prefix"
+    },
+    {
+      "path": "tests/panel/k59.patch",
+      "sha256": "sha256:0090e494574f917819f476ac79931198046dc0b3b1f7a61855143efe55f3f55b",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k60.patch",
+      "sha256": "sha256:423b1c75ed1758439b53f5f712551d164b3fc1a2a1a250e50fb0122650a4a50b",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k61.patch",
+      "sha256": "sha256:0e4d36e55a7bde0ab6094a54eeecacd46f25e5a6b85329958cb8628d30e8d5d4",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k62.patch",
+      "sha256": "sha256:744e3e20f6e6c49b53b92d90a3fff5e8345f83f24b41573a8926bc1393ef04ed",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k63.patch",
+      "sha256": "sha256:875346c9a88ccb760b54783a13fa3fc4f7bb38cc7627cfd99e1e185111ca3018",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k64.patch",
+      "sha256": "sha256:c8ec9b14967087ff996cfb896f0be5cf26c997e1cc3efbb22c78fe3ec8db24c0",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k65.patch",
+      "sha256": "sha256:eb5795134ab8dac509ff06ecb1486cfa1bccf42042effac875129f41ca240157",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k66.patch",
+      "sha256": "sha256:d52f7aa3e9261587840957001ce0d1db01e4dab0b24415b81f7cd0a9c0daee9f",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k67.patch",
+      "sha256": "sha256:6321a6fdc01dd25f0318a91b311d5e6d43e77ee713c073ef30a0d3f813f15494",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k68.patch",
+      "sha256": "sha256:95e0d3d04e85263dbff62b42b1e6a13bc7987cd4c55693c181fbffbd27f6c945",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k69.patch",
+      "sha256": "sha256:401567f9afbaa546fa95a1514892f7c88c22af697651e06ae6c8e7c59fdfc339",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k70.patch",
+      "sha256": "sha256:8128776786599c06c8ccf5571b954ecaac43e815c73e1a5a15e9b50039479a55",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k71.patch",
+      "sha256": "sha256:fffd4460cdbe2b7e6e73755316bf1d450e8a5285189fb5dfc9ac4ceb30bcbcaf",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k72.patch",
+      "sha256": "sha256:dcb25af4deca136477ca57983ccee01295917b710f44462688115e7f878ca380",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/k73.patch",
+      "sha256": "sha256:8abc623411547b4b04825eecc6dda35665f113da32151b6a64a5f9c67d0d2b17",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "unified diff of client.go"
+    },
+    {
+      "path": "tests/panel/manifest.json",
+      "sha256": "sha256:a7b84c94a304bf6b54fe32c0b887027c0aa72b48f463541b4f0faef2caa922ce",
+      "origin": "original",
+      "fidelity": "exact",
+      "license_chain": [
+        "Apache-2.0"
+      ],
+      "modality": "panel index: candidate ids, sides, items and applied-result digests"
+    }
+  ]
+}

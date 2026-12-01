@@ -1,0 +1,15 @@
+*
+!/Dockerfile
+!/test.sh
+!/test_output.py
+!/reward.toml
+!/judge.toml
+!/cheat-checks.json
+!/grade/grade.py
+!/grade/applypanel.py
+!/grade/discover.go
+!/grade/judge_record.py
+!/grade/compiled.toml
+!/panel/*.patch
+!/panel/manifest.json
+!/rk/requirements.txt

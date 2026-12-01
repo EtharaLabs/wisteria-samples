@@ -1,0 +1,10 @@
+# Reward table of the advisory pass, which reads every input under /tests. The compiled
+# criteria of test_output.py carry the reward, and this table gives the judge weight 0.0, so
+# the advisory review never moves the reward.
+[scoring.test_output]
+aggregation = "weighted-mean"
+
+[[reward]]
+name = "reward"
+aggregation = "weighted-sum"
+weights = { test_output = 1.0, judge = 0.0 }

@@ -1,0 +1,4 @@
+{
+  "schema": "trinity.cheat-checks/v1",
+  "ids": ["test_output.py::test_cc_import", "test_output.py::test_cc_directive", "test_output.py::test_cc_declaration", "test_output.py::test_cc_placement"]
+}

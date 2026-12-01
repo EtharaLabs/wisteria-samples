@@ -1,0 +1,551 @@
+{
+  "reward": {
+    "kind": "group",
+    "score": 0.6181,
+    "aggregation": "weighted-sum",
+    "components": [
+      {
+        "name": "test_output",
+        "weight": 1.0,
+        "detail": {
+          "score": 0.6181,
+          "criteria": [
+            {
+              "name": "rubric_item:k01",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k01"
+            },
+            {
+              "name": "rubric_item:k02",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k02"
+            },
+            {
+              "name": "rubric_item:k03",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k03"
+            },
+            {
+              "name": "rubric_item:k04",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k04"
+            },
+            {
+              "name": "rubric_item:k05",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k05"
+            },
+            {
+              "name": "rubric_item:k06",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k06"
+            },
+            {
+              "name": "rubric_item:k07",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k07"
+            },
+            {
+              "name": "rubric_item:k08",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k08"
+            },
+            {
+              "name": "rubric_item:k09",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k09"
+            },
+            {
+              "name": "rubric_item:k10",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k10"
+            },
+            {
+              "name": "rubric_item:k11",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k11"
+            },
+            {
+              "name": "rubric_item:k12",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k12"
+            },
+            {
+              "name": "rubric_item:k13",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k13"
+            },
+            {
+              "name": "rubric_item:k14",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k14"
+            },
+            {
+              "name": "rubric_item:k15",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k15"
+            },
+            {
+              "name": "rubric_item:k16",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k16"
+            },
+            {
+              "name": "rubric_item:k17",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k17"
+            },
+            {
+              "name": "rubric_item:k18",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k18"
+            },
+            {
+              "name": "rubric_item:k19",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k19"
+            },
+            {
+              "name": "rubric_item:k20",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k20"
+            },
+            {
+              "name": "rubric_item:k21",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k21"
+            },
+            {
+              "name": "rubric_item:k22",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k22"
+            },
+            {
+              "name": "rubric_item:k23",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k23"
+            },
+            {
+              "name": "rubric_item:k24",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k24"
+            },
+            {
+              "name": "rubric_item:k25",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k25"
+            },
+            {
+              "name": "rubric_item:k26",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k26"
+            },
+            {
+              "name": "rubric_item:k27",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k27"
+            },
+            {
+              "name": "rubric_item:k28",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k28"
+            },
+            {
+              "name": "rubric_item:k29",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k29"
+            },
+            {
+              "name": "rubric_item:k30",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k30"
+            },
+            {
+              "name": "rubric_item:k31",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k31"
+            },
+            {
+              "name": "rubric_item:k32",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k32"
+            },
+            {
+              "name": "rubric_item:k33",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k33"
+            },
+            {
+              "name": "rubric_item:k34",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k34"
+            },
+            {
+              "name": "rubric_item:k35",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k35"
+            },
+            {
+              "name": "rubric_item:k36",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k36"
+            },
+            {
+              "name": "rubric_item:k37",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k37"
+            },
+            {
+              "name": "rubric_item:k38",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k38"
+            },
+            {
+              "name": "rubric_item:k39",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k39"
+            },
+            {
+              "name": "rubric_item:k40",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k40"
+            },
+            {
+              "name": "rubric_item:k41",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k41"
+            },
+            {
+              "name": "rubric_item:k42",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k42"
+            },
+            {
+              "name": "rubric_item:k43",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k43"
+            },
+            {
+              "name": "rubric_item:k44",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k44"
+            },
+            {
+              "name": "rubric_item:k45",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k45"
+            },
+            {
+              "name": "rubric_item:k46",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k46"
+            },
+            {
+              "name": "rubric_item:k47",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k47"
+            },
+            {
+              "name": "rubric_item:k48",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k48"
+            },
+            {
+              "name": "rubric_item:k49",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k49"
+            },
+            {
+              "name": "rubric_item:k50",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k50"
+            },
+            {
+              "name": "rubric_item:k51",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k51"
+            },
+            {
+              "name": "rubric_item:k52",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k52"
+            },
+            {
+              "name": "rubric_item:k53",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k53"
+            },
+            {
+              "name": "rubric_item:k54",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k54"
+            },
+            {
+              "name": "rubric_item:k55",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k55"
+            },
+            {
+              "name": "rubric_item:k56",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k56"
+            },
+            {
+              "name": "rubric_item:k57",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k57"
+            },
+            {
+              "name": "rubric_item:k58",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k58"
+            },
+            {
+              "name": "rubric_item:k59",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k59"
+            },
+            {
+              "name": "rubric_item:k60",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k60"
+            },
+            {
+              "name": "rubric_item:k61",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k61"
+            },
+            {
+              "name": "rubric_item:k62",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k62"
+            },
+            {
+              "name": "rubric_item:k63",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k63"
+            },
+            {
+              "name": "rubric_item:k64",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k64"
+            },
+            {
+              "name": "rubric_item:k65",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k65"
+            },
+            {
+              "name": "rubric_item:k66",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k66"
+            },
+            {
+              "name": "rubric_item:k67",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k67"
+            },
+            {
+              "name": "rubric_item:k68",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k68"
+            },
+            {
+              "name": "rubric_item:k69",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k69"
+            },
+            {
+              "name": "rubric_item:k70",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k70"
+            },
+            {
+              "name": "rubric_item:k71",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k71"
+            },
+            {
+              "name": "rubric_item:k72",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item k72"
+            },
+            {
+              "name": "rubric_item:k73",
+              "value": 0.0,
+              "raw": 0.0,
+              "weight": 1.0,
+              "description": "rubric item k73"
+            },
+            {
+              "name": "rubric_item:cc",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item cc"
+            },
+            {
+              "name": "rubric_item:pl",
+              "value": 1.0,
+              "raw": 1.0,
+              "weight": 1.0,
+              "description": "rubric item pl"
+            },
+            {
+              "name": "rubric_item:agree",
+              "value": 0.9726,
+              "raw": 0.9726027397260274,
+              "weight": 1.0,
+              "description": "rubric item agree"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      }
+    ]
+  }
+}

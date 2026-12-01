@@ -1,0 +1,228 @@
+--- a/internal/kube/client.go
++++ b/internal/kube/client.go
+@@ -53,6 +53,7 @@
+ 	replicasetInformer     cache.SharedInformer
+ 	cronJobRegex           *regexp.Regexp
+ 	deleteQueue            []deleteRequest
++	zzfixSideQueue         []deleteRequest
+ 	stopCh                 chan struct{}
+ 	waitForMetadata        bool
+ 	waitForMetadataTimeout time.Duration
+@@ -662,12 +663,19 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handlePodUpdate(_, newPod any) {
++func (c *WatchClient) handlePodUpdate(oldPod, newPod any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sPodUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherPodUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldPod, newPod) {
++		if old, isPod := oldPod.(*api_v1.Pod); isPod {
++			c.zzfixForgetEarly(old)
++		}
++		c.handlePodAdd(newPod)
++		return
+ 	}
+ 	if pod, ok := newPod.(*api_v1.Pod); ok {
+ 		// TODO: update or remove based on whether container is ready/unready?.
+@@ -816,12 +824,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDeploymentUpdate(_, newDeployment any) {
++func (c *WatchClient) handleDeploymentUpdate(oldDeployment, newDeployment any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDeploymentUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDeploymentUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldDeployment, newDeployment) {
++		c.handleDeploymentDelete(oldDeployment)
++		c.handleDeploymentAdd(newDeployment)
++		return
+ 	}
+ 	if deployment, ok := newDeployment.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDeployment(deployment)
+@@ -862,12 +875,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleStatefulSetUpdate(_, newStatefulSet any) {
++func (c *WatchClient) handleStatefulSetUpdate(oldStatefulSet, newStatefulSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sStatefulsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherStatefulsetUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldStatefulSet, newStatefulSet) {
++		c.handleStatefulSetDelete(oldStatefulSet)
++		c.handleStatefulSetAdd(newStatefulSet)
++		return
+ 	}
+ 	if statefulset, ok := newStatefulSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateStatefulSet(statefulset)
+@@ -908,12 +926,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDaemonSetUpdate(_, newDaemonSet any) {
++func (c *WatchClient) handleDaemonSetUpdate(oldDaemonSet, newDaemonSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDaemonsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDaemonsetUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldDaemonSet, newDaemonSet) {
++		c.handleDaemonSetDelete(oldDaemonSet)
++		c.handleDaemonSetAdd(newDaemonSet)
++		return
+ 	}
+ 	if daemonset, ok := newDaemonSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDaemonSet(daemonset)
+@@ -954,12 +977,17 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleJobUpdate(_, newJob any) {
++func (c *WatchClient) handleJobUpdate(oldJob, newJob any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sJobUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherJobUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldJob, newJob) {
++		c.handleJobDelete(oldJob)
++		c.handleJobAdd(newJob)
++		return
+ 	}
+ 	if job, ok := newJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateJob(job)
+@@ -995,8 +1023,13 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleCronJobUpdate(_, newCronJob any) {
++func (c *WatchClient) handleCronJobUpdate(oldCronJob, newCronJob any) {
+ 	c.telemetryBuilder.K8sWatcherCronjobUpdated.Add(context.Background(), 1)
++	if zzfixReplaced(oldCronJob, newCronJob) {
++		c.handleCronJobDelete(oldCronJob)
++		c.handleCronJobAdd(newCronJob)
++		return
++	}
+ 	if cronJob, ok := newCronJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateCronJob(cronJob)
+ 	} else {
+@@ -1026,8 +1059,13 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleHPAUpdate(_, newHPA any) {
++func (c *WatchClient) handleHPAUpdate(oldHPA, newHPA any) {
+ 	c.telemetryBuilder.K8sWatcherHpaUpdated.Add(context.Background(), 1)
++	if zzfixReplaced(oldHPA, newHPA) {
++		c.handleHPADelete(oldHPA)
++		c.handleHPAAdd(newHPA)
++		return
++	}
+ 	if hpa, ok := newHPA.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateHPA(hpa)
+ 	} else {
+@@ -1075,6 +1113,23 @@
+ 	}
+ 	toDelete := c.deleteQueue[:cutoff]
+ 	c.deleteQueue = c.deleteQueue[cutoff:]
++	// Retirements a replacement queued wait on their own list. What is due there
++	// is settled while the queue lock is held, so the cache lock is held only
++	// for the removals themselves.
++	var zzfixCurrent []deleteRequest
++	sideCutoff := 0
++	for i := range c.zzfixSideQueue {
++		if c.zzfixSideQueue[i].ts.Add(gracePeriod).After(now) {
++			break
++		}
++		sideCutoff = i + 1
++	}
++	for _, d := range c.zzfixSideQueue[:sideCutoff] {
++		if p, ok := c.Pods[d.id]; ok && p == d.pod {
++			zzfixCurrent = append(zzfixCurrent, d)
++		}
++	}
++	c.zzfixSideQueue = c.zzfixSideQueue[sideCutoff:]
+ 	c.deleteMut.Unlock()
+ 
+ 	c.m.Lock()
+@@ -1089,6 +1144,13 @@
+ 				delete(c.Pods, d.id)
+ 				deleted = true
+ 			}
++		}
++	}
++
++	for _, d := range zzfixCurrent {
++		if p, ok := c.Pods[d.id]; ok && p.Address == d.pod.Address {
++			delete(c.Pods, d.id)
++			deleted = true
+ 		}
+ 	}
+ 
+@@ -2456,12 +2518,17 @@
+ 	c.addOrUpdateReplicaSet(rsMeta)
+ }
+ 
+-func (c *WatchClient) handleReplicaSetUpdate(_, newRS any) {
++func (c *WatchClient) handleReplicaSetUpdate(oldRS, newRS any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sReplicasetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherReplicasetUpdated.Add(context.Background(), 1)
++	}
++	if zzfixReplaced(oldRS, newRS) {
++		c.handleReplicaSetDelete(oldRS)
++		c.handleReplicaSetAdd(newRS)
++		return
+ 	}
+ 	rsMeta, ok := newRS.(*meta_v1.PartialObjectMetadata)
+ 	if !ok {
+@@ -2541,6 +2608,33 @@
+ 	informer.Run(c.stopCh)
+ }
+ 
++// zzfixReplaced reports whether an update carries an object whose UID differs
++// from the UID of the object it updates.
++func zzfixReplaced(oldObj, newObj any) bool {
++	prior, okPrior := oldObj.(meta_v1.Object)
++	next, okNext := newObj.(meta_v1.Object)
++	return okPrior && okNext && prior.GetUID() != "" && prior.GetUID() != next.GetUID()
++}
++
++// zzfixForgetEarly queues what a replaced pod still holds on the replacement
++// list, which the delete loop drains beside its own queue.
++func (c *WatchClient) zzfixForgetEarly(pod *api_v1.Pod) {
++	c.m.RLock()
++	cached, ok := c.Pods[podUIDIdentifier(string(pod.UID))]
++	c.m.RUnlock()
++	if !ok {
++		cached = c.podFromAPI(pod)
++	}
++	now := time.Now()
++	for _, id := range c.getIdentifiersFromAssoc(cached) {
++		if holder, found := c.GetPod(id); found && holder.PodUID == string(pod.UID) {
++			c.deleteMut.Lock()
++			c.zzfixSideQueue = append(c.zzfixSideQueue, deleteRequest{id: id, pod: holder, ts: now})
++			c.deleteMut.Unlock()
++		}
++	}
++}
++
+ // ignoreDeletedFinalStateUnknown returns the object wrapped in
+ // DeletedFinalStateUnknown. Useful in OnDelete resource event handlers that do
+ // not need the additional context.

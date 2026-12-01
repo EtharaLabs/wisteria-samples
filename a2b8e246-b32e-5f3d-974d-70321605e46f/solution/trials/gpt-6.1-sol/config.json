@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": ".seed/drafts/a2b8e246-b32e-5f3d-974d-70321605e46f"
+    },
+    "trial_name": "gpt-6.1-sol",
+    "trials_dir": ".seed/drafts/a2b8e246-b32e-5f3d-974d-70321605e46f/solution/trials",
+    "agent": {
+        "name": "codex",
+        "model_name": "openai/gpt-6.1-sol",
+        "extra_allowed_hosts": [
+            "chatgpt.com",
+            "auth.openai.com"
+        ],
+        "kwargs": {
+            "version": "0.166.0",
+            "disable_web_search": true,
+            "reasoning_effort": "high"
+        },
+        "env": {
+            "CODEX_FORCE_AUTH_JSON": "****"
+        }
+    }
+}

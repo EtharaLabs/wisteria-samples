@@ -1,0 +1,73 @@
+schema_version = "1.4"
+reward_type = "bounded_continuous"
+# The new test files the agent writes are the graded deliverable.
+artifacts = ["/app/opentelemetry-collector-contrib/processor/k8sattributesprocessor/internal/kube"]
+
+[task]
+name = "wisteria/k8sattributes-replaced-uid-eviction-testgen"
+version = "1.0.1"
+description = "Write Go tests that tell correct repairs of the k8sattributes watch client's replaced identity eviction from incorrect ones."
+authors = [{ name = "dinesh.kumar", email = "dinesh.kumar@ethara.ai" }]
+keywords = ["go", "test-generation", "kubernetes", "opentelemetry-collector", "cache-eviction", "rewardkit"]
+
+[metadata]
+null_floor = 0.0
+discrimination_weight = 0.5
+category = "software-engineering"
+platforms = ["linux/amd64", "linux/arm64"]
+
+[metadata.contamination]
+public_source = "github.com/open-telemetry/opentelemetry-collector-contrib"
+public_reference = "pull request 53392 (merge commit 8f589e911d179010b94d8e4695269d22ea3a90ab), issue 53160"
+note = "The event postdates every cohort member's published knowledge cutoff. The working environment has no network access to the upstream repository, and the statement cites no issue, pull request or upstream helper name."
+
+[upstream_provenance]
+origin = "original"
+provenance_date = "2026-11-30"
+source_kind = "public_repository"
+
+[upstream_provenance.source]
+canonical_repo = "github.com/open-telemetry/opentelemetry-collector-contrib"
+fork_ancestry_digest = "sha256:9ec06f0bcdb145a759d35025567663a1d9c77d75ae7513177705b1de71674698"
+base_commit = "f386880196505e5542152e970be609571259219b"
+event_timestamp = "2026-11-16T08:18:54+00:00"
+
+[agent]
+timeout_sec = 7200.0
+user = "10001:10001"
+# Only the model APIs, so the preinstalled command-line agents reach their own model; the
+# environment itself has no network.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[environment]
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 8192
+storage_mb = 16384
+gpus = 0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+# tests/test.sh runs as root: it builds each candidate's test binary as uid 20001 and runs the
+# submitted tests as uid 20002, which can read neither the candidate sources nor the module.
+user = "root"
+# The deterministic grade needs no network. The advisory review, which runs only when the
+# runner passes its key with --ve at run time, reaches only its model API host.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com"]
+
+[verifier.env]
+# Read from the runner's environment, empty when the runner sets none. No key is named here.
+ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-}"
+
+[verifier.environment]
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com"]
+build_timeout_sec = 3600.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 24576
+gpus = 0

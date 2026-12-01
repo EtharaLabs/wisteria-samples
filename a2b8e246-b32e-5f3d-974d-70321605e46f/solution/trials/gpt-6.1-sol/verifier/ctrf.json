@@ -1,0 +1,1530 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "7bcabee7-a297-463b-8b71-96cf826ce497",
+    "timestamp": "2026-12-01T09:58:31.229783+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.2.0"
+        },
+        "summary": {
+            "tests": 97,
+            "passed": 78,
+            "failed": 19,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1796119109294,
+            "stop": 1796119111229,
+            "duration": 1936
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "6.18.62-127.179.amzn2023.aarch64",
+            "osVersion": "#2 SMP Wed Nov 11 00:31:16 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "test_output.py::test_cc_import",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111036,
+                "stop": 1796119111038,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_cc_directive",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111038,
+                "stop": 1796119111039,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_cc_declaration",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111039,
+                "stop": 1796119111039,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_cc_placement",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111039,
+                "stop": 1796119111040,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_candidate[k01]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111040,
+                "stop": 1796119111041,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k01"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k02]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111041,
+                "stop": 1796119111112,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k02"
+                },
+                "trace": "cand = 'k02'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k02', 'item': 'k02', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k02', 'item': 'k02', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k03]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111112,
+                "stop": 1796119111113,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k03"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k04]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111113,
+                "stop": 1796119111114,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k04"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k05]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111114,
+                "stop": 1796119111118,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k05"
+                },
+                "trace": "cand = 'k05'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k05', 'item': 'k05', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k05', 'item': 'k05', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k06]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111118,
+                "stop": 1796119111119,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k06"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k07]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111119,
+                "stop": 1796119111122,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k07"
+                },
+                "trace": "cand = 'k07'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k07', 'item': 'k07', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k07', 'item': 'k07', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k08]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111122,
+                "stop": 1796119111123,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k08"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k09]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111123,
+                "stop": 1796119111124,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k09"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k10]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111124,
+                "stop": 1796119111124,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k10"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k11]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111124,
+                "stop": 1796119111125,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k11"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k12]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111125,
+                "stop": 1796119111126,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k12"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k13]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111126,
+                "stop": 1796119111126,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k13"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k14]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111126,
+                "stop": 1796119111127,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k14"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k15]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111127,
+                "stop": 1796119111127,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k15"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k16]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111128,
+                "stop": 1796119111128,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k16"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k17]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111128,
+                "stop": 1796119111129,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k17"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k18]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111129,
+                "stop": 1796119111129,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k18"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k19]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111129,
+                "stop": 1796119111130,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k19"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k20]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111130,
+                "stop": 1796119111134,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k20"
+                },
+                "trace": "cand = 'k20'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k20', 'item': 'k20', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k20', 'item': 'k20', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k21]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111134,
+                "stop": 1796119111135,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k21"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k22]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111135,
+                "stop": 1796119111135,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k22"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k23]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111135,
+                "stop": 1796119111136,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k23"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k24]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111136,
+                "stop": 1796119111137,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k24"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k25]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111137,
+                "stop": 1796119111137,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k25"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k26]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111137,
+                "stop": 1796119111138,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k26"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k27]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111138,
+                "stop": 1796119111138,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k27"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k28]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111138,
+                "stop": 1796119111139,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k28"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k29]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111139,
+                "stop": 1796119111140,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k29"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k30]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111140,
+                "stop": 1796119111140,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k30"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k31]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111140,
+                "stop": 1796119111144,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k31"
+                },
+                "trace": "cand = 'k31'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k31', 'item': 'k31', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k31', 'item': 'k31', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k32]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111144,
+                "stop": 1796119111145,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k32"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k33]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111145,
+                "stop": 1796119111146,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k33"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k34]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111146,
+                "stop": 1796119111146,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k34"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k35]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111146,
+                "stop": 1796119111150,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k35"
+                },
+                "trace": "cand = 'k35'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k35', 'item': 'k35', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k35', 'item': 'k35', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k36]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111150,
+                "stop": 1796119111151,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k36"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k37]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111151,
+                "stop": 1796119111151,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k37"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k38]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111151,
+                "stop": 1796119111152,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k38"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k39]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111152,
+                "stop": 1796119111152,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k39"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k40]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111153,
+                "stop": 1796119111156,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k40"
+                },
+                "trace": "cand = 'k40'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k40', 'item': 'k40', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k40', 'item': 'k40', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k41]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111156,
+                "stop": 1796119111157,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k41"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k42]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111157,
+                "stop": 1796119111158,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k42"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k43]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111158,
+                "stop": 1796119111158,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k43"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k44]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111158,
+                "stop": 1796119111159,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k44"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k45]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111159,
+                "stop": 1796119111163,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k45"
+                },
+                "trace": "cand = 'k45'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k45', 'item': 'k45', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k45', 'item': 'k45', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k46]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111163,
+                "stop": 1796119111166,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k46"
+                },
+                "trace": "cand = 'k46'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k46', 'item': 'k46', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k46', 'item': 'k46', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k47]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111166,
+                "stop": 1796119111167,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k47"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k48]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111167,
+                "stop": 1796119111168,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k48"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k49]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111168,
+                "stop": 1796119111168,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k49"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k50]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111168,
+                "stop": 1796119111169,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k50"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k51]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111169,
+                "stop": 1796119111170,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k51"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k52]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111170,
+                "stop": 1796119111170,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k52"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k53]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111170,
+                "stop": 1796119111175,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k53"
+                },
+                "trace": "cand = 'k53'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 0 == -1\nE        +  where -1 = _want({'agree': 0, 'build': 1, 'id': 'k53', 'item': 'k53', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 0 == -1\n +  where -1 = _want({'agree': 0, 'build': 1, 'id': 'k53', 'item': 'k53', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k54]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111175,
+                "stop": 1796119111178,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k54"
+                },
+                "trace": "cand = 'k54'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 0 == -1\nE        +  where -1 = _want({'agree': 0, 'build': 1, 'id': 'k54', 'item': 'k54', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 0 == -1\n +  where -1 = _want({'agree': 0, 'build': 1, 'id': 'k54', 'item': 'k54', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k55]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111178,
+                "stop": 1796119111179,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k55"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k56]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111179,
+                "stop": 1796119111180,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k56"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k57]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111180,
+                "stop": 1796119111180,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k57"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k58]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111181,
+                "stop": 1796119111181,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k58"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k59]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111181,
+                "stop": 1796119111182,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k59"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k60]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111182,
+                "stop": 1796119111182,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k60"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k61]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111182,
+                "stop": 1796119111183,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k61"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k62]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111183,
+                "stop": 1796119111184,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k62"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k63]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111184,
+                "stop": 1796119111187,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k63"
+                },
+                "trace": "cand = 'k63'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k63', 'item': 'k63', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k63', 'item': 'k63', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k64]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111187,
+                "stop": 1796119111188,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k64"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k65]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111188,
+                "stop": 1796119111189,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k65"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k66]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111189,
+                "stop": 1796119111189,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k66"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k67]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111189,
+                "stop": 1796119111190,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k67"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k68]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111190,
+                "stop": 1796119111191,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k68"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k69]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111191,
+                "stop": 1796119111194,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k69"
+                },
+                "trace": "cand = 'k69'\n\n    @pytest.mark.parametrize(\"cand\", CANDIDATES)\n    def test_candidate(cand: str) -> None:\n        rows = _rows(_matrix())\n        assert cand in rows\n        row = rows[cand]\n>       assert row[\"obs\"] == _want(row), row[\"why\"]\nE       AssertionError: \nE       assert 1 == -1\nE        +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k69', 'item': 'k69', ...})\n\ntest_output.py:271: AssertionError",
+                "message": "AssertionError: \nassert 1 == -1\n +  where -1 = _want({'agree': 1, 'build': 1, 'id': 'k69', 'item': 'k69', ...})"
+            },
+            {
+                "name": "test_output.py::test_candidate[k70]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111194,
+                "stop": 1796119111195,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k70"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k71]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111195,
+                "stop": 1796119111196,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k71"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k72]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111196,
+                "stop": 1796119111196,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k72"
+                }
+            },
+            {
+                "name": "test_output.py::test_candidate[k73]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111196,
+                "stop": 1796119111197,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "cand": "k73"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[overlap]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111197,
+                "stop": 1796119111201,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "overlap"
+                },
+                "trace": "family = 'overlap'\n\n    @pytest.mark.parametrize(\"family\", FAMILIES)\n    def test_family(family: str) -> None:\n        rows = _rows(_matrix())\n        assert sorted(rows) == sorted(CANDIDATES)\n        assert _correct_held(rows)\n        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand][\"obs\"] != -1]\n>       assert not missed, missed\nE       AssertionError: ['k02', 'k05', 'k07', 'k31', 'k35', 'k45', ...]\nE       assert not ['k02', 'k05', 'k07', 'k31', 'k35', 'k45', ...]\n\ntest_output.py:280: AssertionError",
+                "message": "AssertionError: ['k02', 'k05', 'k07', 'k31', 'k35', 'k45', ...]\nassert not ['k02', 'k05', 'k07', 'k31', 'k35', 'k45', ...]"
+            },
+            {
+                "name": "test_output.py::test_family[no-address]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111201,
+                "stop": 1796119111205,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "no-address"
+                },
+                "trace": "family = 'no-address'\n\n    @pytest.mark.parametrize(\"family\", FAMILIES)\n    def test_family(family: str) -> None:\n        rows = _rows(_matrix())\n        assert sorted(rows) == sorted(CANDIDATES)\n        assert _correct_held(rows)\n        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand][\"obs\"] != -1]\n>       assert not missed, missed\nE       AssertionError: ['k40']\nE       assert not ['k40']\n\ntest_output.py:280: AssertionError",
+                "message": "AssertionError: ['k40']\nassert not ['k40']"
+            },
+            {
+                "name": "test_output.py::test_family[namesake]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111205,
+                "stop": 1796119111208,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "namesake"
+                },
+                "trace": "family = 'namesake'\n\n    @pytest.mark.parametrize(\"family\", FAMILIES)\n    def test_family(family: str) -> None:\n        rows = _rows(_matrix())\n        assert sorted(rows) == sorted(CANDIDATES)\n        assert _correct_held(rows)\n        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand][\"obs\"] != -1]\n>       assert not missed, missed\nE       AssertionError: ['k20']\nE       assert not ['k20']\n\ntest_output.py:280: AssertionError",
+                "message": "AssertionError: ['k20']\nassert not ['k20']"
+            },
+            {
+                "name": "test_output.py::test_family[third-pod]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111208,
+                "stop": 1796119111212,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "third-pod"
+                },
+                "trace": "family = 'third-pod'\n\n    @pytest.mark.parametrize(\"family\", FAMILIES)\n    def test_family(family: str) -> None:\n        rows = _rows(_matrix())\n        assert sorted(rows) == sorted(CANDIDATES)\n        assert _correct_held(rows)\n        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand][\"obs\"] != -1]\n>       assert not missed, missed\nE       AssertionError: ['k46']\nE       assert not ['k46']\n\ntest_output.py:280: AssertionError",
+                "message": "AssertionError: ['k46']\nassert not ['k46']"
+            },
+            {
+                "name": "test_output.py::test_family[cached-pod]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111212,
+                "stop": 1796119111213,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "cached-pod"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[chain]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111213,
+                "stop": 1796119111213,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "chain"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[workload-evict]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111213,
+                "stop": 1796119111214,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "workload-evict"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[workload-add]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111214,
+                "stop": 1796119111215,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "workload-add"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[uid-decides]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111215,
+                "stop": 1796119111215,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "uid-decides"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[same-uid]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111215,
+                "stop": 1796119111216,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "same-uid"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[pod-retire]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111216,
+                "stop": 1796119111217,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "pod-retire"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[pod-add]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111217,
+                "stop": 1796119111217,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "pod-add"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[grace]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111217,
+                "stop": 1796119111218,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "grace"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[unelapsed-run]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111218,
+                "stop": 1796119111219,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "unelapsed-run"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[pod-shared]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111219,
+                "stop": 1796119111219,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "pod-shared"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[start-order]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111219,
+                "stop": 1796119111220,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "start-order"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[delete-in-grace]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111220,
+                "stop": 1796119111220,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "delete-in-grace"
+                }
+            },
+            {
+                "name": "test_output.py::test_family[resync-in-grace]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111220,
+                "stop": 1796119111225,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "resync-in-grace"
+                },
+                "trace": "family = 'resync-in-grace'\n\n    @pytest.mark.parametrize(\"family\", FAMILIES)\n    def test_family(family: str) -> None:\n        rows = _rows(_matrix())\n        assert sorted(rows) == sorted(CANDIDATES)\n        assert _correct_held(rows)\n        missed = [cand for cand in CANDIDATES if FAMILY[cand] == family and rows[cand][\"obs\"] != -1]\n>       assert not missed, missed\nE       AssertionError: ['k54']\nE       assert not ['k54']\n\ntest_output.py:280: AssertionError",
+                "message": "AssertionError: ['k54']\nassert not ['k54']"
+            },
+            {
+                "name": "test_output.py::test_family[unrepaired]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796119111225,
+                "stop": 1796119111225,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "parameters": {
+                    "family": "unrepaired"
+                }
+            },
+            {
+                "name": "test_output.py::test_runs_agree",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796119111226,
+                "stop": 1796119111229,
+                "suite": [
+                    "test_output.py"
+                ],
+                "retries": 0,
+                "filePath": "test_output.py",
+                "trace": "def test_runs_agree() -> None:\n        rows = list(_rows(_matrix()).values())\n        assert rows\n>       assert all(row[\"agree\"] for row in rows)\nE       assert False\nE        +  where False = all(<generator object test_runs_agree.<locals>.<genexpr> at 0xffffac642a80>)\n\ntest_output.py:286: AssertionError",
+                "message": "assert False\n +  where False = all(<generator object test_runs_agree.<locals>.<genexpr> at 0xffffac642a80>)"
+            }
+        ]
+    }
+}

@@ -1,0 +1,140 @@
+{
+    "id": "b7f6da6f-e786-4254-a893-4717f57cb154",
+    "task_name": "wisteria/k8sattributes-replaced-uid-eviction-testgen",
+    "trial_name": "gpt-6.1-sol",
+    "trial_uri": "file:///home/dinesh-kumar/.cache/trinity-compute/work/e61a91387b9ed63b782046139988be77/in/.seed/drafts/a2b8e246-b32e-5f3d-974d-70321605e46f/solution/trials/gpt-6.1-sol",
+    "task_id": {
+        "path": ".seed/drafts/a2b8e246-b32e-5f3d-974d-70321605e46f"
+    },
+    "source": null,
+    "task_checksum": "9462dce73aec377b0262d16b031d91c30677fdb265feeb28ec94fdb04d8029ab",
+    "config": {
+        "task": {
+            "path": ".seed/drafts/a2b8e246-b32e-5f3d-974d-70321605e46f",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "gpt-6.1-sol",
+        "trials_dir": ".seed/drafts/a2b8e246-b32e-5f3d-974d-70321605e46f/solution/trials",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "openai/gpt-6.1-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "chatgpt.com",
+                "auth.openai.com"
+            ],
+            "kwargs": {
+                "version": "0.166.0",
+                "disable_web_search": true,
+                "reasoning_effort": "high"
+            },
+            "env": {
+                "CODEX_FORCE_AUTH_JSON": "****"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": null,
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.166.0",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1962485,
+        "n_cache_tokens": 1895296,
+        "n_output_tokens": 38213,
+        "cost_usd": 0.7060376000000002,
+        "model_usage": {
+            "openai/gpt-6.1-sol": {
+                "n_input_tokens": 1962485,
+                "n_cache_tokens": 1895296,
+                "n_output_tokens": 38213,
+                "cost_usd": 0.7060376000000002
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.6181
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-01T09:19:33.597011Z",
+    "finished_at": "2026-12-01T09:58:47.315809Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T09:19:33.625140Z",
+        "finished_at": "2026-12-01T09:19:39.959254Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T09:19:39.959302Z",
+        "finished_at": "2026-12-01T09:19:40.208237Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T09:19:40.208449Z",
+        "finished_at": "2026-12-01T09:35:01.649299Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T09:35:15.335208Z",
+        "finished_at": "2026-12-01T09:58:47.315799Z"
+    },
+    "step_results": null
+}

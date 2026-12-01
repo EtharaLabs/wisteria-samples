@@ -1,0 +1,9 @@
+# Reward table of the deterministic pass. Only the compiled criteria of test_output.py feed it,
+# so this pass never reads the advisory judge.
+[scoring.test_output]
+aggregation = "weighted-mean"
+
+[[reward]]
+name = "reward"
+aggregation = "weighted-sum"
+weights = { test_output = 1.0 }

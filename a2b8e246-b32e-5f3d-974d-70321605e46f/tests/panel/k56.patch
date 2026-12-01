@@ -1,0 +1,230 @@
+--- a/internal/kube/client.go
++++ b/internal/kube/client.go
+@@ -21,6 +21,7 @@
+ 	"go.uber.org/zap"
+ 	api_v1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/equality"
++	apimeta "k8s.io/apimachinery/pkg/api/meta"
+ 	meta_v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/fields"
+ 	"k8s.io/apimachinery/pkg/labels"
+@@ -53,6 +54,7 @@
+ 	replicasetInformer     cache.SharedInformer
+ 	cronJobRegex           *regexp.Regexp
+ 	deleteQueue            []deleteRequest
++	zzfixRetired           []zzfixRetiredPod
+ 	stopCh                 chan struct{}
+ 	waitForMetadata        bool
+ 	waitForMetadataTimeout time.Duration
+@@ -662,7 +664,7 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handlePodUpdate(_, newPod any) {
++func (c *WatchClient) handlePodUpdate(oldPod, newPod any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sPodUpdated.Add(context.Background(), 1)
+ 	}
+@@ -672,6 +674,9 @@
+ 	if pod, ok := newPod.(*api_v1.Pod); ok {
+ 		// TODO: update or remove based on whether container is ready/unready?.
+ 		c.addOrUpdatePod(pod)
++		if old, isPod := oldPod.(*api_v1.Pod); isPod && old.UID != "" && old.UID != pod.UID {
++			c.zzfixDefer(old)
++		}
+ 	} else {
+ 		c.logger.Error("object received was not of type api_v1.Pod", zap.Any("received", newPod))
+ 	}
+@@ -816,13 +821,14 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDeploymentUpdate(_, newDeployment any) {
++func (c *WatchClient) handleDeploymentUpdate(oldDeployment, newDeployment any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDeploymentUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDeploymentUpdated.Add(context.Background(), 1)
+ 	}
++	zzfixDropReplaced(c, c.Deployments, oldDeployment, newDeployment)
+ 	if deployment, ok := newDeployment.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDeployment(deployment)
+ 	} else {
+@@ -862,13 +868,14 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleStatefulSetUpdate(_, newStatefulSet any) {
++func (c *WatchClient) handleStatefulSetUpdate(oldStatefulSet, newStatefulSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sStatefulsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherStatefulsetUpdated.Add(context.Background(), 1)
+ 	}
++	zzfixDropReplaced(c, c.StatefulSets, oldStatefulSet, newStatefulSet)
+ 	if statefulset, ok := newStatefulSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateStatefulSet(statefulset)
+ 	} else {
+@@ -908,13 +915,14 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleDaemonSetUpdate(_, newDaemonSet any) {
++func (c *WatchClient) handleDaemonSetUpdate(oldDaemonSet, newDaemonSet any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sDaemonsetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherDaemonsetUpdated.Add(context.Background(), 1)
+ 	}
++	zzfixDropReplaced(c, c.DaemonSets, oldDaemonSet, newDaemonSet)
+ 	if daemonset, ok := newDaemonSet.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateDaemonSet(daemonset)
+ 	} else {
+@@ -954,13 +962,14 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleJobUpdate(_, newJob any) {
++func (c *WatchClient) handleJobUpdate(oldJob, newJob any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sJobUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherJobUpdated.Add(context.Background(), 1)
+ 	}
++	zzfixDropReplaced(c, c.Jobs, oldJob, newJob)
+ 	if job, ok := newJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateJob(job)
+ 	} else {
+@@ -995,8 +1004,9 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleCronJobUpdate(_, newCronJob any) {
++func (c *WatchClient) handleCronJobUpdate(oldCronJob, newCronJob any) {
+ 	c.telemetryBuilder.K8sWatcherCronjobUpdated.Add(context.Background(), 1)
++	zzfixDropReplaced(c, c.CronJobs, oldCronJob, newCronJob)
+ 	if cronJob, ok := newCronJob.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateCronJob(cronJob)
+ 	} else {
+@@ -1026,8 +1036,9 @@
+ 	}
+ }
+ 
+-func (c *WatchClient) handleHPAUpdate(_, newHPA any) {
++func (c *WatchClient) handleHPAUpdate(oldHPA, newHPA any) {
+ 	c.telemetryBuilder.K8sWatcherHpaUpdated.Add(context.Background(), 1)
++	zzfixDropReplaced(c, c.HPAs, oldHPA, newHPA)
+ 	if hpa, ok := newHPA.(*meta_v1.PartialObjectMetadata); ok {
+ 		c.addOrUpdateHPA(hpa)
+ 	} else {
+@@ -1075,6 +1086,13 @@
+ 	}
+ 	toDelete := c.deleteQueue[:cutoff]
+ 	c.deleteQueue = c.deleteQueue[cutoff:]
++	var due []zzfixRetiredPod
++	for _, r := range c.zzfixRetired {
++		if !r.at.Add(gracePeriod).After(now) {
++			due = append(due, r)
++		}
++	}
++	c.zzfixRetired = nil
+ 	c.deleteMut.Unlock()
+ 
+ 	c.m.Lock()
+@@ -1087,6 +1105,14 @@
+ 			// d.pod will differ from the current pointer and we skip the delete.
+ 			if p == d.pod {
+ 				delete(c.Pods, d.id)
++				deleted = true
++			}
++		}
++	}
++	for _, r := range due {
++		for _, id := range r.ids {
++			if p, ok := c.Pods[id]; ok && p == r.pod {
++				delete(c.Pods, id)
+ 				deleted = true
+ 			}
+ 		}
+@@ -2456,13 +2482,14 @@
+ 	c.addOrUpdateReplicaSet(rsMeta)
+ }
+ 
+-func (c *WatchClient) handleReplicaSetUpdate(_, newRS any) {
++func (c *WatchClient) handleReplicaSetUpdate(oldRS, newRS any) {
+ 	if !metadata.ProcessorK8sattributesTelemetryDisableOldFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.OtelsvcK8sReplicasetUpdated.Add(context.Background(), 1)
+ 	}
+ 	if metadata.ProcessorK8sattributesTelemetryEnableNewFormatMetricsFeatureGate.IsEnabled() {
+ 		c.telemetryBuilder.K8sWatcherReplicasetUpdated.Add(context.Background(), 1)
+ 	}
++	zzfixDropReplaced(c, c.ReplicaSets, oldRS, newRS)
+ 	rsMeta, ok := newRS.(*meta_v1.PartialObjectMetadata)
+ 	if !ok {
+ 		c.logger.Error("object received was not PartialObjectMetadata for ReplicaSet add", zap.Any("received", newRS))
+@@ -2541,6 +2568,61 @@
+ 	informer.Run(c.stopCh)
+ }
+ 
++// zzfixDropReplaced removes the cached entry of an object that an update
++// replaced with a different object under the same name.
++func zzfixDropReplaced[T any](c *WatchClient, entries map[string]*T, oldObj, newObj any) {
++	oldAcc, errOld := apimeta.Accessor(oldObj)
++	newAcc, errNew := apimeta.Accessor(newObj)
++	if errOld != nil || errNew != nil {
++		return
++	}
++	gone := oldAcc.GetUID()
++	if gone == "" || gone == newAcc.GetUID() {
++		return
++	}
++	c.m.Lock()
++	delete(entries, string(gone))
++	c.m.Unlock()
++}
++
++// zzfixRetiredPod records one cached pod that an update replaced, with the
++// identifiers it still held when the replacement arrived.
++type zzfixRetiredPod struct {
++	pod *Pod
++	ids []PodIdentifier
++	at  time.Time
++}
++
++// zzfixDefer records what the replaced pod still holds, grouped by the cached
++// pod holding it, so the delete loop retires it once the grace period has passed.
++func (c *WatchClient) zzfixDefer(old *api_v1.Pod) {
++	c.m.RLock()
++	cached, ok := c.Pods[podUIDIdentifier(string(old.UID))]
++	c.m.RUnlock()
++	if !ok {
++		cached = c.podFromAPI(old)
++	}
++	ids := c.getIdentifiersFromAssoc(cached)
++	held := make(map[*Pod][]PodIdentifier)
++	var holders []*Pod
++	c.m.RLock()
++	for _, id := range ids {
++		if p, found := c.Pods[id]; found && p.PodUID == string(old.UID) {
++			if _, seen := held[p]; !seen {
++				holders = append(holders, p)
++			}
++			held[p] = append(held[p], id)
++		}
++	}
++	c.m.RUnlock()
++	now := time.Now()
++	c.deleteMut.Lock()
++	for _, p := range holders {
++		c.zzfixRetired = append(c.zzfixRetired, zzfixRetiredPod{pod: p, ids: held[p], at: now})
++	}
++	c.deleteMut.Unlock()
++}
++
+ // ignoreDeletedFinalStateUnknown returns the object wrapped in
+ // DeletedFinalStateUnknown. Useful in OnDelete resource event handlers that do
+ // not need the additional context.
