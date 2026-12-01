@@ -45,8 +45,9 @@ kill_sandbox() {
   local _attempt
   for _attempt in 1 2 3; do
     setpriv --reuid="$SANDBOX_UID" --regid="$SANDBOX_GID" --clear-groups -- \
-      python3 -c 'import os, signal; os.kill(-1, signal.SIGKILL)' >/dev/null 2>&1 || :
+      python3 -c 'import os, signal; os.kill(-1, signal.SIGKILL)' >/dev/null 2>&1
   done
+  return 0
 }
 trap kill_sandbox EXIT
 
@@ -56,8 +57,8 @@ if [ "$(id -u)" != "0" ]; then
 fi
 
 # The grader's own files: root-owned, and the note and the rubric out of the sandbox's reach.
-chown -R 0:0 /tests 2>/dev/null || :
-chmod -R go-w /tests 2>/dev/null || :
+chown -R 0:0 /tests 2>/dev/null
+chmod -R go-w /tests 2>/dev/null
 for private in /tests/reference /tests/judge.toml; do
   if [ -e "$private" ] && [ ! -L "$private" ]; then
     chmod -R go= "$private" 2>>"$LOG" || say "lock: $private is still readable by others"
@@ -110,7 +111,7 @@ with open(record, "w", encoding="utf-8") as out:
     out.write("\n")
 print(f"note: {reason} ({len(data)} bytes)")
 PY
-chmod 0644 "$V/note.json" 2>/dev/null || :
+chmod 0644 "$V/note.json" 2>/dev/null
 
 # 3. Grade the submission. env -i keeps every judge and model variable away from graded.py and
 # from the sandbox processes it starts.
@@ -122,7 +123,7 @@ env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/root LC_ALL=C.UTF-8 PYTHONDONTWRI
   </dev/null >>"$LOG" 2>&1
 say "graded: exit $?"
 kill_sandbox
-chmod 0644 "$V/report.json" "$V/ctrf.json" 2>/dev/null || :
+chmod 0644 "$V/report.json" "$V/ctrf.json" 2>/dev/null
 
 # 4. Place the note where the judge reads it, with no sandbox process left to change it.
 rm -rf /app/diagnosis.md
@@ -208,7 +209,7 @@ if [ "$judge" = none ]; then
     exit 1
   fi
   printf '%s\n' "$reason" >"$V/judge_unavailable"
-  chmod 0644 "$V/judge_unavailable" "$REWARD_JSON" "$REWARD_DETAILS" 2>/dev/null || :
+  chmod 0644 "$V/judge_unavailable" "$REWARD_JSON" "$REWARD_DETAILS" 2>/dev/null
   say "reward: written by Reward Kit without a judge"
   exit 0
 fi
@@ -220,7 +221,7 @@ for attempt in 1 2 3; do
   rm -f "$REWARD_JSON" "$REWARD_DETAILS"
   python3 -m rewardkit /tests --workspace /app --output "$REWARD_JSON" >>"$LOG" 2>&1
   if [ -s "$REWARD_JSON" ] && judged_cleanly "$REWARD_DETAILS" >>"$LOG" 2>&1; then
-    chmod 0644 "$REWARD_JSON" "$REWARD_DETAILS" 2>/dev/null || :
+    chmod 0644 "$REWARD_JSON" "$REWARD_DETAILS" 2>/dev/null
     say "reward: written by Reward Kit on attempt $attempt ($judge judge)"
     exit 0
   fi
@@ -236,6 +237,6 @@ for attempt in 1 2 3; do
 done
 
 printf '%s\n' "the $judge judge key is set but no attempt gave a complete judgment ($failures); no reward is written" >"$V/judge_unavailable"
-chmod 0644 "$V/judge_unavailable" 2>/dev/null || :
+chmod 0644 "$V/judge_unavailable" 2>/dev/null
 say "judge: no clean judgment in three attempts; no reward is written"
 exit 1
