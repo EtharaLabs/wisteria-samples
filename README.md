@@ -40,10 +40,10 @@ A model marked unattested counts trials the bundle held when it was sealed, and 
 
 | Bundle | Model | Trials | Successes | pass@1 | pass@5 |
 | --- | --- | --- | --- | --- | --- |
-| b92bdb46-a85f-5e34-8eed-a7c2af84a58d | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 | fed60a29-1925-518b-b2d0-24f6d8743bf6 | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 | b4321f39-1196-5335-9087-ad4c9a0fba23 | not yet measured | - | - | - | - |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | not yet measured | - | - | - | - |
+| b92bdb46-a85f-5e34-8eed-a7c2af84a58d | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
@@ -65,10 +65,10 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| b92bdb46-a85f-5e34-8eed-a7c2af84a58d | none | `2fbab894d23f55b40207b7a25dcf2d7cf15fbc6df0c809f7a7dedcc9b4d24729` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | fed60a29-1925-518b-b2d0-24f6d8743bf6 | none | `ca8b6800ec1ee8329f3a09632113764d092161e967c8a0cb07c55ca779be4890` | forge-dinesh-kumar-ethara-ai-20261102t060655z-fce8c8 |
 | b4321f39-1196-5335-9087-ad4c9a0fba23 | clean | `27d22c615ffa01c09219f4b480ba5619ad7f3a660ce4dae82a7084b59a705e09` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | none | `adf6eba4501e2af873512161e1bdc5f8723d09959f574786b798598b16ee56e1` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
+| b92bdb46-a85f-5e34-8eed-a7c2af84a58d | none | `0fb92f59044de4193060d0509fceb8ff9770bb7885b1e2522a22fc2b1104d318` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 
 | Keyword | Bundles |
 | --- | --- |
@@ -99,10 +99,10 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | Bundle | Task | Keywords | Registration | Sealed at |
 | --- | --- | --- | --- | --- |
-| [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | `wisteria/fontconfig-older-cache-562` | backward-compatibility, c, flatpak, font-cache, fontconfig, root-cause | sample | 2026-11-28T22:29:09Z |
 | [`fed60a29-1925-518b-b2d0-24f6d8743bf6`](fed60a29-1925-518b-b2d0-24f6d8743bf6/) | `wisteria/nats-sourcing-stale-delivery` | consumer-reset, flow-control, jetstream, mirror, nats, source | unregistered | 2026-11-29T19:07:45Z |
 | [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | `ethara/b4321f39-1196-5335-9087-ad4c9a0fba23` | go, nats-server, race-detector, radix-tree, test-generation | sample | 2026-11-30T18:21:57Z |
 | [`e76c575e-bb1a-5f7d-ba7d-a2497cae31e1`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/) | `ethara/e76c575e-bb1a-5f7d-ba7d-a2497cae31e1` | bug-fix, consensus, crash-recovery, leader-election, openraft, raft, rust | sample | 2026-12-01T04:49:16Z |
+| [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | `wisteria/fontconfig-older-cache-562` | backward-compatibility, c, flatpak, font-cache, fontconfig, root-cause | sample | 2026-12-01T07:46:14Z |
 
 ## Harbor format walkthrough
 
