@@ -137,7 +137,7 @@ with os.fdopen(os.open(dst, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
 print(found)
 ' "$SUBMITTED_NOTE" "$TAKEN_NOTE" "$NOTE_CAP"; }
 note "note taken: $(take_note 2>> "$RAW/test.log" || echo "failed; step 6 installs an empty note")"
-[ -f "$TAKEN_NOTE" ] || : > "$TAKEN_NOTE"
+if [ ! -f "$TAKEN_NOTE" ]; then : > "$TAKEN_NOTE"; fi
 
 chown "$SANDBOX_UID:$SANDBOX_UID" "$SCRATCH"
 sandbox mkdir -p "$SCRATCH/bin"
@@ -367,218 +367,17 @@ note "ctrf rc=$? $(tr -d '\n ' < /logs/verifier/ctrf.json 2>/dev/null)"
 fail_closed
 mark ctrf-end
 
-# ---- Step 8: Reward Kit, through the judged admission gate (a failed gate scores via tests/.gate/zero.toml) ----
-# Fallback only: task.toml [verifier.env] already sets LITELLM_DROP_PARAMS and LITELLM_LOCAL_MODEL_COST_MAP.
-export LITELLM_DROP_PARAMS="${LITELLM_DROP_PARAMS:-True}"
-export LITELLM_LOCAL_MODEL_COST_MAP="${LITELLM_LOCAL_MODEL_COST_MAP:-True}"
-# The bound judge only: a runner-set override must not redirect it to another model or provider.
-unset REWARDKIT_JUDGE
-if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
-    judge_mode=anthropic
-else
-    judge_mode=none
-fi
-note "reports: $(ls -1 "$REPORTS" | tr '\n' ' ')"
-note "judge mode: $judge_mode"
-mark rewardkit-begin
-
-# Exit 0 when every judged component in a reward-details.json gave a vote: Reward Kit 0.2.4 records a judge call
-# that timed out as an errored 0 and keeps the error only where no sample voted, so an error means no judgment.
-judged_cleanly() { "$PY" -c '
-import json, sys
-def walk(node):
-    if isinstance(node, dict):
-        if node.get("kind") in ("llm", "agent", "jev"):
-            rows = node.get("criteria")
-            if not rows or any(row.get("error") for row in rows):
-                raise SystemExit(1)
-            if (node.get("guard") or {}).get("error"):
-                raise SystemExit(1)
-        for value in node.values():
-            walk(value)
-    elif isinstance(node, list):
-        for value in node:
-            walk(value)
-walk(json.load(open(sys.argv[1], encoding="utf-8")))
-' "$1" 2>> "$RAW/test.log"; }
-
-# One authenticated request to the endpoint Reward Kit's litellm calls in this mode (the same base-URL variables,
-# the same model), carrying the fixed text "ping" and nothing from the submission. It prints what happened, never
-# the key, and exits 3 when no HTTP response came back, 4 on HTTP 401 or 403, 0 on any other response.
-JUDGE_PROBE_TIMEOUT="${JUDGE_PROBE_TIMEOUT:-20}"
-judge_probe() { "$PY" -c '
-import os, sys, tomllib, urllib.parse
-import httpx
-mode, rubric, timeout = sys.argv[1], sys.argv[2], float(sys.argv[3])
-if mode != "anthropic":
-    sys.exit("only the bound anthropic judge is probed, not %s" % mode)
-model = tomllib.load(open(rubric, "rb"))["judge"]["judge"].removeprefix("anthropic/")
-url = os.environ.get("ANTHROPIC_API_BASE") or os.environ.get("ANTHROPIC_BASE_URL") or "https://api.anthropic.com/v1/messages"
-if os.environ.get("LITELLM_ANTHROPIC_DISABLE_URL_SUFFIX", "").lower() not in ("1", "true") and not url.endswith("/v1/messages"):
-    url += "/v1/messages"
-headers = {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"}
-body = {"model": model, "max_tokens": 1, "messages": [{"role": "user", "content": "ping"}]}
-host = urllib.parse.urlsplit(url).hostname or "the judge host"
-try:
-    status = httpx.post(url, headers=headers, json=body, timeout=timeout).status_code
-except httpx.HTTPError as problem:
-    print("no HTTP response from %s (%s)" % (host, type(problem).__name__))
-    sys.exit(3)
-print("HTTP %d from %s" % (status, host))
-sys.exit(4 if status in (401, 403) else 0)
-' "$judge_mode" "$TESTS/judge.toml" "$JUDGE_PROBE_TIMEOUT"; }
-
-judged=0
-unavailable=""
-# When no judged reward is published, the fail-closed 0 is published and no partial result.
-probe=""
-probe_rc=0
-if [ "$judge_mode" != none ]; then
-  probe="$(judge_probe 2>> "$RAW/test.log")"
-  probe_rc=$?
-  note "judge probe ($judge_mode): ${probe:-no result} (rc=$probe_rc)"
-fi
-if [ "$judge_mode" = none ]; then
-  unavailable="no judge key is set (ANTHROPIC_API_KEY is empty), so no judged verdict is obtained and the reward is 0"
-elif [ "$probe_rc" -eq 3 ]; then
-  unavailable="the $judge_mode judge is unreachable: one probe request got no HTTP response ($probe); a judge key is set and no verdict was obtained, so the reward is 0"
-elif [ "$probe_rc" -eq 4 ]; then
-  unavailable="the $judge_mode judge rejected the credential: one probe request got $probe; a judge key is set and no verdict was obtained, so the reward is 0"
-fi
-if [ "$judge_mode" = none ] || [ -z "$unavailable" ]; then
-# A judge error leaves no reward, so with a key the gate route is retried up to three times (60 s, then 120 s
-# apart). With no key it runs once and is never published, so a copy whose gate route was replaced by a compiled
-# route records its compiled grade. The template block exits on any errored verdict; the subshell keeps that exit
-# to one attempt, and the block copies the reward into /logs/verifier only as its last step, so a failed attempt
-# publishes nothing.
-for attempt in 1 2 3; do
-  if (
-# trinity gate route begin (build item 10f, #589): keep every line byte-identical to the template
-gate_scratch="$(mktemp -d)"
-gate_check_errors() {
-  python3 - "$1" <<'TRINITY_ERRORS'
-import json
-import sys
-
-
-def errors(value):
-    if isinstance(value, dict):
-        if value.get("error"):
-            print(f"{value.get('id') or value.get('name')}: {value['error']}", file=sys.stderr)
-            yield True
-        for child in value.values():
-            yield from errors(child)
-    elif isinstance(value, list):
-        for child in value:
-            yield from errors(child)
-
-
-with open(sys.argv[1], encoding="utf-8") as handle:
-    failed = list(errors(json.load(handle)))
-sys.exit(1 if failed else 0)
-TRINITY_ERRORS
-}
-rewardkit /tests/.gate --output "$gate_scratch/reward.json" || exit 1
-gate_check_errors "$gate_scratch/reward-details.json" || exit 1
-if grep -Eq '"reward": 1(\.0+)?,?$' "$gate_scratch/reward.json"; then
-  rewardkit /tests --output "$gate_scratch/final/reward.json" || exit 1
-else
-  export TRINITY_GATE_VERDICT="$gate_scratch/reward-details.json"
-  gate_route="$gate_scratch/route"
-  mkdir "$gate_route"
-  cp -R /tests/. "$gate_route/"
-  cp /tests/.gate/zero.toml "$gate_route/reward.toml"
-  cat > "$gate_route/trinity_gate.py" <<'TRINITY_GATE'
-import json
-import os
-
-import rewardkit as rk
-
-with open(os.environ["TRINITY_GATE_VERDICT"], encoding="utf-8") as handle:
-    VERDICT = json.load(handle)
-FAILED = [
-    str(row.get("id") or row.get("name"))
-    for detail in VERDICT.values()
-    for row in detail.get("criteria", [])
-    if row.get("value", 0) <= 0
-]
-
-
-@rk.criterion(description="gate failed: {gates}")
-def trinity_gate(workspace, gates: str) -> float:
-    return 0.0
-
-
-rk.trinity_gate(", ".join(FAILED) or "unattributed", name="trinity_gate")
-TRINITY_GATE
-  rewardkit "$gate_route" --output "$gate_scratch/final/reward.json" || exit 1
-fi
-gate_check_errors "$gate_scratch/final/reward-details.json" || exit 1
-mkdir -p /logs/verifier
-cp "$gate_scratch/final/reward-details.json" /logs/verifier/reward-details.json
-cp "$gate_scratch/final/reward.json" /logs/verifier/reward.json
-# trinity gate route end
-  ); then
-    [ "$judge_mode" = none ] && break
-    if judged_cleanly "$LOG/reward-details.json"; then
-      judged=1
-      break
-    fi
-    note "judge gave no vote on the note (attempt $attempt)"
-  else
-    note "the gate route found no clean verdict (attempt $attempt)"
-  fi
-  # A failed attempt publishes nothing: drop any partial details and restore the fail-closed 0.
-  rm -f "$LOG/reward-details.json"
+# ---- Step 8: write the judge request. The host answers it; this step does not. ----
+mark request-begin
+"$PY" -B "$TESTS/request.py" "$TAKEN_NOTE" "$LOG/judge-request.json" 2>> "$RAW/test.log"
+request_rc=$?
+note "judge request rc=$request_rc"
+if [ "$request_rc" -ne 0 ]; then
+  note "the judge request was not written"
   fail_closed
-  [ "$judge_mode" = none ] && break
-  [ "$attempt" -lt 3 ] && sleep $((attempt * 60))
-done
-if [ "$judge_mode" != none ] && [ "$judged" -ne 1 ]; then
-  unavailable="the $judge_mode judge was reached but returned no clean verdict in 3 attempts; a judge key is set and no verdict was obtained, so the reward is 0"
+  exit 1
 fi
-fi
-mark rewardkit-end
-
-# No judged reward: nothing is scored here, and the fail-closed 0 is what is published. The compiled score is never
-# published as the reward, since that would go around the item 10f gate.
-SCORED="$LOG/reward.json"
-if [ "$judged" -ne 1 ]; then
-  printf '%s\n' "$unavailable" > "$LOG/judge_unavailable"
-  note "judge unavailable: $unavailable"
-  # No partial judge result is published: a failed attempt's details are removed.
-  rm -f "$LOG/reward-details.json" "$LOG/judge-details.json"
-  fail_closed
-fi
-if [ "$judged" -ne 1 ]; then
-  SCORED=""
-fi
-
-# Publish: reward.txt first, then reward.json by rename; both hold the same number.
-if [ -n "$SCORED" ] && value="$("$PY" -c '
-import json, math, os, shutil, sys
-src, out = sys.argv[1:3]
-value = float(json.load(open(src, encoding="utf-8"))["reward"])
-assert math.isfinite(value) and 0.0 <= value <= 1.0, value
-with open(os.path.join(out, "reward.txt.part"), "w", encoding="utf-8") as handle:
-    handle.write(f"{value!r}\n")
-os.replace(os.path.join(out, "reward.txt.part"), os.path.join(out, "reward.txt"))
-dst = os.path.join(out, "reward.json")
-if os.path.realpath(src) != os.path.realpath(dst):
-    details = os.path.join(os.path.dirname(src), "reward-details.json")
-    if os.path.isfile(details):
-        shutil.copyfile(details, os.path.join(out, "reward-details.json"))
-    shutil.copyfile(src, dst + ".part")
-    os.replace(dst + ".part", dst)
-print(value)
-' "$SCORED" "$LOG" 2>> "$RAW/test.log")"; then
-  PUBLISHED=1
-  note "published reward $value (judged, $judge_mode)"
-elif [ "$judged" -ne 1 ]; then
-  fail_closed
-  PUBLISHED=1
-  note "published the fail-closed reward 0.0: no clean verdict was obtained ($unavailable)"
-else
-  fail_closed
-  note "no valid reward was computed; fail-closed zero written"
-fi
+fail_closed
+PUBLISHED=1
+note "stage 1 wrote the judge request; the host judges it"
+mark request-end

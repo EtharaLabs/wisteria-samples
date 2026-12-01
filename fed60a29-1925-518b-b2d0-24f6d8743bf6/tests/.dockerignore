@@ -10,6 +10,9 @@
 !reward.toml
 !judge.toml
 !cheat-checks.json
+!request.py
+!combine.py
+!combine.sh
 !judge/
 !reference/
 # `**/.*` above would drop .gate/; re-admit it explicitly (the last matching pattern decides).

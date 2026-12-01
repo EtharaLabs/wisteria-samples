@@ -24,24 +24,12 @@ timeout_sec = 21600.0
 environment_mode = "separate"
 # tests/test.sh runs as root and runs the submitted code as a separate unprivileged uid.
 user = "root"
-# Only the judge APIs are reachable from the verifier.
-network_mode = "allowlist"
-allowed_hosts = ["api.anthropic.com", "api.openai.com"]
-
-[verifier.env]
-# judge credentials and endpoints come from the runner's environment, never literals.
-ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
-ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY:-}"
-OPENAI_BASE_URL = "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
-OPENAI_API_KEY = "${OPENAI_API_KEY:-}"
-LITELLM_LOCAL_MODEL_COST_MAP = "${LITELLM_LOCAL_MODEL_COST_MAP:-True}"
-# Reward Kit always sends reasoning_effort; drop it for models litellm does not list as reasoning models.
-LITELLM_DROP_PARAMS = "True"
-LITELLM_LOCAL_ANTHROPIC_BETA_HEADERS = "True"
+# Stage 1 writes the judge request and does not call the judge. The host answers it.
+network_mode = "no-network"
 
 [verifier.environment]
-network_mode = "allowlist"
-allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+docker_image = "local/nats-verifier@sha256:b46e2224f271fe2fc27e32e8efde9c50c0ac96129d59195638ff83ebdc4d4c13"
+network_mode = "no-network"
 build_timeout_sec = 1800.0
 cpus = 2
 memory_mb = 8192

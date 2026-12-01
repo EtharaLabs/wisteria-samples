@@ -136,10 +136,11 @@ COPY --from=warm /warm/build/ /opt/gocache/build/
 
 # The verifier's own tests tree, which the harness preflight requires at /tests. Root-owned explicitly (Docker's
 # default; Kaniko keeps the build context's owner): the submission's sandbox uid must not own a grader file.
-COPY --chown=0:0 test.sh test_output.py report.py reward.toml judge.toml cheat-checks.json requirements.txt /tests/
+COPY --chown=0:0 test.sh test_output.py report.py reward.toml judge.toml cheat-checks.json requirements.txt request.py combine.py combine.sh /tests/
 COPY --chown=0:0 judge/ /tests/judge/
 COPY --chown=0:0 reference/ /tests/reference/
 COPY --chown=0:0 .gate/ /tests/.gate/
+RUN chmod 755 /tests/test.sh /tests/combine.sh
 
 ENV GOFLAGS=-mod=mod \
     GOPROXY=off \
