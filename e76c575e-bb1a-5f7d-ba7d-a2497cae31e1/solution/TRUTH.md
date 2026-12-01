@@ -310,3 +310,10 @@ that local map. No package is added or changed: litellm and its dependencies com
 existing hash lock `tests/.build/rewardkit.lock`. Proven in the rebuilt verifier image:
 `acompletion` with a `json_schema` response format returns `{"answer": "OK"}` from
 `claude-sonnet-5-5`, and the 98 judge calls described under Judge succeeded.
+
+<!-- FORGE-CANARY-BEGIN -->
+<!-- FORGE-CANARY-SLOT-1: aa8bc30f9ba96ec0d88d1cc5d58a0eaa0af6e3f03785e1508f48a7423094e79b -->
+<!-- FORGE-CANARY-SLOT-2: 661751ed95cf910d143019c140e25b84cfbc907f80381b1f5443df6a18ffddae -->
+<!-- FORGE-CANARY-SLOT-3: 1f176a6cb234071b9cb69fe82fdef68dabb6870f97cab78b18129a9e21269d03 -->
+<!-- FORGE-CANARY-SLOT-4: 6abcf3ac3e35cb3f9b44435ecf2a77c7992e46a439b054b48eed7b4ad2ed43e3 -->
+<!-- FORGE-CANARY-END -->
