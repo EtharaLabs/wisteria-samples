@@ -31,7 +31,7 @@ Each bundle is one Harbor task in a directory named by its content-derived uuid5
 | Bundles | 4 of 5 |
 | Sealed | 4 of 4 |
 | Registrations | sample (3), unregistered (1) |
-| Audit verdicts | none (4) |
+| Audit verdicts | clean (1), none (3) |
 | Harbor schema | 1.4 (4) |
 
 Pass rates are measured by the trials recorded in each bundle, not by a signed pilot, and no tier is claimed.
@@ -68,7 +68,7 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | b92bdb46-a85f-5e34-8eed-a7c2af84a58d | none | `2fbab894d23f55b40207b7a25dcf2d7cf15fbc6df0c809f7a7dedcc9b4d24729` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | none | `f286e173490ed9e529565087f00f166f401a6aef80770d1e0dfb448a739b64c1` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 | fed60a29-1925-518b-b2d0-24f6d8743bf6 | none | `ca8b6800ec1ee8329f3a09632113764d092161e967c8a0cb07c55ca779be4890` | forge-dinesh-kumar-ethara-ai-20261102t060655z-fce8c8 |
-| b4321f39-1196-5335-9087-ad4c9a0fba23 | none | `27d22c615ffa01c09219f4b480ba5619ad7f3a660ce4dae82a7084b59a705e09` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
+| b4321f39-1196-5335-9087-ad4c9a0fba23 | clean | `27d22c615ffa01c09219f4b480ba5619ad7f3a660ce4dae82a7084b59a705e09` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
 
 | Keyword | Bundles |
 | --- | --- |
