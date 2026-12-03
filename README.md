@@ -1,81 +1,76 @@
-<p align="center"><img src="images/hero.svg" alt="wisteria" width="720"></p>
+<p align="center"><img src="images/hero.svg" alt="Wisteria" width="720"></p>
 
-# wisteria: samples
+# Wisteria: samples
 
-<p align="center"><b>The wisteria samples lane: 5 of 5 Harbor task bundles.</b></p>
+<p align="center"><b>Five sample tasks from Wisteria, a Harbor dataset of terminal tasks across the software DevOps cycle.</b></p>
 
-<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-5_of_5-845EF7" alt="bundles: 5 of 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-5-845EF7" alt="sealed: 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-3_of_5%2C_3_unattested-845EF7" alt="measured: 3 of 5, 3 unattested"></a></p>
+<p align="center"><a href="#summary"><img src="https://img.shields.io/badge/tasks-5-845EF7" alt="tasks: 5"></a> <a href="#summary"><img src="https://img.shields.io/badge/harbor_schema-1.4-845EF7" alt="harbor schema: 1.4"></a> <a href="#trials"><img src="https://img.shields.io/badge/mean_reward-0.4118-845EF7" alt="mean reward: 0.4118"></a></p>
 
-<p align="center"><sub><a href="#research-paper">Research paper</a> | <a href="#research-problem-statement">Research problem statement</a> | <a href="#research-experimentation-design">Research experimentation design</a> | <a href="#task-overview">Task overview</a> | <a href="#harbor-format-walkthrough">Harbor format walkthrough</a> | <a href="#contact">Contact</a></sub></p>
+<p align="center"><sub><a href="#abstract">Abstract</a> | <a href="#summary">Summary</a> | <a href="#tasks">Tasks</a> | <a href="#trials">Trials</a> | <a href="#coverage">Coverage</a> | <a href="#dataset-structure">Dataset structure</a> | <a href="#reproduction">Reproduction</a> | <a href="#cite">Cite</a> | <a href="#contact">Contact</a></sub></p>
 
-## Research paper
+## Abstract
 
-_Not yet written._
+Wisteria is a dataset of terminal tasks in [Harbor](https://github.com/laude-institute/harbor) format across the software DevOps cycle: build and configuration, monitoring, issue resolving, test generation, and end-to-end pipelines. Its task mix follows [DevOps-Gym](https://arxiv.org/abs/2601.20882) (arXiv:2601.20882), and a task's difficulty comes only from measured frontier-model pass rates.
 
-## Research problem statement
+Every task runs in an offline container and carries a reference solution, a verifier that runs in its own container, and a continuous reward from 0 to 1. Where a task asks for a written root-cause diagnosis, an LLM judge scores it against a rubric, and that score is half of the reward.
 
-_Not yet written._
+This repository holds the five-task sample, drawn from two of those families: issue resolving and test generation. In the three issue-resolving tasks, the agent repairs a real defect in an upstream open source project (NATS Server, fontconfig, or Openraft) and writes a root-cause diagnosis. In the two test-generation tasks, it writes Go tests that accept every correct fix and reject every incorrect fix in a hidden pool of implementations. The sample covers Go, C, and Rust. Each task derives from a public upstream change, recorded in its `task.toml`. Task images hold no upstream version history, the environment has no network access, the agent can reach only the model API hosts, and agent web search is disabled, so the upstream fix is out of reach.
 
-## Research experimentation design
-
-_Not yet written._
-
-## Task overview
-
-The public sample of this corpus: at most 5 Harbor task bundles, anchors first, then in seal order.
-
-Each bundle is one Harbor task in a directory named by its content-derived uuid5, so the name doubles as an integrity check. This page is rendered from the resident bundles on every reconcile; a value a bundle does not carry reads `absent`, and the page never fills one in.
+## Summary
 
 | Property | Value |
 | --- | --- |
-| Bundles | 5 of 5 |
-| Sealed | 5 of 5 |
-| Registrations | sample (5) |
-| Audit verdicts | clean (3), none (2) |
-| Harbor schema | 1.4 (5) |
+| Tasks | 5 |
+| Domain | Software engineering (issue resolving and test generation) |
+| Languages | Go, C, Rust |
+| Format | Harbor task, schema 1.4 |
+| Platforms | linux/amd64, linux/arm64 |
+| Reward | Continuous, 0 to 1 |
+| Agent | Codex CLI 0.166.0 with `gpt-6.1-sol` |
+| Judge | Claude Sonnet 5.5 |
+| Trials per task | 1 |
+| Mean reward | 0.4118 |
 
-Pass rates are measured by the trials recorded in each bundle, not by a signed pilot, and no tier is claimed.
+## Tasks
 
-A model marked unattested counts trials the bundle held when it was sealed, and no execution attestation binds them.
+| Task | Project | Language | Objective | Family |
+| --- | --- | --- | --- | --- |
+| [`a2b8e246`](a2b8e246-b32e-5f3d-974d-70321605e46f/) | OpenTelemetry Collector Contrib (`k8sattributes` processor) | Go | Write Go tests that tell correct repairs of the `k8sattributes` watch client's replaced-identity eviction from incorrect ones. | Test generation |
+| [`b4321f39`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | NATS Server (`nats-io/nats-server`) | Go | Write Go tests for `server/stree`, the server's subject tree, around wildcard characters inside a token, that accept every correct fix and reject every incorrect fix in a hidden pool of implementations. | Test generation |
+| [`b92bdb46`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | fontconfig 2.18.3 (development) | C | Make fontconfig use font caches written by earlier releases as they are, including the cache-directory precedence a Flatpak sandbox meets when host font directories carry zero modification times, keep `fc-match` answers unchanged, and write a root-cause diagnosis. | Issue resolving |
+| [`e76c575e`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/) | Openraft 0.10.0-alpha.37 | Rust | Make a node that was leader before a crash regain leadership only through a fresh election in a higher term, so a log id lost from its unflushed log is never reused for a different entry and followers cannot silently diverge, and write a root-cause diagnosis. | Issue resolving |
+| [`fed60a29`](fed60a29-1925-518b-b2d0-24f6d8743bf6/) | NATS Server (`nats-io/nats-server`) | Go | Repair the JetStream server so a durable flow-controlled consumer stops feeding a mirror and a source stale deliveries after a consumer leader change and reset, and write a root-cause diagnosis. | Issue resolving |
 
-| Bundle | Model | Trials | Successes | pass@1 | pass@5 |
-| --- | --- | --- | --- | --- | --- |
-| b4321f39-1196-5335-9087-ad4c9a0fba23 | not yet measured | - | - | - | - |
-| e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | not yet measured | - | - | - | - |
-| b92bdb46-a85f-5e34-8eed-a7c2af84a58d | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
-| fed60a29-1925-518b-b2d0-24f6d8743bf6 | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
-| a2b8e246-b32e-5f3d-974d-70321605e46f | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+## Trials
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
-xychart-beta
-    x-axis ["gpt-6.1-sol (unattested)"]
-    y-axis "pass@1" 0 --> 1
-    bar [0.00]
-```
+Each task was run once using Codex CLI 0.166.0 with `gpt-6.1-sol`, and scored by the task's own verifier: `b4321f39` and `e76c575e` on 2026-11-14, `b92bdb46` and `fed60a29` on 2026-11-26, and `a2b8e246` on 2026-12-01. Each trial is stored in its task's `solution/trials/gpt-6.1-sol/`, and each reward is the one recorded when the trial ran.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
-xychart-beta
-    x-axis ["go", "test-generation", "backward-compatibility", "bug-fix", "c", "cache-eviction", "consensus", "consumer-reset", "crash-recovery", "flatpak"]
-    y-axis 0 --> 2
-    bar [2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
-```
+| Task | Reward | Cost (USD) | Agent time |
+| --- | ---: | ---: | ---: |
+| [`a2b8e246-b32e-5f3d-974d-70321605e46f`](a2b8e246-b32e-5f3d-974d-70321605e46f/solution/trials/gpt-6.1-sol/) | 0.6181 | 0.71 | 15m 14s |
+| [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/solution/trials/gpt-6.1-sol/) | 0.5333 | 0.19 | 3m 29s |
+| [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/solution/trials/gpt-6.1-sol/) | 0.2692 | 0.73 | 9m 52s |
+| [`e76c575e-bb1a-5f7d-ba7d-a2497cae31e1`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/solution/trials/gpt-6.1-sol/) | 0.3690 | 0.58 | 10m 9s |
+| [`fed60a29-1925-518b-b2d0-24f6d8743bf6`](fed60a29-1925-518b-b2d0-24f6d8743bf6/solution/trials/gpt-6.1-sol/) | 0.2692 | 2.49 | 42m 13s |
+| **mean** | **0.4118** | **0.94** | **16m 11s** |
 
-The verdict is the audit outcome recorded at the sealed digest, and `none` means no verdict has landed for that digest yet. Only an authoring run removes a bundle from this lane, so removal waits for the next one.
+Agent time is the span of the Codex session.
 
-| uuid | Verdict | Sealed digest | Stream |
-| --- | --- | --- | --- |
-| b4321f39-1196-5335-9087-ad4c9a0fba23 | clean | `27d22c615ffa01c09219f4b480ba5619ad7f3a660ce4dae82a7084b59a705e09` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
-| e76c575e-bb1a-5f7d-ba7d-a2497cae31e1 | none | `adf6eba4501e2af873512161e1bdc5f8723d09959f574786b798598b16ee56e1` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
-| b92bdb46-a85f-5e34-8eed-a7c2af84a58d | none | `0fb92f59044de4193060d0509fceb8ff9770bb7885b1e2522a22fc2b1104d318` | forge-dinesh-kumar-ethara-ai-20261110t180133z-a51dc4 |
-| fed60a29-1925-518b-b2d0-24f6d8743bf6 | clean | `9d812387ec26c83241789395b8b28352b75730107ddad15e433ae1899cc125ea` | forge-dinesh-kumar-ethara-ai-20261102t060655z-fce8c8 |
-| a2b8e246-b32e-5f3d-974d-70321605e46f | clean | `8f82926a917f428ca0c1402ddc651c384a865cf68cb7c5d11e7a7f06e5801773` | forge-dineshkumar-ethara-20261130t074931z-5022df |
+Each trial folder holds:
 
-| Keyword | Bundles |
+| Path | Contents |
 | --- | --- |
-| go | 2 |
-| test-generation | 2 |
+| `result.json` | Agent, model, reward, token usage, and cost |
+| `agent/` | Agent trajectory (`trajectory.json`), Codex session transcript (`sessions/`), and agent output (`codex.txt`) |
+| `verifier/` | The reward files, the test reports, and the verifier's output |
+| `artifacts/` | Files the agent produced, collected from the paths declared in `task.toml` |
+
+The `a2b8e246` trial also keeps Harbor's own run files: `config.json`, `lock.json`, and `trial.log`.
+
+## Coverage
+
+| Keyword | Tasks |
+| --- | --- |
 | backward-compatibility | 1 |
 | bug-fix | 1 |
 | c | 1 |
@@ -87,6 +82,7 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | flow-control | 1 |
 | font-cache | 1 |
 | fontconfig | 1 |
+| go | 2 |
 | jetstream | 1 |
 | kubernetes | 1 |
 | leader-election | 1 |
@@ -102,48 +98,59 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | root-cause | 1 |
 | rust | 1 |
 | source | 1 |
+| test-generation | 2 |
 
-| Bundle | Task | Keywords | Registration | Sealed at |
-| --- | --- | --- | --- | --- |
-| [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | `ethara/b4321f39-1196-5335-9087-ad4c9a0fba23` | go, nats-server, race-detector, radix-tree, test-generation | sample | 2026-11-30T18:21:57Z |
-| [`e76c575e-bb1a-5f7d-ba7d-a2497cae31e1`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/) | `ethara/e76c575e-bb1a-5f7d-ba7d-a2497cae31e1` | bug-fix, consensus, crash-recovery, leader-election, openraft, raft, rust | sample | 2026-12-01T04:49:16Z |
-| [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | `wisteria/fontconfig-older-cache-562` | backward-compatibility, c, flatpak, font-cache, fontconfig, root-cause | sample | 2026-12-01T07:46:14Z |
-| [`fed60a29-1925-518b-b2d0-24f6d8743bf6`](fed60a29-1925-518b-b2d0-24f6d8743bf6/) | `wisteria/nats-sourcing-stale-delivery` | consumer-reset, flow-control, jetstream, mirror, nats, source | sample | 2026-12-01T11:34:36Z |
-| [`a2b8e246-b32e-5f3d-974d-70321605e46f`](a2b8e246-b32e-5f3d-974d-70321605e46f/) | `wisteria/k8sattributes-replaced-uid-eviction-testgen` | cache-eviction, go, kubernetes, opentelemetry-collector, rewardkit, test-generation | sample | 2026-12-01T20:32:24Z |
+## Dataset structure
 
-## Harbor format walkthrough
+Each task is one Harbor task in a directory named by its uuid.
 
-| Entry | Role |
+| Task | Keywords |
 | --- | --- |
-| `task.toml` | runner manifest |
-| `instruction.md` | objective the agent reads |
-| `environment/` | agent sandbox image |
-| `tests/` | verifier, hidden from the agent |
-| `solution/` | private oracle |
-| `solution/trials/` | recorded trial outputs, hidden from the solver |
+| [`a2b8e246-b32e-5f3d-974d-70321605e46f`](a2b8e246-b32e-5f3d-974d-70321605e46f/) | cache-eviction, go, kubernetes, opentelemetry-collector, rewardkit, test-generation |
+| [`b4321f39-1196-5335-9087-ad4c9a0fba23`](b4321f39-1196-5335-9087-ad4c9a0fba23/) | go, nats-server, race-detector, radix-tree, test-generation |
+| [`b92bdb46-a85f-5e34-8eed-a7c2af84a58d`](b92bdb46-a85f-5e34-8eed-a7c2af84a58d/) | backward-compatibility, c, flatpak, font-cache, fontconfig, root-cause |
+| [`e76c575e-bb1a-5f7d-ba7d-a2497cae31e1`](e76c575e-bb1a-5f7d-ba7d-a2497cae31e1/) | bug-fix, consensus, crash-recovery, leader-election, openraft, raft, rust |
+| [`fed60a29-1925-518b-b2d0-24f6d8743bf6`](fed60a29-1925-518b-b2d0-24f6d8743bf6/) | consumer-reset, flow-control, jetstream, mirror, nats, source |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
-flowchart LR
-    bundle["&lt;uuid&gt;/"]
-    bundle --> n0["task.toml<br/>runner manifest"]
-    bundle --> n1["instruction.md<br/>objective the agent reads"]
-    bundle --> n2["environment/<br/>agent sandbox image"]
-    bundle --> n3["tests/<br/>verifier, hidden from the agent"]
-    bundle --> n4["solution/<br/>private oracle"]
+```
+<uuid>/
+├── task.toml         runner manifest
+├── instruction.md    objective the agent reads
+├── environment/      sandbox image
+├── tests/            verifier, hidden from the agent
+└── solution/         reference solution
+    └── trials/
+        └── gpt-6.1-sol/      agent model, one trial
+            ├── result.json   reward, usage, and cost
+            ├── agent/        trajectory and Codex session
+            ├── verifier/     reward and test reports
+            └── artifacts/    files the agent produced
 ```
 
-1. `task.toml` declares the schema, the metadata, the agent, and the environment.
-2. `instruction.md` is what the agent reads.
-3. `environment/` builds the sandbox the agent works in.
-4. `tests/` grades the result.
-5. `solution/` is the private oracle.
-6. Run one bundle with Harbor against its directory: `harbor run -p <bundle> -a <agent> -e docker`.
+## Reproduction
 
-Each bundle directory is a complete Harbor task: `task.toml` is the runner manifest, `instruction.md` the objective, `environment/` the sandbox image, and `tests/` the verifier. Point a Harbor runner at one bundle directory to reproduce it; `solution/` stays private.
+Each task directory is a complete Harbor task: `task.toml` is the runner manifest, `instruction.md` the objective, `environment/` the sandbox image, `tests/` the verifier, and `solution/` the reference solution. To run a task with the agent and model used for the trials above:
+
+```bash
+harbor run -p <uuid> -a codex -m openai/gpt-6.1-sol
+```
+
+The verifiers of `b92bdb46` and `e76c575e` call their LLM judge with `ANTHROPIC_API_KEY` (Claude Sonnet 5.5) or, when only `OPENAI_API_KEY` is set, an OpenAI judge. `a2b8e246` and `b4321f39` use the Anthropic judge only, as an advisory check that does not change the reward.
+
+`fed60a29` judges in two stages, declared in `tests/judge/stages.json`. Its verifier runs with no network access, from the verifier image its `task.toml` pins, and writes the judge request; the judge calls (Claude Sonnet 5.5, with the prompt in `tests/judge/prompt.md`) run on the host, and `tests/combine.sh` combines their scores with the deterministic half into the reward. A plain `harbor run` of `fed60a29` therefore records its fail-closed reward of 0.
+
+## Cite
+
+```bibtex
+@misc{wisteria2026,
+  title        = {Wisteria: Harbor-format terminal tasks across the DevOps cycle},
+  author       = {{Ethara.AI}},
+  year         = {2026}
+}
+```
 
 ## Contact
 
-[research@ethara.ai](mailto:research@ethara.ai)
+Wisteria DevOps-Gym is built by [Ethara.AI](https://github.com/Ethara-Ai). For questions about the benchmark or dataset, contact [research@ethara.ai](mailto:research@ethara.ai).
 
 Copyright (c) 2026 Green Rider Technology LLP (Ethara AI). All rights reserved.
