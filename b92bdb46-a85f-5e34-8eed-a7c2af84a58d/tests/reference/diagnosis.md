@@ -45,6 +45,25 @@ versions below `FC_CACHE_MIN_COMPAT_VERSION` instead of below the current versio
 is used as it is rather than rejected and regenerated. The `fc_version` field does not exist before
 cache version 10; in an older cache those bytes are payload, so the reader does not interpret them.
 
+After the repair, an out-of-date cache in this version's format in a cache directory the
+configuration lists earlier no longer hides the cache an earlier release wrote for the same font
+directory. When a cache is loaded, FcDirCacheProcess goes through the cache directories in the
+order the configuration lists them and hands every cache file it opens to FcDirCacheMapHelper,
+which decides whether that cache replaces the choice made so far. For a font directory whose
+modification time is zero, FcCacheTimeValid accepts any cache without comparing the time the cache
+recorded, so the out-of-date `.cache-12` in the first cache directory is accepted and becomes the
+choice. Before the repair nothing could replace it: in the later cache directory only the
+`.cache-12` name and its UUID-salted form were tried, so the earlier release's `.cache-9` was never
+opened, and it would have been rejected for its version had it been opened. After the repair the
+current name misses in that later cache directory, so the reader tries `.cache-11`, `.cache-10` and
+`.cache-9` there, and the earlier release's cache is opened and accepted as a candidate where it
+sits. The existing zero-time rule then decides precedence: for a font directory whose modification
+time is zero, a cache whose own modification time is zero replaces any earlier choice, and a cache
+with a non-zero modification time never displaces a zero-time choice. In the reporter's layout the
+earlier release's cache in the later directory has a zero modification time, so it replaces the
+out-of-date choice, and `fc-list` lists the fonts the earlier release cached, not the out-of-date
+ones, without rescanning the directory or writing a cache.
+
 A format-9 cache (as 2.17.x writes) holds no `genericfamily` object; a format-11 cache (2.18.1)
 already carries it. A font from a format-9 cache would skip that
 dimension in matching and receive an unearned perfect score for it, so `fc-match` for `serif`,

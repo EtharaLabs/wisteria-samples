@@ -1,0 +1,5 @@
+{
+  "context_digest": "sha256:945c2e33c623f1ae052030c7d84b0e3ffe9afd67776e7786dddfd1a37e49c466",
+  "image": "wisteria.local/fontconfig-older-cache-562/tests@sha256:0c990df852d503dfab29ba61c97f75b35fdcc9778454a0e32f70da04907647f4",
+  "schema": "trinity.image-lock/v1"
+}

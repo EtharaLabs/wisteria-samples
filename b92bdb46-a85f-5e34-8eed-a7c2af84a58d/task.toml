@@ -56,7 +56,7 @@ user = "root"
 network_mode = "no-network"
 
 [verifier.environment]
-docker_image = "wisteria.local/fontconfig-older-cache-562/tests@sha256:ac99442258dfa19ee90e6ee132a29ce8144b240be451829b72a25f217849412f"
+docker_image = "wisteria.local/fontconfig-older-cache-562/tests@sha256:0c990df852d503dfab29ba61c97f75b35fdcc9778454a0e32f70da04907647f4"
 network_mode = "no-network"
 build_timeout_sec = 3600.0
 cpus = 4
