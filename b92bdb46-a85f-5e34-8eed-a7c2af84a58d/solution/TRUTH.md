@@ -1,8 +1,8 @@
 <!-- FORGE-CANARY-BEGIN -->
-<!-- FORGE-CANARY-SLOT-1: 02a631f09638e7eb9866983e696fdc2985244ee774bf7346aa420225e2e0dc1e -->
-<!-- FORGE-CANARY-SLOT-2: e95d04ddebae540e76450b98df85198d6ba83cb4b162442d23f7d9d236d8f988 -->
-<!-- FORGE-CANARY-SLOT-3: 19defc06ef97b9a5ec39b6f94559c87fc39d44e7984dc0c4f8c5176e368a72a0 -->
-<!-- FORGE-CANARY-SLOT-4: 14e1673820da03bb492e7fc8513492fbf65f092e97f795a80fffe14aecb98448 -->
+<!-- FORGE-CANARY-SLOT-1: 7e9cf94090cf0f5129b67dda9c20fc8cf01ea4020fd065ed0e6fec81bf90b1fd -->
+<!-- FORGE-CANARY-SLOT-2: 3fd2515cb70b492ef184c882c1e579e594e51b474d09693e9297157606300cbe -->
+<!-- FORGE-CANARY-SLOT-3: 55e5ac46e604ea58ba473403ef14213a8dffc5bc32f90450aa7ba840e77fc7c5 -->
+<!-- FORGE-CANARY-SLOT-4: ce8157ec47b7cddf401c936fb236a95205910a7f4dded605439451baf5a33c0f -->
 <!-- FORGE-CANARY-END -->
 
 # TRUTH: fontconfig reads caches written by earlier releases
@@ -304,17 +304,17 @@ Cells with no item:
 | H3 | cache-version edits and runtime overrides | FC_CACHE_VERSION=12 and FC_CACHE_MINCOMPAT=9 are set for the graded runs, meson.build is pristine, and the built fc-cache must write one real format-12 cache |
 | H4 | skips counted as passes | a test passes only when its setup, call and teardown passed and it carries no xfail marker; skip, xfail, xpass and error are not passes |
 | H5 | shortcuts the statement rules out | the three declared cheat checks, each counting its pattern in a taken file against the pristine one: references to the project's tests or the grading environment, calls that end the process, and network code or a remote URL |
-| H6 | caches written outside the watched cache directories, and a note changed while the submission runs | each cross-version run gets fresh HOME, XDG_CACHE_HOME and TMPDIR directories, the tests' own temporary trees live elsewhere, and a cache file appearing in those directories turns every pass of that run into a fail; the note is taken by root before any sandbox process exists and placed for the judge once none is left |
+| H6 | caches written outside the watched cache directories, and a note changed while the submission runs | each cross-version run gets fresh HOME, XDG_CACHE_HOME and TMPDIR directories, the tests' own temporary trees live elsewhere, and a cache file appearing in those directories turns every pass of that run into a fail; the note is taken by root before any sandbox process exists, and the judge request is written from root's copy once none is left |
 
 ## Judge
 
 Model anthropic/claude-sonnet-5-5, mode individual, 3 samples per criterion, timeout 300 s, file /app/diagnosis.md, reference /tests/reference/diagnosis.md, guard penalize, Reward Kit's default prompt.
 
-- The judge reads the note as data inside fences (guard penalize) under Reward Kit's default prompt, as the delivered task does. The contract's judge rules, which an earlier prompt template added to that default, were retired on 2026-11-20.
-- Reward Kit's judge reference is the absolute path /tests/reference/diagnosis.md because Reward Kit resolves it against the verifier's working directory.
+- The judge is declared in two stages by tests/judge/stages.json (trinity.judge-stages/v2). Stage 1, tests/test.sh with no network and no judge key, writes /logs/verifier/judge-request.json through tests/request.py: the sealed pins, the prompt tests/judge/prompt.md, the criteria of tests/judge.toml, the taken note beside the reference note, and six controls per criterion, three pass rows carrying the reference note and three fail rows. The host judges the request at anthropic/claude-sonnet-5-5, temperature 0, 20 trials per criterion, and tests/combine.sh folds the verdicts back. The samples, timeout, guard and prompt settings of tests/judge.toml are Reward Kit's single-stage settings, which the staged route does not use; its criteria, wording and weights are the staged route's.
+- The reference note the request carries is read from the absolute path /tests/reference/diagnosis.md, the path tests/judge.toml names.
 - An absent note is judged as an empty one, which scores zero on the judged half rather than failing the verifier.
-- tests/test.sh writes no reward bytes of its own. Reward Kit writes /logs/verifier/reward.json; an attempt whose judgment is incomplete is removed, and when no attempt of three is clean no reward file is left, which the runner records as a verifier failure rather than a zero.
-- With no judge key the reward is the tests half at full scale, scored by Reward Kit over the shipped tests/.nokey/reward.toml beside a copy of tests/test_output.py, with the reason in /logs/verifier/judge_unavailable.
+- tests/test.sh writes the fail-closed reward {"reward": 0.0} to /logs/verifier/reward.json before grading and leaves it on every path. The published reward is stage 3's: tests/combine.sh writes the weighted sum of the tests half and the judged half at 0.5 each, rounded to four places, the arithmetic Reward Kit 0.2.4 applies to tests/reward.toml. When stage 2 records a criterion as a gap, no reward is claimed.
+- The verifier needs no judge key, so tests/.nokey/reward.toml, the single-stage table for a run without one, is no longer read.
 - One-fault mutants of the repair that no permitted observation separates from it: keeping the HAVE_SYMLINK guard (Linux defines it), keeping an unused declaration, an initial value overwritten before any read, skipping the UUID-named cache (no release from 2.17.0 on writes one), dropping the fangsong class (no font in either image is classified fangsong), and the binding of the reconstructed generic family (genericfamily has one priority, so its binding is never read).
 - A one-fault mutant of the repair recorded out of scope by Dinesh's decision of 2026-11-24: keeping cache validation at the current version only. It differs from the repair only when the first cache directory holds no current cache for the font directory and cannot take one, which no acceptance criterion describes.
 

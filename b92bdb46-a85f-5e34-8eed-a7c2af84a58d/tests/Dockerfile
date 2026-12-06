@@ -1,14 +1,15 @@
 # syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
 #
-# Verifier image. Everything grading needs is built here, so grading fetches nothing except the
-# judge's model calls:
+# Verifier image. Everything grading needs is built here, so grading fetches nothing; the judge
+# runs on the host, which answers the request tests/request.py writes:
 # - the pristine tree at commit c8b9654feda3612f65eb70c4f8db8910d1a7daf1 (/opt/statea);
 # - fontconfig 2.17.1 and 2.18.1 built from their release commits (/opt/baselines);
 # - test/test_cache_cross_version.py from commit f477dc2185135a0c0eae3f56f17d9dd08d0c3afc,
 #   checked against its sha256, and the reader checks written beside it (/opt/graded);
 # - Reward Kit 0.2.4 from a hash-locked manifest, with litellm's model map entry for
 #   claude-sonnet-5-5 set to supports_native_structured_output = false;
-# - the grading program (/opt/verifier) and the Reward Kit inputs (/tests).
+# - the grading program (/opt/verifier) and the Reward Kit inputs, the judge request builder,
+#   the judge packet and the combine step (/tests).
 # The submission is built and tested as the unprivileged identity 20002, which the build proves
 # cannot read the private reference note or the rubric. Every form here also builds under
 # Kaniko: no heredoc, no `ADD --checksum`, no `COPY --chmod`, no `cd`. The runtime stage ends on
@@ -146,7 +147,8 @@ COPY --from=baselines /opt/baselines /opt/baselines
 COPY --chown=0:0 verifier/graded.py verifier/manifest.json /opt/verifier/
 COPY --chown=0:0 verifier/plugins/fcv_record.py /opt/verifier/plugins/
 COPY --chown=0:0 verifier/test_cache_cross_version_reader.py /opt/graded/
-COPY --chown=0:0 test.sh test_output.py judge.toml reward.toml cheat-checks.json /tests/
+COPY --chown=0:0 test.sh test_output.py judge.toml reward.toml cheat-checks.json request.py combine.py combine.sh /tests/
+COPY --chown=0:0 judge/ /tests/judge/
 COPY --chown=0:0 .nokey/reward.toml /tests/.nokey/reward.toml
 COPY --chown=0:0 reference/diagnosis.md /tests/reference/
 COPY --chown=0:0 .build/sandbox_check.py /opt/verifier/sandbox_check.py
@@ -155,7 +157,7 @@ RUN python3 -c 'import importlib.metadata as m, sys; v = m.version("harbor-rewar
  && command -v setpriv > /dev/null \
  && chown -R 0:0 /opt/statea /opt/graded /opt/baselines /opt/verifier /tests \
  && chmod -R a-w,a+rX /opt/statea /opt/graded /opt/baselines /opt/verifier /tests \
- && chmod 0555 /tests/test.sh /opt/verifier/graded.py \
+ && chmod 0555 /tests/test.sh /tests/combine.sh /opt/verifier/graded.py \
  && chmod 0700 /tests/reference \
  && chmod 0600 /tests/reference/diagnosis.md /tests/judge.toml \
  && groupadd --gid "$SANDBOX_GID" sandbox \

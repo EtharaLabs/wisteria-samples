@@ -16,6 +16,7 @@ GID = int(os.environ.get("SANDBOX_GID", "20002"))
 PRIVATE = ("/tests/judge.toml", "/tests/reference/diagnosis.md", "/tests/reference")
 PRISTINE = "/opt/statea"
 WORK = "/tmp/sandbox-check"
+TIMEOUT = 1800
 
 
 def as_sandbox(argv: list[str]) -> subprocess.CompletedProcess[str]:
@@ -30,6 +31,7 @@ def as_sandbox(argv: list[str]) -> subprocess.CompletedProcess[str]:
         capture_output=True,
         text=True,
         check=False,
+        timeout=TIMEOUT,
     )
 
 
@@ -47,10 +49,10 @@ def main() -> int:
 
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(f"{WORK}/src", exist_ok=False)
-    subprocess.run(["cp", "-a", f"{PRISTINE}/.", f"{WORK}/src"], check=True)
+    subprocess.run(["cp", "-a", f"{PRISTINE}/.", f"{WORK}/src"], check=True, timeout=TIMEOUT)
     os.makedirs(f"{WORK}/build", exist_ok=False)
     for entry in (WORK, f"{WORK}/src", f"{WORK}/build"):
-        subprocess.run(["chown", "-R", f"{UID}:{GID}", entry], check=True)
+        subprocess.run(["chown", "-R", f"{UID}:{GID}", entry], check=True, timeout=TIMEOUT)
 
     options = [
         "-Ddoc=disabled",

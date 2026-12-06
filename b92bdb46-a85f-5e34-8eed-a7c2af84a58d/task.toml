@@ -47,29 +47,17 @@ gpus = 0
 network_mode = "no-network"
 
 [verifier]
-# Covers the tests' worst case plus the judge's retries.
+# Covers the tests' worst case.
 timeout_sec = 21600.0
 environment_mode = "separate"
 # tests/test.sh runs as root and builds and tests the submission as the sandbox uid 20002.
 user = "root"
-# Only the judge API is reachable.
-network_mode = "allowlist"
-allowed_hosts = ["api.anthropic.com", "api.openai.com"]
-
-[verifier.env]
-# The judge keys come from the runner's environment, never from here: ANTHROPIC_API_KEY selects the
-# Anthropic judge, OPENAI_API_KEY alone an OpenAI judge, and with neither the reward is the tests
-# half alone. litellm reads only its packaged map, which tests/Dockerfile patches, and Reward Kit
-# always sends reasoning_effort, which is dropped for models that do not take it.
-ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
-OPENAI_BASE_URL = "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
-LITELLM_LOCAL_MODEL_COST_MAP = "${LITELLM_LOCAL_MODEL_COST_MAP:-True}"
-LITELLM_DROP_PARAMS = "True"
-LITELLM_LOCAL_ANTHROPIC_BETA_HEADERS = "True"
+# Stage 1 writes the judge request and does not call the judge. The host answers it.
+network_mode = "no-network"
 
 [verifier.environment]
-network_mode = "allowlist"
-allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+docker_image = "wisteria.local/fontconfig-older-cache-562/tests@sha256:ac99442258dfa19ee90e6ee132a29ce8144b240be451829b72a25f217849412f"
+network_mode = "no-network"
 build_timeout_sec = 3600.0
 cpus = 4
 memory_mb = 8192
